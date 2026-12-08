@@ -1,0 +1,77 @@
+- link "Skip to main content":
+    - /url: '#main'
+- banner:
+    - link "choi":
+        - /url: /en/
+    - navigation "Main":
+        - list:
+            - listitem:
+                - link "About":
+                    - /url: /en/about/
+            - listitem:
+                - link "Projects":
+                    - /url: /en/projects/
+            - listitem:
+                - link "Contact":
+                    - /url: /en/contact/
+    - button "Open command palette"
+    - navigation "Language":
+        - list:
+            - listitem:
+                - link "日本語":
+                    - /url: /ja/projects/udemy-quiz-translator/
+            - listitem: English
+    - button "Dark mode"
+- main:
+    - link "All projects":
+        - /url: /en/projects/
+    - heading "Japanese Translation Extension for Udemy Quizzes" [level=1]
+    - paragraph: A Chrome extension that displays Japanese translations for English Udemy quizzes.
+    - term: Period
+    - definition: Personal project
+    - term: Role
+    - definition: Personal project
+    - term: Phases
+    - definition:
+        - list:
+            - listitem: Requirements (not handled)
+            - listitem: Design (handled)
+            - listitem: Development (handled)
+            - listitem: Testing (handled)
+            - listitem: Operations (not handled)
+    - term: Tech
+    - definition:
+        - list:
+            - listitem: JavaScript
+            - listitem: Chrome Extensions
+            - listitem: Chrome Translator API
+    - region "Challenge":
+        - heading "Challenge" [level=2]
+        - paragraph: I wanted to read English quiz questions and answer choices without switching away from the study page.
+    - region "Design":
+        - heading "Design" [level=2]
+        - paragraph: The extension uses Chrome’s Translator API to display Japanese translations. When a dictionary placeholder is lost, it retries without dictionary protection.
+    - region "Results":
+        - heading "Results" [level=2]
+        - paragraph: Implemented in-page translation and dictionary handling, with tests for the dictionary logic.
+    - region "Tech":
+        - heading "Tech" [level=2]
+        - term: Implementation
+        - definition: JavaScript / Chrome Extensions / Chrome Translator API
+    - navigation "More projects":
+        - link "Previous project Screen Requirements for a Newspaper Archive":
+            - /url: /en/projects/newspaper-archive/
+        - link "Next project ETL Improvements for an Analytics Platform":
+            - /url: /en/projects/data-platform/
+- contentinfo:
+    - list "Contact":
+        - listitem:
+            - link "Email":
+                - /url: mailto:songyu0608@gmail.com
+        - listitem:
+            - link "GitHub":
+                - /url: https://github.com/songyu0608
+        - listitem:
+            - link "LinkedIn":
+                - /url: https://www.linkedin.com/in/songyu0608
+    - paragraph: /© \d+ choi/

@@ -25,7 +25,7 @@
 - main:
     - region "連絡先":
         - heading "連絡先" [level=1]
-        - paragraph: 転職やお仕事のご相談は、メールでご連絡ください。〇 営業日以内に返信します。（仮）
+        - paragraph: 転職やお仕事のご相談は、メールでご連絡ください。
     - region "連絡方法":
         - heading "連絡方法" [level=2]
         - list:

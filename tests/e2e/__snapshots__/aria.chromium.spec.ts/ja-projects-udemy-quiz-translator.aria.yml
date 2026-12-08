@@ -20,51 +20,49 @@
             - listitem: 日本語
             - listitem:
                 - link "English":
-                    - /url: /en/projects/alerting/
+                    - /url: /en/projects/udemy-quiz-translator/
     - button "ダークモード"
 - main:
     - link "プロジェクト一覧":
         - /url: /ja/projects/
-    - heading "監視・アラート設定の見直し（仮）" [level=1]
-    - paragraph: B社で誤検知の多かったアラート設定を見直した取り組みを一文で要約します。（仮）
+    - heading "Udemyクイズの日本語翻訳拡張" [level=1]
+    - paragraph: Udemyの英語クイズに日本語訳を表示するChrome拡張機能です。
     - term: 期間
-    - definition: 20XX.XX – 20XX.XX
+    - definition: 個人開発
     - term: 役割
-    - definition: 運用改善（仮）
+    - definition: 個人開発
     - term: 担当工程
     - definition:
         - list:
             - listitem: 要件定義 （担当外）
             - listitem: 設計 （担当）
-            - listitem: 開発 （担当外）
-            - listitem: テスト （担当外）
-            - listitem: 運用 （担当）
+            - listitem: 開発 （担当）
+            - listitem: テスト （担当）
+            - listitem: 運用 （担当外）
     - term: 技術
     - definition:
         - list:
-            - listitem: Datadog（仮）
-            - listitem: AWS（仮）
+            - listitem: JavaScript
+            - listitem: Chrome Extensions
+            - listitem: Chrome Translator API
     - region "課題":
         - heading "課題" [level=2]
-        - paragraph: 誤検知の多いアラートが本当の障害の見落としにつながっていた状況を説明します。（仮）
+        - paragraph: 学習中、英語の問題文や選択肢を確認するたびに画面を切り替える手間を減らしたいと考えました。
     - region "設計":
         - heading "設計" [level=2]
-        - paragraph: アラートの基準と通知先を見直した方針と、自分が担った範囲を書きます。（仮）
-        - list:
-            - listitem: サービスごとに重要度を決め、通知先を分ける（仮）
+        - paragraph: ChromeのTranslator APIを使い、問題文と選択肢に日本語訳を表示します。辞書用の目印が翻訳中に欠けた場合は、辞書を使用しない翻訳で再試行します。
     - region "結果":
         - heading "結果" [level=2]
-        - list:
-            - listitem: 誤検知アラート（仮） 月 〇〇 件 → 〇 件
+        - paragraph: 翻訳の表示と辞書の処理を実装し、辞書の動作をテストしました。
     - region "技術":
         - heading "技術" [level=2]
-        - term: 監視・基盤
-        - definition: Datadog（仮） / AWS（仮）
+        - term: 実装
+        - definition: JavaScript / Chrome Extensions / Chrome Translator API
     - navigation "ほかのプロジェクト":
-        - link "前のプロジェクト 社内向け管理画面のAPI 整備（仮）":
-            - /url: /ja/projects/admin-api/
-        - link "次のプロジェクト 注文処理 API の再設計（仮）":
-            - /url: /ja/projects/order-api/
+        - link "前のプロジェクト 新聞アーカイブ統合の画面要件整理":
+            - /url: /ja/projects/newspaper-archive/
+        - link "次のプロジェクト 経営分析基盤のETL改修":
+            - /url: /ja/projects/data-platform/
 - contentinfo:
     - list "連絡先":
         - listitem:

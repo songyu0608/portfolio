@@ -26,12 +26,12 @@
     - link "All projects":
         - /url: /en/projects/
     - paragraph: Featured projects
-    - heading "Shared data integration platform (placeholder)" [level=1]
-    - paragraph: A one-sentence summary of consolidating Company B's per-team data integrations into a shared platform. (placeholder)
+    - heading "ETL Improvements for an Analytics Platform" [level=1]
+    - paragraph: Updated existing ETL jobs and verified results locally.
     - term: Period
-    - definition: 20XX.XX – 20XX.XX
+    - definition: /\d+\.\d+ – Present/
     - term: Role
-    - definition: Backend development (placeholder)
+    - definition: ETL development and verification
     - term: Phases
     - definition:
         - list:
@@ -39,39 +39,37 @@
             - listitem: Design (handled)
             - listitem: Development (handled)
             - listitem: Testing (handled)
-            - listitem: Operations (handled)
+            - listitem: Operations (not handled)
     - term: Tech
     - definition:
         - list:
-            - listitem: Python (placeholder)
-            - listitem: AWS (placeholder)
-            - listitem: Terraform (placeholder)
+            - listitem: Python
+            - listitem: PySpark
+            - listitem: SQL
+            - listitem: AWS Glue
+            - listitem: Amazon Aurora
+            - listitem: Amazon Redshift
+            - listitem: GitHub
     - region "Challenge":
         - heading "Challenge" [level=2]
-        - paragraph: Describes how per-team data integrations had multiplied and made incidents and changes slow, along with the number of integrations and data volume. (placeholder)
-        - list:
-            - listitem: XX integration jobs, XX GB of data per day (placeholder)
+        - paragraph: The existing jobs needed changes that met new requirements without diverging from established patterns.
     - region "Design":
         - heading "Design" [level=2]
-        - paragraph: Describes the shared platform's structure, how existing integrations were moved over in stages, and the scope I owned. (placeholder)
-        - list:
-            - listitem: Unified integrations under shared job definitions and monitoring (placeholder)
+        - paragraph: I compared implementations and SQL style with existing jobs, prepared a Python reference and review procedure, and assessed whether out-of-scope AI suggestions were needed before implementation.
     - region "Results":
         - heading "Results" [level=2]
-        - list:
-            - listitem: Daily batch time (placeholder) XX% shorter
-        - paragraph: Notes on what changed in operations, such as incident handling and support requests. (placeholder)
+        - paragraph: I checked processing results with local unit tests. My scope covered changes and local verification, not production rollout.
     - region "Tech":
         - heading "Tech" [level=2]
-        - term: Language
-        - definition: Python (placeholder)
-        - term: Infrastructure
-        - definition: AWS (placeholder) / Terraform (placeholder)
+        - term: Languages and processing
+        - definition: Python / PySpark / SQL
+        - term: Cloud and version control
+        - definition: AWS Glue / Amazon Aurora / Amazon Redshift / GitHub
     - navigation "More projects":
-        - link "Previous project Order processing API redesign (placeholder)":
-            - /url: /en/projects/order-api/
-        - link "Next project Extracting the auth service with zero downtime (placeholder)":
-            - /url: /en/projects/auth-service/
+        - link "Previous project Japanese Translation Extension for Udemy Quizzes":
+            - /url: /en/projects/udemy-quiz-translator/
+        - link "Next project SQL Tuning for Legal Information Search":
+            - /url: /en/projects/legal-search/
 - contentinfo:
     - list "Contact":
         - listitem:

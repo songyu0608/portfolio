@@ -1,0 +1,28 @@
+placeholder: false
+title:
+  - Udemyクイズの
+  - 日本語翻訳拡張
+summary: Udemyの英語クイズに日本語訳を表示するChrome拡張機能です。
+period: 個人開発
+role: 個人開発
+highlights:
+  - 用語辞書で専門用語の表記を調整
+  - 次の問題に移動した後、古い翻訳結果で画面を上書きしない
+tech:
+  - JavaScript
+  - Chrome Extensions
+  - Chrome Translator API
+phases:
+  - design
+  - development
+  - testing
+challenge:
+  body: 学習中、英語の問題文や選択肢を確認するたびに画面を切り替える手間を減らしたいと考えました。
+design:
+  body: ChromeのTranslator APIを使い、問題文と選択肢に日本語訳を表示します。辞書用の目印が翻訳中に欠けた場合は、辞書を使用しない翻訳で再試行します。
+result:
+  body: 翻訳の表示と辞書の処理を実装し、辞書の動作をテストしました。
+techDetails:
+  - label: 実装
+    value: JavaScript / Chrome Extensions / Chrome Translator API
+order: 1

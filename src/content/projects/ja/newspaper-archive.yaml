@@ -1,0 +1,26 @@
+placeholder: false
+title:
+  - 新聞アーカイブ統合の
+  - 画面要件整理
+summary: 新聞社2社の表示要件を比較し、画面モックを使って合意形成を支援しました。
+period: 2021.06 – 2022.01
+role: サブリーダー・画面要件定義
+highlights:
+  - 会議中に画面モックを修正し、変更案をその場で比較
+  - 共通項目と各社固有の表示項目を整理
+tech:
+  - HTML
+  - CSS
+  - Excel
+phases:
+  - requirements
+challenge:
+  body: 新聞社ごとに表示したい項目が異なり、共通の画面にどうまとめるかを決める必要がありました。
+design:
+  body: 画面モックを会議で更新し、共通タブと会社別タブの構成を確認できるようにしました。合意した内容は画面一覧・画面遷移図・画面レイアウトに反映しました。
+result:
+  body: 両社の合意形成を支援し、画面要件を基本設計に引き継ぎました。本番実装は担当していません。
+techDetails:
+  - label: モック・設計資料
+    value: HTML / CSS / Excel
+featuredOrder: 3

@@ -1,0 +1,24 @@
+placeholder: false
+title: Screen Requirements for a Newspaper Archive
+summary: Compared display requirements from two newspaper companies and used a mockup to help them reach agreement.
+period: 2021.06 – 2022.01
+role: Sub-lead, screen requirements
+highlights:
+  - Adjusted screen mockups during meetings
+  - Organized shared and company-specific display fields
+tech:
+  - HTML
+  - CSS
+  - Excel
+phases:
+  - requirements
+challenge:
+  body: The two companies needed different display fields on a shared archive interface.
+design:
+  body: I updated the mockup during meetings to compare shared and company-specific tabs. I reflected agreed requirements in the screen list, flow diagrams, and layouts.
+result:
+  body: I supported agreement on screen requirements and handed them over to basic design. I did not implement the production system.
+techDetails:
+  - label: Prototyping and design documents
+    value: HTML / CSS / Excel
+featuredOrder: 3

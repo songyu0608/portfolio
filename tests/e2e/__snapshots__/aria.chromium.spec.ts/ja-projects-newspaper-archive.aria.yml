@@ -20,48 +20,50 @@
             - listitem: 日本語
             - listitem:
                 - link "English":
-                    - /url: /en/projects/admin-api/
+                    - /url: /en/projects/newspaper-archive/
     - button "ダークモード"
 - main:
     - link "プロジェクト一覧":
         - /url: /ja/projects/
-    - heading "社内向け管理画面のAPI 整備（仮）" [level=1]
-    - paragraph: A社の管理画面が使う API を整理し、応答形式をそろえた取り組みを一文で要約します。（仮）
+    - paragraph: 代表プロジェクト
+    - heading "新聞アーカイブ統合の画面要件整理" [level=1]
+    - paragraph: 新聞社2社の表示要件を比較し、画面モックを使って合意形成を支援しました。
     - term: 期間
-    - definition: 20XX.XX – 20XX.XX
+    - definition: /\d+\.\d+ – \d+\.\d+/
     - term: 役割
-    - definition: API 開発（仮）
+    - definition: サブリーダー・画面要件定義
     - term: 担当工程
     - definition:
         - list:
-            - listitem: 要件定義 （担当外）
+            - listitem: 要件定義 （担当）
             - listitem: 設計 （担当外）
-            - listitem: 開発 （担当）
-            - listitem: テスト （担当）
+            - listitem: 開発 （担当外）
+            - listitem: テスト （担当外）
             - listitem: 運用 （担当外）
     - term: 技術
     - definition:
         - list:
-            - listitem: Java（仮）
-            - listitem: MySQL（仮）
+            - listitem: HTML
+            - listitem: CSS
+            - listitem: Excel
     - region "課題":
         - heading "課題" [level=2]
-        - paragraph: 画面ごとに応答形式が異なり、画面の追加や修正のたびに個別対応が必要だった状況を説明します。（仮）
+        - paragraph: 新聞社ごとに表示したい項目が異なり、共通の画面にどうまとめるかを決める必要がありました。
     - region "設計":
         - heading "設計" [level=2]
-        - paragraph: 共通の応答形式とエラー形式を決め、既存 API を順に置き換えた方法を書きます。（仮）
+        - paragraph: 画面モックを会議で更新し、共通タブと会社別タブの構成を確認できるようにしました。合意した内容は画面一覧・画面遷移図・画面レイアウトに反映しました。
     - region "結果":
         - heading "結果" [level=2]
-        - paragraph: 画面追加にかかる工数や、問い合わせの変化を補足します。（仮）
+        - paragraph: 両社の合意形成を支援し、画面要件を基本設計に引き継ぎました。本番実装は担当していません。
     - region "技術":
         - heading "技術" [level=2]
-        - term: 言語・DB
-        - definition: Java（仮） / MySQL（仮）
+        - term: モック・設計資料
+        - definition: HTML / CSS / Excel
     - navigation "ほかのプロジェクト":
-        - link "前のプロジェクト 認証サービスの分離と無停止移行（仮）":
-            - /url: /ja/projects/auth-service/
-        - link "次のプロジェクト 監視・アラート設定の見直し（仮）":
-            - /url: /ja/projects/alerting/
+        - link "前のプロジェクト 法律情報検索のSQL改善":
+            - /url: /ja/projects/legal-search/
+        - link "次のプロジェクト Udemyクイズの日本語翻訳拡張":
+            - /url: /ja/projects/udemy-quiz-translator/
 - contentinfo:
     - list "連絡先":
         - listitem:

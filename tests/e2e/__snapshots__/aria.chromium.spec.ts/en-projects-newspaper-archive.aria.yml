@@ -19,49 +19,51 @@
         - list:
             - listitem:
                 - link "日本語":
-                    - /url: /ja/projects/admin-api/
+                    - /url: /ja/projects/newspaper-archive/
             - listitem: English
     - button "Dark mode"
 - main:
     - link "All projects":
         - /url: /en/projects/
-    - heading "API cleanup for the internal admin console (placeholder)" [level=1]
-    - paragraph: A one-sentence summary of organizing the APIs behind Company A's admin console and unifying their response format. (placeholder)
+    - paragraph: Featured projects
+    - heading "Screen Requirements for a Newspaper Archive" [level=1]
+    - paragraph: Compared display requirements from two newspaper companies and used a mockup to help them reach agreement.
     - term: Period
-    - definition: 20XX.XX – 20XX.XX
+    - definition: /\d+\.\d+ – \d+\.\d+/
     - term: Role
-    - definition: API development (placeholder)
+    - definition: Sub-lead, screen requirements
     - term: Phases
     - definition:
         - list:
-            - listitem: Requirements (not handled)
+            - listitem: Requirements (handled)
             - listitem: Design (not handled)
-            - listitem: Development (handled)
-            - listitem: Testing (handled)
+            - listitem: Development (not handled)
+            - listitem: Testing (not handled)
             - listitem: Operations (not handled)
     - term: Tech
     - definition:
         - list:
-            - listitem: Java (placeholder)
-            - listitem: MySQL (placeholder)
+            - listitem: HTML
+            - listitem: CSS
+            - listitem: Excel
     - region "Challenge":
         - heading "Challenge" [level=2]
-        - paragraph: Describes how each screen used a different response format, so every new or changed screen needed one-off work. (placeholder)
+        - paragraph: The two companies needed different display fields on a shared archive interface.
     - region "Design":
         - heading "Design" [level=2]
-        - paragraph: Describes the shared response and error formats and how existing APIs were replaced one by one. (placeholder)
+        - paragraph: I updated the mockup during meetings to compare shared and company-specific tabs. I reflected agreed requirements in the screen list, flow diagrams, and layouts.
     - region "Results":
         - heading "Results" [level=2]
-        - paragraph: Notes on how the effort to add screens and the number of support requests changed. (placeholder)
+        - paragraph: I supported agreement on screen requirements and handed them over to basic design. I did not implement the production system.
     - region "Tech":
         - heading "Tech" [level=2]
-        - term: Language / DB
-        - definition: Java (placeholder) / MySQL (placeholder)
+        - term: Prototyping and design documents
+        - definition: HTML / CSS / Excel
     - navigation "More projects":
-        - link "Previous project Extracting the auth service with zero downtime (placeholder)":
-            - /url: /en/projects/auth-service/
-        - link "Next project Reworking monitoring and alert settings (placeholder)":
-            - /url: /en/projects/alerting/
+        - link "Previous project SQL Tuning for Legal Information Search":
+            - /url: /en/projects/legal-search/
+        - link "Next project Japanese Translation Extension for Udemy Quizzes":
+            - /url: /en/projects/udemy-quiz-translator/
 - contentinfo:
     - list "Contact":
         - listitem:

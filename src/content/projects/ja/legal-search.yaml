@@ -1,0 +1,35 @@
+placeholder: false
+title:
+  - 法律情報検索の
+  - SQL改善
+summary: 法律情報検索サイトの外部Web APIを開発し、テストで見つけた2つの検索条件のSQLを改善しました。
+period: 2020.02 – 2021.05
+role: API設計・実装・テスト
+highlights:
+  - 検索条件2件で約30秒→1秒、約8秒→1秒
+  - 検索結果の件数と並び順を確認
+tech:
+  - Java
+  - PHP
+  - Spring
+  - PostgreSQL
+  - Tomcat
+phases:
+  - design
+  - development
+  - testing
+challenge:
+  body: テスト中に、特定の検索条件で応答が遅いことが分かりました。
+design:
+  body: SQLを分解して実行し、遅い箇所を切り分けてクエリを修正しました。
+result:
+  metrics:
+    - label: 検索条件1の応答時間
+      value: 約30秒 → 1秒
+    - label: 検索条件2の応答時間
+      value: 約8秒 → 1秒
+  body: 変更後に結果の件数と並び順を確認しました。数値はテストで確認した2条件に限ります。
+techDetails:
+  - label: 開発環境
+    value: Java / PHP / Spring / PostgreSQL / Tomcat
+featuredOrder: 2

@@ -1,31 +1,34 @@
-placeholder: true
+placeholder: false
 title:
-  - 社内データ
-  - 連携基盤の
-  - 構築（仮）
-summary: B社で部署ごとに分かれていたデータ連携を、共通の基盤にまとめた取り組みを一文で要約します。（仮）
-period: 20XX.XX – 20XX.XX
-role: バックエンド開発（仮）
+  - 経営分析基盤の
+  - ETL改修
+summary: 経営分析基盤の既存ETLジョブを改修し、処理結果をローカルで検証しました。
+period: 2026.08 – 現在
+role: ETL開発・検証
 highlights:
-  - 日次バッチの処理時間を 〇〇% 短縮（仮）
-tech: [Python（仮）, AWS（仮）, Terraform（仮）]
-featuredOrder: 2
-phases: [design, development, testing, operation]
+  - 既存ジョブの改修とローカル単体テストを担当
+  - AIが生成したコードを既存ジョブと照合する手順を整備
+tech:
+  - Python
+  - PySpark
+  - SQL
+  - AWS Glue
+  - Amazon Aurora
+  - Amazon Redshift
+  - GitHub
+phases:
+  - design
+  - development
+  - testing
 challenge:
-  body: 部署ごとに個別に作られたデータ連携が増え、障害対応や変更に時間がかかっていた状況を、連携数やデータ量とあわせて説明します。（仮）
-  points:
-    - 連携ジョブ 〇〇 本、日次データ 〇〇 GB（仮）
+  body: 新しい要件を反映しながら、既存ジョブとの整合性を保つ必要がありました。
 design:
-  body: 共通基盤の構成と、既存の連携を段階的に移した手順、自分が担った範囲を書きます。（仮）
-  points:
-    - 連携処理を共通のジョブ定義と監視にそろえる（仮）
+  body: 実装では既存ジョブと構成やSQLの書き方を比較しました。Pythonの実装例と確認手順をまとめ、AIが依頼範囲外の変更を提案した場合は、実装前に要否を判断しました。
 result:
-  metrics:
-    - label: 日次バッチの処理時間（仮）
-      value: 〇〇% 短縮
-  body: 運用で変わったこと（障害対応の手順、問い合わせ件数など）を補足します。（仮）
+  body: ローカル単体テストで処理結果を確認しました。業務への適用範囲は改修とローカル検証で、本番反映は担当範囲に含みません。
 techDetails:
-  - label: 言語
-    value: Python（仮）
-  - label: インフラ
-    value: AWS（仮） / Terraform（仮）
+  - label: 言語・処理
+    value: Python / PySpark / SQL
+  - label: クラウド・管理
+    value: AWS Glue / Amazon Aurora / Amazon Redshift / GitHub
+featuredOrder: 1

@@ -25,71 +25,53 @@
 - main:
     - region "About":
         - heading "About" [level=1]
-        - paragraph: choi seonggyu Backend Engineer (placeholder)
+        - paragraph: choi seonggyu Backend Engineer | Data Platforms and AI-assisted Development
     - region "Experience":
         - heading "Experience" [level=2]
         - list:
             - listitem:
-                - paragraph: 20XX.XX – Present
-                - heading "Company A (placeholder)" [level=3]
-                - paragraph: Backend Engineer (placeholder)
+                - paragraph: /\d+\.\d+ – Present/
+                - heading "Ubicom Holdings, Inc." [level=3]
+                - paragraph: ETL Developer
                 - list:
-                    - listitem: Improved p99 latency of the XX API from XX ms to XX ms (placeholder)
-                    - listitem: Owned the XX platform from design through operations (placeholder)
-            - listitem:
-                - paragraph: 20XX.XX – 20XX.XX
-                - heading "Company B (placeholder)" [level=3]
-                - paragraph: Server-side Engineer (placeholder)
-                - list:
-                    - listitem: Cut batch processing time of the XX system by XX% (placeholder)
-            - listitem:
-                - paragraph: 20XX.XX – 20XX.XX
-                - heading "Company C (placeholder)" [level=3]
-                - paragraph: Software Engineer (placeholder)
-                - list:
-                    - listitem: Built an internal XX tool (placeholder)
+                    - listitem: /Since August \d+, I have worked on ETL updates and verification for an enterprise analytics platform\./
+                    - listitem: Used Python, PySpark, SQL, and AWS.
     - region "Tech stack":
         - heading "Tech stack" [level=2]
         - paragraph: Filled tags mark core technologies.
         - heading "AI-assisted development" [level=3]
         - list:
-            - listitem: ChatGPT
             - listitem: Claude Code
-            - listitem: IBM Consulting Advantage
+            - listitem: Codex
             - listitem: IBM Bob
-        - heading "Languages" [level=3]
+        - heading "Languages and processing" [level=3]
         - list:
-            - listitem: 'Core: Java (placeholder)'
-            - listitem: Go (placeholder)
-            - listitem: Python (placeholder)
+            - listitem: 'Core: Python'
+            - listitem: 'Core: SQL'
+            - listitem: Java
+            - listitem: PySpark
+            - listitem: JavaScript
+            - listitem: PHP
         - heading "Frameworks" [level=3]
         - list:
-            - listitem: 'Core: Spring Boot (placeholder)'
+            - listitem: Spring
         - heading "Databases" [level=3]
         - list:
-            - listitem: 'Core: PostgreSQL (placeholder)'
-            - listitem: Redis (placeholder)
-        - heading "Infrastructure & cloud" [level=3]
+            - listitem: PostgreSQL
+            - listitem: Amazon Aurora
+            - listitem: Amazon Redshift
+            - listitem: Oracle
+        - heading "Cloud" [level=3]
         - list:
-            - listitem: AWS (placeholder)
-            - listitem: Docker (placeholder)
-            - listitem: Kubernetes (placeholder)
-        - heading "Messaging & monitoring" [level=3]
+            - listitem: 'Core: AWS'
+            - listitem: AWS Glue
+        - heading "Tools" [level=3]
         - list:
-            - listitem: Kafka (placeholder)
-            - listitem: Prometheus (placeholder)
-        - heading "CI/CD & tools" [level=3]
-        - list:
-            - listitem: GitHub Actions (placeholder)
-            - listitem: Terraform (placeholder)
+            - listitem: GitHub
     - region "Certifications":
         - heading "Certifications" [level=2]
-        - term: 20XX.XX
-        - definition: XX Certification (placeholder)
-        - term: 20XX.XX
-        - definition: XX Engineer Examination (placeholder)
-        - term: Studying
-        - definition: Studying for XX (placeholder)
+        - term: /\d+\.\d+/
+        - definition: Japanese-Language Proficiency Test (JLPT) N1
 - contentinfo:
     - list "Contact":
         - listitem:

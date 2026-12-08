@@ -19,52 +19,56 @@
         - list:
             - listitem:
                 - link "日本語":
-                    - /url: /ja/projects/alerting/
+                    - /url: /ja/projects/legal-search/
             - listitem: English
     - button "Dark mode"
 - main:
     - link "All projects":
         - /url: /en/projects/
-    - heading "Reworking monitoring and alert settings (placeholder)" [level=1]
-    - paragraph: A one-sentence summary of reworking Company B's alert settings, which produced many false alarms. (placeholder)
+    - paragraph: Featured projects
+    - heading "SQL Tuning for Legal Information Search" [level=1]
+    - paragraph: Developed an external web API for a legal information search site and tuned SQL for two slow search conditions found in testing.
     - term: Period
-    - definition: 20XX.XX – 20XX.XX
+    - definition: /\d+\.\d+ – \d+\.\d+/
     - term: Role
-    - definition: Operations improvement (placeholder)
+    - definition: API design, development, and testing
     - term: Phases
     - definition:
         - list:
             - listitem: Requirements (not handled)
             - listitem: Design (handled)
-            - listitem: Development (not handled)
-            - listitem: Testing (not handled)
-            - listitem: Operations (handled)
+            - listitem: Development (handled)
+            - listitem: Testing (handled)
+            - listitem: Operations (not handled)
     - term: Tech
     - definition:
         - list:
-            - listitem: Datadog (placeholder)
-            - listitem: AWS (placeholder)
+            - listitem: Java
+            - listitem: PHP
+            - listitem: Spring
+            - listitem: PostgreSQL
+            - listitem: Tomcat
     - region "Challenge":
         - heading "Challenge" [level=2]
-        - paragraph: Describes how frequent false alerts led to real incidents being missed. (placeholder)
+        - paragraph: Testing revealed slow responses for two specific search conditions.
     - region "Design":
         - heading "Design" [level=2]
-        - paragraph: Describes the new alert thresholds and routing policy, and the scope I owned. (placeholder)
-        - list:
-            - listitem: Set a severity per service and split notification targets (placeholder)
+        - paragraph: I ran parts of the SQL separately to isolate slow statements and revised the affected queries.
     - region "Results":
         - heading "Results" [level=2]
         - list:
-            - listitem: False alerts (placeholder) XX → X per month
+            - listitem: /Response time for condition 1 About \d+ s → 1 s/
+            - listitem: Response time for condition 2 About 8 s → 1 s
+        - paragraph: I checked the result counts and ordering. The timings apply only to the two tested conditions.
     - region "Tech":
         - heading "Tech" [level=2]
-        - term: Monitoring / platform
-        - definition: Datadog (placeholder) / AWS (placeholder)
+        - term: Stack
+        - definition: Java / PHP / Spring / PostgreSQL / Tomcat
     - navigation "More projects":
-        - link "Previous project API cleanup for the internal admin console (placeholder)":
-            - /url: /en/projects/admin-api/
-        - link "Next project Order processing API redesign (placeholder)":
-            - /url: /en/projects/order-api/
+        - link "Previous project ETL Improvements for an Analytics Platform":
+            - /url: /en/projects/data-platform/
+        - link "Next project Screen Requirements for a Newspaper Archive":
+            - /url: /en/projects/newspaper-archive/
 - contentinfo:
     - list "Contact":
         - listitem:

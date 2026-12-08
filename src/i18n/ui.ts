@@ -59,7 +59,7 @@ const ja = {
   projects: {
     intro:
       '課題・設計・結果を、担当した工程とあわせてまとめています。カードを選ぶと詳細を表示します。',
-    others: 'その他のプロジェクト',
+    others: '個人開発',
   },
   contact: {
     // 연락 수단 목록의 시각적으로 숨긴 제목
@@ -259,7 +259,7 @@ const en: UiText = {
   projects: {
     intro:
       'Each project covers the challenge, design, and results, along with the phases I handled. Select a card for details.',
-    others: 'Other projects',
+    others: 'Personal projects',
   },
   contact: {
     methods: 'Contact methods',

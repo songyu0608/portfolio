@@ -1,0 +1,33 @@
+placeholder: false
+title: SQL Tuning for Legal Information Search
+summary: Developed an external web API for a legal information search site and tuned SQL for two slow search conditions found in testing.
+period: 2020.02 – 2021.05
+role: API design, development, and testing
+highlights:
+  - 'Two tested conditions: about 30 s to 1 s and 8 s to 1 s'
+  - Verified result counts and order after the changes
+tech:
+  - Java
+  - PHP
+  - Spring
+  - PostgreSQL
+  - Tomcat
+phases:
+  - design
+  - development
+  - testing
+challenge:
+  body: Testing revealed slow responses for two specific search conditions.
+design:
+  body: I ran parts of the SQL separately to isolate slow statements and revised the affected queries.
+result:
+  metrics:
+    - label: Response time for condition 1
+      value: About 30 s → 1 s
+    - label: Response time for condition 2
+      value: About 8 s → 1 s
+  body: I checked the result counts and ordering. The timings apply only to the two tested conditions.
+techDetails:
+  - label: Stack
+    value: Java / PHP / Spring / PostgreSQL / Tomcat
+featuredOrder: 2

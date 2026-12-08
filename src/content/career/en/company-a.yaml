@@ -1,11 +1,9 @@
-# Placeholder copy (docs/CONTENT.md). Company names stay as "Company A"; numbers and dates stay as symbols.
-# Replace the values and set placeholder to false when the real copy arrives. Use only publicly shareable company names.
-placeholder: true
-company: Company A (placeholder)
-period: 20XX.XX – Present
-role: Backend Engineer (placeholder)
+placeholder: false
+company: Ubicom Holdings, Inc.
+period: 2026.07 – Present
+role: ETL Developer
 highlights:
-  - Improved p99 latency of the XX API from XX ms to XX ms (placeholder)
-  - Owned the XX platform from design through operations (placeholder)
+  - Since August 2026, I have worked on ETL updates and verification for an enterprise analytics platform.
+  - Used Python, PySpark, SQL, and AWS.
 order: 1
 current: true

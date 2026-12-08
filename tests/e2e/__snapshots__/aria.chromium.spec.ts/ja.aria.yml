@@ -25,8 +25,8 @@
 - main:
     - region "チェ ソンギュ":
         - heading "チェ ソンギュ" [level=1]
-        - paragraph: バックエンドエンジニア（仮）
-        - paragraph: 止まらないバックエンドを、設計から運用まで一貫して担当します。（仮）
+        - paragraph: バックエンドエンジニア｜データ基盤・AI活用
+        - paragraph: 経営分析基盤のETL改修を担当。画面要件の整理からAPI開発、SQLの性能改善、テストまで。
         - link "プロジェクトを見る":
             - /url: /ja/projects/
         - link "連絡する":
@@ -35,52 +35,21 @@
         - heading "主な技術" [level=2]
         - paragraph: 塗りつぶしたタグは主軸の技術です。
         - list:
-            - listitem: 主軸： Java（仮）
-            - listitem: 主軸： Spring Boot（仮）
-            - listitem: 主軸： PostgreSQL（仮）
-            - listitem: AWS（仮）
-            - listitem: Redis（仮）
+            - listitem: 主軸： Python
+            - listitem: 主軸： SQL
+            - listitem: 主軸： AWS
+            - listitem: Java
     - region "代表プロジェクト":
         - heading "代表プロジェクト" [level=2]
         - list:
             - listitem:
                 - article:
-                    - heading "注文処理 API の再設計（仮）" [level=3]:
-                        - link "注文処理 API の再設計（仮）":
-                            - /url: /ja/projects/order-api/
-                    - paragraph: A社の注文処理 API が抱えていた性能課題と、その再設計の内容を一文で要約します。（仮）
-                    - term: 期間
-                    - definition: 20XX.XX – 20XX.XX
-                    - term: 担当工程
-                    - definition:
-                        - list:
-                            - listitem: 要件定義 （担当）
-                            - listitem: 設計 （担当）
-                            - listitem: 開発 （担当）
-                            - listitem: テスト （担当）
-                            - listitem: 運用 （担当外）
-                    - term: 役割
-                    - definition: 設計・実装リード（仮）
-                    - term: 成果
-                    - definition:
-                        - list:
-                            - listitem: p99 レイテンシ XX ms → XX ms（仮）
-                            - listitem: ピーク時のエラー率を 〇〇% 削減（仮）
-                    - term: 技術
-                    - definition:
-                        - list:
-                            - listitem: Java（仮）
-                            - listitem: Spring Boot（仮）
-                            - listitem: PostgreSQL（仮）
-                            - listitem: Kafka（仮）
-            - listitem:
-                - article:
-                    - heading "社内データ連携基盤の構築（仮）" [level=3]:
-                        - link "社内データ連携基盤の構築（仮）":
+                    - heading "経営分析基盤のETL改修" [level=3]:
+                        - link "経営分析基盤のETL改修":
                             - /url: /ja/projects/data-platform/
-                    - paragraph: B社で部署ごとに分かれていたデータ連携を、共通の基盤にまとめた取り組みを一文で要約します。（仮）
+                    - paragraph: 経営分析基盤の既存ETLジョブを改修し、処理結果をローカルで検証しました。
                     - term: 期間
-                    - definition: 20XX.XX – 20XX.XX
+                    - definition: /\d+\.\d+ – 現在/
                     - term: 担当工程
                     - definition:
                         - list:
@@ -88,48 +57,84 @@
                             - listitem: 設計 （担当）
                             - listitem: 開発 （担当）
                             - listitem: テスト （担当）
-                            - listitem: 運用 （担当）
+                            - listitem: 運用 （担当外）
                     - term: 役割
-                    - definition: バックエンド開発（仮）
+                    - definition: ETL開発・検証
                     - term: 成果
                     - definition:
                         - list:
-                            - listitem: 日次バッチの処理時間を 〇〇% 短縮（仮）
+                            - listitem: 既存ジョブの改修とローカル単体テストを担当
+                            - listitem: AIが生成したコードを既存ジョブと照合する手順を整備
                     - term: 技術
                     - definition:
                         - list:
-                            - listitem: Python（仮）
-                            - listitem: AWS（仮）
-                            - listitem: Terraform（仮）
+                            - listitem: Python
+                            - listitem: PySpark
+                            - listitem: SQL
+                            - listitem: AWS Glue
+                            - listitem: Amazon Aurora
+                            - listitem: Amazon Redshift
+                            - listitem: GitHub
             - listitem:
                 - article:
-                    - heading "認証サービスの分離と無停止移行（仮）" [level=3]:
-                        - link "認証サービスの分離と無停止移行（仮）":
-                            - /url: /ja/projects/auth-service/
-                    - paragraph: C社のモノリスから認証機能を切り出し、サービスを止めずに移行した取り組みを一文で要約します。（仮）
+                    - heading "法律情報検索のSQL改善" [level=3]:
+                        - link "法律情報検索のSQL改善":
+                            - /url: /ja/projects/legal-search/
+                    - paragraph: 法律情報検索サイトの外部Web APIを開発し、テストで見つけた2つの検索条件のSQLを改善しました。
                     - term: 期間
-                    - definition: 20XX.XX – 20XX.XX
+                    - definition: /\d+\.\d+ – \d+\.\d+/
+                    - term: 担当工程
+                    - definition:
+                        - list:
+                            - listitem: 要件定義 （担当外）
+                            - listitem: 設計 （担当）
+                            - listitem: 開発 （担当）
+                            - listitem: テスト （担当）
+                            - listitem: 運用 （担当外）
+                    - term: 役割
+                    - definition: API設計・実装・テスト
+                    - term: 成果
+                    - definition:
+                        - list:
+                            - listitem: /検索条件2件で約\d+秒→1秒、約8秒→1秒/
+                            - listitem: 検索結果の件数と並び順を確認
+                    - term: 技術
+                    - definition:
+                        - list:
+                            - listitem: Java
+                            - listitem: PHP
+                            - listitem: Spring
+                            - listitem: PostgreSQL
+                            - listitem: Tomcat
+            - listitem:
+                - article:
+                    - heading "新聞アーカイブ統合の画面要件整理" [level=3]:
+                        - link "新聞アーカイブ統合の画面要件整理":
+                            - /url: /ja/projects/newspaper-archive/
+                    - paragraph: 新聞社2社の表示要件を比較し、画面モックを使って合意形成を支援しました。
+                    - term: 期間
+                    - definition: /\d+\.\d+ – \d+\.\d+/
                     - term: 担当工程
                     - definition:
                         - list:
                             - listitem: 要件定義 （担当）
-                            - listitem: 設計 （担当）
+                            - listitem: 設計 （担当外）
                             - listitem: 開発 （担当外）
                             - listitem: テスト （担当外）
-                            - listitem: 運用 （担当）
+                            - listitem: 運用 （担当外）
                     - term: 役割
-                    - definition: 設計・移行計画（仮）
+                    - definition: サブリーダー・画面要件定義
                     - term: 成果
                     - definition:
                         - list:
-                            - listitem: 月間 〇〇 万リクエストを無停止で移行（仮）
-                            - listitem: 認証関連の障害を月 〇 件 → 〇 件（仮）
+                            - listitem: 会議中に画面モックを修正し、変更案をその場で比較
+                            - listitem: 共通項目と各社固有の表示項目を整理
                     - term: 技術
                     - definition:
                         - list:
-                            - listitem: Go（仮）
-                            - listitem: Redis（仮）
-                            - listitem: Kubernetes（仮）
+                            - listitem: HTML
+                            - listitem: CSS
+                            - listitem: Excel
         - link "すべてのプロジェクト":
             - /url: /ja/projects/
 - contentinfo:

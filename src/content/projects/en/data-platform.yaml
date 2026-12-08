@@ -1,28 +1,32 @@
-placeholder: true
-title: Shared data integration platform (placeholder)
-summary: A one-sentence summary of consolidating Company B's per-team data integrations into a shared platform. (placeholder)
-period: 20XX.XX – 20XX.XX
-role: Backend development (placeholder)
+placeholder: false
+title: ETL Improvements for an Analytics Platform
+summary: Updated existing ETL jobs and verified results locally.
+period: 2026.08 – Present
+role: ETL development and verification
 highlights:
-  - Daily batch time reduced by XX% (placeholder)
-tech: [Python (placeholder), AWS (placeholder), Terraform (placeholder)]
-featuredOrder: 2
-phases: [design, development, testing, operation]
+  - Updated existing jobs and ran local unit tests
+  - Documented how to compare AI-generated code with existing jobs
+tech:
+  - Python
+  - PySpark
+  - SQL
+  - AWS Glue
+  - Amazon Aurora
+  - Amazon Redshift
+  - GitHub
+phases:
+  - design
+  - development
+  - testing
 challenge:
-  body: Describes how per-team data integrations had multiplied and made incidents and changes slow, along with the number of integrations and data volume. (placeholder)
-  points:
-    - XX integration jobs, XX GB of data per day (placeholder)
+  body: The existing jobs needed changes that met new requirements without diverging from established patterns.
 design:
-  body: Describes the shared platform's structure, how existing integrations were moved over in stages, and the scope I owned. (placeholder)
-  points:
-    - Unified integrations under shared job definitions and monitoring (placeholder)
+  body: I compared implementations and SQL style with existing jobs, prepared a Python reference and review procedure, and assessed whether out-of-scope AI suggestions were needed before implementation.
 result:
-  metrics:
-    - label: Daily batch time (placeholder)
-      value: XX% shorter
-  body: Notes on what changed in operations, such as incident handling and support requests. (placeholder)
+  body: I checked processing results with local unit tests. My scope covered changes and local verification, not production rollout.
 techDetails:
-  - label: Language
-    value: Python (placeholder)
-  - label: Infrastructure
-    value: AWS (placeholder) / Terraform (placeholder)
+  - label: Languages and processing
+    value: Python / PySpark / SQL
+  - label: Cloud and version control
+    value: AWS Glue / Amazon Aurora / Amazon Redshift / GitHub
+featuredOrder: 1

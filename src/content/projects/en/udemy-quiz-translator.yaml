@@ -1,0 +1,26 @@
+placeholder: false
+title: Japanese Translation Extension for Udemy Quizzes
+summary: A Chrome extension that displays Japanese translations for English Udemy quizzes.
+period: Personal project
+role: Personal project
+highlights:
+  - Dictionary handling for technical terms
+  - Stale translations do not overwrite a newly opened question
+tech:
+  - JavaScript
+  - Chrome Extensions
+  - Chrome Translator API
+phases:
+  - design
+  - development
+  - testing
+challenge:
+  body: I wanted to read English quiz questions and answer choices without switching away from the study page.
+design:
+  body: The extension uses Chrome’s Translator API to display Japanese translations. When a dictionary placeholder is lost, it retries without dictionary protection.
+result:
+  body: Implemented in-page translation and dictionary handling, with tests for the dictionary logic.
+techDetails:
+  - label: Implementation
+    value: JavaScript / Chrome Extensions / Chrome Translator API
+order: 1

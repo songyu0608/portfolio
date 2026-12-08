@@ -1,0 +1,83 @@
+- link "本文へ移動":
+    - /url: '#main'
+- banner:
+    - link "choi":
+        - /url: /ja/
+    - navigation "メイン":
+        - list:
+            - listitem:
+                - link "経歴":
+                    - /url: /ja/about/
+            - listitem:
+                - link "プロジェクト":
+                    - /url: /ja/projects/
+            - listitem:
+                - link "連絡先":
+                    - /url: /ja/contact/
+    - button "コマンドパレットを開く"
+    - navigation "言語":
+        - list:
+            - listitem: 日本語
+            - listitem:
+                - link "English":
+                    - /url: /en/projects/legal-search/
+    - button "ダークモード"
+- main:
+    - link "プロジェクト一覧":
+        - /url: /ja/projects/
+    - paragraph: 代表プロジェクト
+    - heading "法律情報検索のSQL改善" [level=1]
+    - paragraph: 法律情報検索サイトの外部Web APIを開発し、テストで見つけた2つの検索条件のSQLを改善しました。
+    - term: 期間
+    - definition: /\d+\.\d+ – \d+\.\d+/
+    - term: 役割
+    - definition: API設計・実装・テスト
+    - term: 担当工程
+    - definition:
+        - list:
+            - listitem: 要件定義 （担当外）
+            - listitem: 設計 （担当）
+            - listitem: 開発 （担当）
+            - listitem: テスト （担当）
+            - listitem: 運用 （担当外）
+    - term: 技術
+    - definition:
+        - list:
+            - listitem: Java
+            - listitem: PHP
+            - listitem: Spring
+            - listitem: PostgreSQL
+            - listitem: Tomcat
+    - region "課題":
+        - heading "課題" [level=2]
+        - paragraph: テスト中に、特定の検索条件で応答が遅いことが分かりました。
+    - region "設計":
+        - heading "設計" [level=2]
+        - paragraph: SQLを分解して実行し、遅い箇所を切り分けてクエリを修正しました。
+    - region "結果":
+        - heading "結果" [level=2]
+        - list:
+            - listitem: /検索条件1の応答時間 約\d+秒 → 1秒/
+            - listitem: 検索条件2の応答時間 約8秒 → 1秒
+        - paragraph: 変更後に結果の件数と並び順を確認しました。数値はテストで確認した2条件に限ります。
+    - region "技術":
+        - heading "技術" [level=2]
+        - term: 開発環境
+        - definition: Java / PHP / Spring / PostgreSQL / Tomcat
+    - navigation "ほかのプロジェクト":
+        - link "前のプロジェクト 経営分析基盤のETL改修":
+            - /url: /ja/projects/data-platform/
+        - link "次のプロジェクト 新聞アーカイブ統合の画面要件整理":
+            - /url: /ja/projects/newspaper-archive/
+- contentinfo:
+    - list "連絡先":
+        - listitem:
+            - link "メール":
+                - /url: mailto:songyu0608@gmail.com
+        - listitem:
+            - link "GitHub":
+                - /url: https://github.com/songyu0608
+        - listitem:
+            - link "LinkedIn":
+                - /url: https://www.linkedin.com/in/songyu0608
+    - paragraph: /© \d+ choi/

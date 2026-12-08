@@ -25,7 +25,7 @@
 - main:
     - region "Contact":
         - heading "Contact" [level=1]
-        - paragraph: For job opportunities or project inquiries, please contact me by email. I usually reply within X business days. (placeholder)
+        - paragraph: For job opportunities or project inquiries, please contact me by email.
     - region "Contact methods":
         - heading "Contact methods" [level=2]
         - list:

@@ -25,71 +25,53 @@
 - main:
     - region "経歴":
         - heading "経歴" [level=1]
-        - paragraph: チェ ソンギュ バックエンドエンジニア（仮）
+        - paragraph: チェ ソンギュ バックエンドエンジニア｜データ基盤・AI活用
     - region "職歴":
         - heading "職歴" [level=2]
         - list:
             - listitem:
-                - paragraph: 20XX.XX – 現在
-                - heading "A社（仮）" [level=3]
-                - paragraph: バックエンドエンジニア（仮）
+                - paragraph: /\d+\.\d+ – 現在/
+                - heading "株式会社Ubicomホールディングス" [level=3]
+                - paragraph: ETL開発メンバー
                 - list:
-                    - listitem: 〇〇 API の p99 レイテンシを XX ms から XX ms に改善（仮）
-                    - listitem: 〇〇 基盤の設計から運用までを担当（仮）
-            - listitem:
-                - paragraph: 20XX.XX – 20XX.XX
-                - heading "B社（仮）" [level=3]
-                - paragraph: サーバーサイドエンジニア（仮）
-                - list:
-                    - listitem: 〇〇 システムのバッチ処理時間を 〇〇% 短縮（仮）
-            - listitem:
-                - paragraph: 20XX.XX – 20XX.XX
-                - heading "C社（仮）" [level=3]
-                - paragraph: ソフトウェアエンジニア（仮）
-                - list:
-                    - listitem: 社内向け 〇〇 ツールの開発（仮）
+                    - listitem: /\d+年8月から、企業の経営分析基盤におけるETL処理の改修・検証を担当。/
+                    - listitem: Python、PySpark、SQL、AWSを使用。
     - region "技術スタック":
         - heading "技術スタック" [level=2]
         - paragraph: 塗りつぶしたタグは主軸の技術です。
         - heading "AI活用開発 AI-assisted development" [level=3]
         - list:
-            - listitem: ChatGPT
             - listitem: Claude Code
-            - listitem: IBM Consulting Advantage
+            - listitem: Codex
             - listitem: IBM Bob
-        - heading "言語 Languages" [level=3]
+        - heading "言語・処理 Languages and processing" [level=3]
         - list:
-            - listitem: 主軸： Java（仮）
-            - listitem: Go（仮）
-            - listitem: Python（仮）
+            - listitem: 主軸： Python
+            - listitem: 主軸： SQL
+            - listitem: Java
+            - listitem: PySpark
+            - listitem: JavaScript
+            - listitem: PHP
         - heading "フレームワーク Frameworks" [level=3]
         - list:
-            - listitem: 主軸： Spring Boot（仮）
+            - listitem: Spring
         - heading "データベース Databases" [level=3]
         - list:
-            - listitem: 主軸： PostgreSQL（仮）
-            - listitem: Redis（仮）
-        - heading "インフラ・クラウド Infrastructure & cloud" [level=3]
+            - listitem: PostgreSQL
+            - listitem: Amazon Aurora
+            - listitem: Amazon Redshift
+            - listitem: Oracle
+        - heading "クラウド Cloud" [level=3]
         - list:
-            - listitem: AWS（仮）
-            - listitem: Docker（仮）
-            - listitem: Kubernetes（仮）
-        - heading "メッセージング・監視 Messaging & monitoring" [level=3]
+            - listitem: 主軸： AWS
+            - listitem: AWS Glue
+        - heading "ツール Tools" [level=3]
         - list:
-            - listitem: Kafka（仮）
-            - listitem: Prometheus（仮）
-        - heading "CI/CD・ツール CI/CD & tools" [level=3]
-        - list:
-            - listitem: GitHub Actions（仮）
-            - listitem: Terraform（仮）
+            - listitem: GitHub
     - region "資格":
         - heading "資格" [level=2]
-        - term: 20XX.XX
-        - definition: 〇〇 認定資格（仮）
-        - term: 20XX.XX
-        - definition: 〇〇 技術者試験（仮）
-        - term: 学習中
-        - definition: 〇〇（仮） 取得に向けて学習中
+        - term: /\d+\.\d+/
+        - definition: 日本語能力試験 N1
 - contentinfo:
     - list "連絡先":
         - listitem:

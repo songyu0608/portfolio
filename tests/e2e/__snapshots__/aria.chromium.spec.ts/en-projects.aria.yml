@@ -31,42 +31,12 @@
         - list:
             - listitem:
                 - article:
-                    - heading "Order processing API redesign (placeholder)" [level=3]:
-                        - link "Order processing API redesign (placeholder)":
-                            - /url: /en/projects/order-api/
-                    - paragraph: A one-sentence summary of the performance issues in Company A's order processing API and how it was redesigned. (placeholder)
-                    - term: Period
-                    - definition: 20XX.XX – 20XX.XX
-                    - term: Phases
-                    - definition:
-                        - list:
-                            - listitem: Requirements (handled)
-                            - listitem: Design (handled)
-                            - listitem: Development (handled)
-                            - listitem: Testing (handled)
-                            - listitem: Operations (not handled)
-                    - term: Role
-                    - definition: Design and implementation lead (placeholder)
-                    - term: Results
-                    - definition:
-                        - list:
-                            - listitem: p99 latency XX ms → XX ms (placeholder)
-                            - listitem: Peak error rate reduced by XX% (placeholder)
-                    - term: Tech
-                    - definition:
-                        - list:
-                            - listitem: Java (placeholder)
-                            - listitem: Spring Boot (placeholder)
-                            - listitem: PostgreSQL (placeholder)
-                            - listitem: Kafka (placeholder)
-            - listitem:
-                - article:
-                    - heading "Shared data integration platform (placeholder)" [level=3]:
-                        - link "Shared data integration platform (placeholder)":
+                    - heading "ETL Improvements for an Analytics Platform" [level=3]:
+                        - link "ETL Improvements for an Analytics Platform":
                             - /url: /en/projects/data-platform/
-                    - paragraph: A one-sentence summary of consolidating Company B's per-team data integrations into a shared platform. (placeholder)
+                    - paragraph: Updated existing ETL jobs and verified results locally.
                     - term: Period
-                    - definition: 20XX.XX – 20XX.XX
+                    - definition: /\d+\.\d+ – Present/
                     - term: Phases
                     - definition:
                         - list:
@@ -74,97 +44,111 @@
                             - listitem: Design (handled)
                             - listitem: Development (handled)
                             - listitem: Testing (handled)
-                            - listitem: Operations (handled)
+                            - listitem: Operations (not handled)
                     - term: Role
-                    - definition: Backend development (placeholder)
+                    - definition: ETL development and verification
                     - term: Results
                     - definition:
                         - list:
-                            - listitem: Daily batch time reduced by XX% (placeholder)
+                            - listitem: Updated existing jobs and ran local unit tests
+                            - listitem: Documented how to compare AI-generated code with existing jobs
                     - term: Tech
                     - definition:
                         - list:
-                            - listitem: Python (placeholder)
-                            - listitem: AWS (placeholder)
-                            - listitem: Terraform (placeholder)
+                            - listitem: Python
+                            - listitem: PySpark
+                            - listitem: SQL
+                            - listitem: AWS Glue
+                            - listitem: Amazon Aurora
+                            - listitem: Amazon Redshift
+                            - listitem: GitHub
             - listitem:
                 - article:
-                    - heading "Extracting the auth service with zero downtime (placeholder)" [level=3]:
-                        - link "Extracting the auth service with zero downtime (placeholder)":
-                            - /url: /en/projects/auth-service/
-                    - paragraph: A one-sentence summary of splitting authentication out of Company C's monolith and migrating it without downtime. (placeholder)
+                    - heading "SQL Tuning for Legal Information Search" [level=3]:
+                        - link "SQL Tuning for Legal Information Search":
+                            - /url: /en/projects/legal-search/
+                    - paragraph: Developed an external web API for a legal information search site and tuned SQL for two slow search conditions found in testing.
                     - term: Period
-                    - definition: 20XX.XX – 20XX.XX
+                    - definition: /\d+\.\d+ – \d+\.\d+/
+                    - term: Phases
+                    - definition:
+                        - list:
+                            - listitem: Requirements (not handled)
+                            - listitem: Design (handled)
+                            - listitem: Development (handled)
+                            - listitem: Testing (handled)
+                            - listitem: Operations (not handled)
+                    - term: Role
+                    - definition: API design, development, and testing
+                    - term: Results
+                    - definition:
+                        - list:
+                            - listitem: "/Two tested conditions: about \\d+ s to 1 s and 8 s to 1 s/"
+                            - listitem: Verified result counts and order after the changes
+                    - term: Tech
+                    - definition:
+                        - list:
+                            - listitem: Java
+                            - listitem: PHP
+                            - listitem: Spring
+                            - listitem: PostgreSQL
+                            - listitem: Tomcat
+            - listitem:
+                - article:
+                    - heading "Screen Requirements for a Newspaper Archive" [level=3]:
+                        - link "Screen Requirements for a Newspaper Archive":
+                            - /url: /en/projects/newspaper-archive/
+                    - paragraph: Compared display requirements from two newspaper companies and used a mockup to help them reach agreement.
+                    - term: Period
+                    - definition: /\d+\.\d+ – \d+\.\d+/
                     - term: Phases
                     - definition:
                         - list:
                             - listitem: Requirements (handled)
-                            - listitem: Design (handled)
+                            - listitem: Design (not handled)
                             - listitem: Development (not handled)
                             - listitem: Testing (not handled)
-                            - listitem: Operations (handled)
+                            - listitem: Operations (not handled)
                     - term: Role
-                    - definition: Design and migration planning (placeholder)
+                    - definition: Sub-lead, screen requirements
                     - term: Results
                     - definition:
                         - list:
-                            - listitem: Migrated XX M requests per month with zero downtime (placeholder)
-                            - listitem: Auth-related incidents per month X → X (placeholder)
+                            - listitem: Adjusted screen mockups during meetings
+                            - listitem: Organized shared and company-specific display fields
                     - term: Tech
                     - definition:
                         - list:
-                            - listitem: Go (placeholder)
-                            - listitem: Redis (placeholder)
-                            - listitem: Kubernetes (placeholder)
-    - region "Other projects":
-        - heading "Other projects" [level=2]
+                            - listitem: HTML
+                            - listitem: CSS
+                            - listitem: Excel
+    - region "Personal projects":
+        - heading "Personal projects" [level=2]
         - list:
             - listitem:
                 - article:
-                    - heading "API cleanup for the internal admin console (placeholder)" [level=3]:
-                        - link "API cleanup for the internal admin console (placeholder)":
-                            - /url: /en/projects/admin-api/
-                    - paragraph: A one-sentence summary of organizing the APIs behind Company A's admin console and unifying their response format. (placeholder)
+                    - heading "Japanese Translation Extension for Udemy Quizzes" [level=3]:
+                        - link "Japanese Translation Extension for Udemy Quizzes":
+                            - /url: /en/projects/udemy-quiz-translator/
+                    - paragraph: A Chrome extension that displays Japanese translations for English Udemy quizzes.
                     - term: Period
-                    - definition: 20XX.XX – 20XX.XX
+                    - definition: Personal project
                     - term: Role
-                    - definition: API development (placeholder)
+                    - definition: Personal project
                     - term: Phases
                     - definition:
                         - list:
                             - listitem: Requirements (not handled)
-                            - listitem: Design (not handled)
+                            - listitem: Design (handled)
                             - listitem: Development (handled)
                             - listitem: Testing (handled)
                             - listitem: Operations (not handled)
                     - term: Tech
                     - definition:
                         - list:
-                            - listitem: Java (placeholder)
-                            - listitem: MySQL (placeholder)
-            - listitem:
-                - article:
-                    - heading "Reworking monitoring and alert settings (placeholder)" [level=3]:
-                        - link "Reworking monitoring and alert settings (placeholder)":
-                            - /url: /en/projects/alerting/
-                    - paragraph: A one-sentence summary of reworking Company B's alert settings, which produced many false alarms. (placeholder)
-                    - term: Period
-                    - definition: 20XX.XX – 20XX.XX
-                    - term: Role
-                    - definition: Operations improvement (placeholder)
-                    - term: Phases
-                    - definition:
-                        - list:
-                            - listitem: Requirements (not handled)
-                            - listitem: Design (handled)
-                            - listitem: Development (not handled)
-                            - listitem: Testing (not handled)
-                            - listitem: Operations (handled)
-                    - term: Tech
-                    - definition:
-                        - list:
-                            - listitem: Datadog (placeholder)
-                            - listitem: AWS (placeholder)
+                            - listitem: JavaScript
+                            - listitem: Chrome Extensions
+                            - listitem: Chrome Translator API
 - contentinfo:
     - list "Contact":
         - listitem:
