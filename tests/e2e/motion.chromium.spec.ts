@@ -122,11 +122,39 @@ for (const mode of ['reduce', 'no-preference'] as const) {
       page,
     }) => {
       await page.goto(pageOf('about').path, { waitUntil: 'networkidle' });
-      const names = (await animationNames(page)).filter((name) =>
-        name.includes('timeline'),
-      );
-      if (on) expect(names.length).toBeGreaterThan(0);
-      else expect(names).toEqual([]);
+      const timeline = page.locator('main ol').first();
+      const entries = timeline.locator(':scope > li');
+      await expect(entries.first()).toBeVisible();
+
+      // 경력이 한 건이면 연결선이 없다. 실제 콘텐츠는 그대로 두고, 테스트
+      // 문서에서만 항목을 복제해 연결선의 모션이 켜지고 꺼지는지 확인한다.
+      if ((await entries.count()) === 1) {
+        expect(await animationNames(page)).not.toEqual(
+          expect.arrayContaining([
+            expect.stringContaining('timeline-line-fill'),
+          ]),
+        );
+        await timeline.evaluate((element) => {
+          const entry = element.firstElementChild;
+          if (entry) element.append(entry.cloneNode(true));
+        });
+        await expect(entries).toHaveCount(2);
+      }
+
+      if (on) {
+        await expect
+          .poll(() => animationNames(page))
+          .toEqual(
+            expect.arrayContaining([
+              expect.stringContaining('timeline-line-fill'),
+            ]),
+          );
+      } else {
+        const names = (await animationNames(page)).filter((name) =>
+          name.includes('timeline'),
+        );
+        expect(names).toEqual([]);
+      }
     });
 
     test(`명령 팔레트 열림 애니메이션이 ${on ? '동작한다' : '꺼진다'}`, async ({
