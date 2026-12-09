@@ -3,7 +3,7 @@ company: 株式会社Ubicomホールディングス
 period: 2026.07 – 現在
 role: ETL開発メンバー
 highlights:
-  - 2026年8月から、企業の経営分析基盤におけるETL処理の改修・検証を担当。
-  - Python、PySpark、SQL、AWSを使用。
+  - 2026年8月から、経営分析基盤のETL開発に参加しています。
+  - 仕様資料と既存ジョブを調べ、改修案をまとめ、集計・配賦処理を実装してローカルで検証しています。
 order: 1
 current: true

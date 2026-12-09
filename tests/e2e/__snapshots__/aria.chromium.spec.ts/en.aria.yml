@@ -44,10 +44,10 @@
         - list:
             - listitem:
                 - article:
-                    - heading "ETL Improvements for an Analytics Platform" [level=3]:
-                        - link "ETL Improvements for an Analytics Platform":
+                    - heading "ETL for Management Reporting" [level=3]:
+                        - link "ETL for Management Reporting":
                             - /url: /en/projects/data-platform/
-                    - paragraph: Updated existing ETL jobs and verified results locally.
+                    - paragraph: I investigated and implemented an adjustment that allocates the difference between accounting data and the income statement across organizational units.
                     - term: Period
                     - definition: /\d+\.\d+ – Present/
                     - term: Phases
@@ -59,12 +59,11 @@
                             - listitem: Testing (handled)
                             - listitem: Operations (not handled)
                     - term: Role
-                    - definition: ETL development and verification
+                    - definition: ETL developer
                     - term: Results
                     - definition:
                         - list:
-                            - listitem: Updated existing jobs and ran local unit tests
-                            - listitem: Documented how to compare AI-generated code with existing jobs
+                            - listitem: Local unit tests confirmed that the allocations added up to the difference being corrected.
                     - term: Tech
                     - definition:
                         - list:
@@ -77,10 +76,10 @@
                             - listitem: GitHub
             - listitem:
                 - article:
-                    - heading "SQL Tuning for Legal Information Search" [level=3]:
-                        - link "SQL Tuning for Legal Information Search":
+                    - heading "API Development and SQL Tuning for Legal Search" [level=3]:
+                        - link "API Development and SQL Tuning for Legal Search":
                             - /url: /en/projects/legal-search/
-                    - paragraph: Developed an external web API for a legal information search site and tuned SQL for two slow search conditions found in testing.
+                    - paragraph: I designed, implemented and tested a web API for external systems and investigated slow searches.
                     - term: Period
                     - definition: /\d+\.\d+ – \d+\.\d+/
                     - term: Phases
@@ -92,43 +91,42 @@
                             - listitem: Testing (handled)
                             - listitem: Operations (not handled)
                     - term: Role
-                    - definition: API design, development, and testing
+                    - definition: Developer
                     - term: Results
                     - definition:
                         - list:
-                            - listitem: "/Two tested conditions: about \\d+ s to 1 s and 8 s to 1 s/"
-                            - listitem: Verified result counts and order after the changes
+                            - listitem: I repeated the affected searches to check response times, result counts and ordering.
                     - term: Tech
                     - definition:
                         - list:
+                            - listitem: SQL
                             - listitem: Java
                             - listitem: PHP
-                            - listitem: Spring
+                            - listitem: Spring Framework
                             - listitem: PostgreSQL
-                            - listitem: Tomcat
+                            - listitem: Apache Tomcat
             - listitem:
                 - article:
-                    - heading "Screen Requirements for a Newspaper Archive" [level=3]:
-                        - link "Screen Requirements for a Newspaper Archive":
+                    - heading "Screen and Report Design for a Newspaper Archive" [level=3]:
+                        - link "Screen and Report Design for a Newspaper Archive":
                             - /url: /en/projects/newspaper-archive/
-                    - paragraph: Compared display requirements from two newspaper companies and used a mockup to help them reach agreement.
+                    - paragraph: I gathered requirements and designed screens and reports for a shared archive of articles, photos and videos.
                     - term: Period
                     - definition: /\d+\.\d+ – \d+\.\d+/
                     - term: Phases
                     - definition:
                         - list:
                             - listitem: Requirements (handled)
-                            - listitem: Design (not handled)
+                            - listitem: Design (handled)
                             - listitem: Development (not handled)
                             - listitem: Testing (not handled)
                             - listitem: Operations (not handled)
                     - term: Role
-                    - definition: Sub-lead, screen requirements
+                    - definition: Deputy team lead
                     - term: Results
                     - definition:
                         - list:
-                            - listitem: Adjusted screen mockups during meetings
-                            - listitem: Organized shared and company-specific display fields
+                            - listitem: I revised mockups in meetings to compare the publishers’ requests and recorded the agreed fields and layouts in the designs.
                     - term: Tech
                     - definition:
                         - list:

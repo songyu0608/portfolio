@@ -25,4 +25,4 @@ result:
 techDetails:
   - label: 実装
     value: JavaScript / Chrome Extensions / Chrome Translator API
-order: 1
+order: 5

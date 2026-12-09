@@ -3,7 +3,7 @@ company: Ubicom Holdings, Inc.
 period: 2026.07 – Present
 role: ETL Developer
 highlights:
-  - Since August 2026, I have worked on ETL updates and verification for an enterprise analytics platform.
-  - Used Python, PySpark, SQL, and AWS.
+  - I joined the ETL project for a management reporting platform in August 2026.
+  - I review specifications and existing jobs, propose changes, implement aggregation and allocation logic, and verify the results locally.
 order: 1
 current: true

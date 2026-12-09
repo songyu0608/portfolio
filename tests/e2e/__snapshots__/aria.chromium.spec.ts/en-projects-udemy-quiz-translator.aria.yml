@@ -59,9 +59,9 @@
         - term: Implementation
         - definition: JavaScript / Chrome Extensions / Chrome Translator API
     - navigation "More projects":
-        - link "Previous project Screen Requirements for a Newspaper Archive":
-            - /url: /en/projects/newspaper-archive/
-        - link "Next project ETL Improvements for an Analytics Platform":
+        - link "Previous project Investigating Insurance Agency Commission Discrepancies":
+            - /url: /en/projects/insurance-commission-operations/
+        - link "Next project ETL for Management Reporting":
             - /url: /en/projects/data-platform/
 - contentinfo:
     - list "Contact":

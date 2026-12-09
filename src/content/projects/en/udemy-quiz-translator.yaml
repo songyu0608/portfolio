@@ -23,4 +23,4 @@ result:
 techDetails:
   - label: Implementation
     value: JavaScript / Chrome Extensions / Chrome Translator API
-order: 1
+order: 5

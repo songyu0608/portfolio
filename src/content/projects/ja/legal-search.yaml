@@ -1,35 +1,30 @@
 placeholder: false
-title:
-  - 法律情報検索の
-  - SQL改善
-summary: 法律情報検索サイトの外部Web APIを開発し、テストで見つけた2つの検索条件のSQLを改善しました。
+title: 法律情報検索のAPI開発とSQL改善
+summary: 外部連携用Web APIの詳細設計・実装・テストを担当し、検索の遅延を調査しました。
 period: 2020.02 – 2021.05
-role: API設計・実装・テスト
+role: 開発メンバー
 highlights:
-  - 検索条件2件で約30秒→1秒、約8秒→1秒
-  - 検索結果の件数と並び順を確認
+  - テストで遅延した条件を再測定し、応答時間と、検索結果の件数・並び順を確認しました。
 tech:
+  - SQL
   - Java
   - PHP
-  - Spring
+  - Spring Framework
   - PostgreSQL
-  - Tomcat
+  - Apache Tomcat
 phases:
   - design
   - development
   - testing
 challenge:
-  body: テスト中に、特定の検索条件で応答が遅いことが分かりました。
+  body: 法律情報サイトの刷新に伴い、外部システムと連携するWeb APIとデータベース処理を開発しました。開発後、画面ごとに検索条件を変えて応答時間を測ると、特定の条件に限って結果が返るまでに時間がかかりました。
 design:
-  body: SQLを分解して実行し、遅い箇所を切り分けてクエリを修正しました。
+  body: 時間のかかる処理を特定するため、長い検索SQLを区間に分けて実行しました。実行に時間がかかった箇所を絞り込んでクエリを修正し、変更前と同じ検索条件で応答時間を測り直しました。
 result:
-  metrics:
-    - label: 検索条件1の応答時間
-      value: 約30秒 → 1秒
-    - label: 検索条件2の応答時間
-      value: 約8秒 → 1秒
-  body: 変更後に結果の件数と並び順を確認しました。数値はテストで確認した2条件に限ります。
+  body: テストで確認した一方の条件では約30秒から約1秒に、もう一方では約8秒から約1秒に短縮しました。この数値は同じ2条件での修正前後の測定結果です。修正によって検索の内容が変わっていないか、返された件数と並び順も確認しました。
 techDetails:
+  - label: 区間別の実行、クエリ修正、結果の照合
+    value: SQL
   - label: 開発環境
-    value: Java / PHP / Spring / PostgreSQL / Tomcat
+    value: Java / PHP / Spring Framework / PostgreSQL / Apache Tomcat
 featuredOrder: 2

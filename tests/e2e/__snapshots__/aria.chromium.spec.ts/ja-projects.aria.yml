@@ -25,16 +25,16 @@
 - main:
     - region "プロジェクト":
         - heading "プロジェクト" [level=1]
-        - paragraph: 課題・設計・結果を、担当した工程とあわせてまとめています。カードを選ぶと詳細を表示します。
-    - region "代表プロジェクト":
-        - heading "代表プロジェクト" [level=2]
+        - paragraph: 担当した業務と、その中で判断・検証したことを、プロジェクトごとに紹介します。
+    - region "実務プロジェクト":
+        - heading "実務プロジェクト" [level=2]
         - list:
             - listitem:
                 - article:
                     - heading "経営分析基盤のETL改修" [level=3]:
                         - link "経営分析基盤のETL改修":
                             - /url: /ja/projects/data-platform/
-                    - paragraph: 経営分析基盤の既存ETLジョブを改修し、処理結果をローカルで検証しました。
+                    - paragraph: 会計データと損益計算書の差額を組織別に配賦する処理の調査・実装を担当しました。
                     - term: 期間
                     - definition: /\d+\.\d+ – 現在/
                     - term: 担当工程
@@ -46,12 +46,11 @@
                             - listitem: テスト （担当）
                             - listitem: 運用 （担当外）
                     - term: 役割
-                    - definition: ETL開発・検証
+                    - definition: ETL開発メンバー
                     - term: 成果
                     - definition:
                         - list:
-                            - listitem: 既存ジョブの改修とローカル単体テストを担当
-                            - listitem: AIが生成したコードを既存ジョブと照合する手順を整備
+                            - listitem: ローカルの単体テストで、組織別の配賦額を合計すると補正対象の差額と一致することを確認しました。
                     - term: 技術
                     - definition:
                         - list:
@@ -64,10 +63,10 @@
                             - listitem: GitHub
             - listitem:
                 - article:
-                    - heading "法律情報検索のSQL改善" [level=3]:
-                        - link "法律情報検索のSQL改善":
+                    - heading "法律情報検索のAPI開発とSQL改善" [level=3]:
+                        - link "法律情報検索のAPI開発とSQL改善":
                             - /url: /ja/projects/legal-search/
-                    - paragraph: 法律情報検索サイトの外部Web APIを開発し、テストで見つけた2つの検索条件のSQLを改善しました。
+                    - paragraph: 外部連携用Web APIの詳細設計・実装・テストを担当し、検索の遅延を調査しました。
                     - term: 期間
                     - definition: /\d+\.\d+ – \d+\.\d+/
                     - term: 担当工程
@@ -79,49 +78,161 @@
                             - listitem: テスト （担当）
                             - listitem: 運用 （担当外）
                     - term: 役割
-                    - definition: API設計・実装・テスト
+                    - definition: 開発メンバー
                     - term: 成果
                     - definition:
                         - list:
-                            - listitem: /検索条件2件で約\d+秒→1秒、約8秒→1秒/
-                            - listitem: 検索結果の件数と並び順を確認
+                            - listitem: テストで遅延した条件を再測定し、応答時間と、検索結果の件数・並び順を確認しました。
                     - term: 技術
                     - definition:
                         - list:
+                            - listitem: SQL
                             - listitem: Java
                             - listitem: PHP
-                            - listitem: Spring
+                            - listitem: Spring Framework
                             - listitem: PostgreSQL
-                            - listitem: Tomcat
+                            - listitem: Apache Tomcat
             - listitem:
                 - article:
-                    - heading "新聞アーカイブ統合の画面要件整理" [level=3]:
-                        - link "新聞アーカイブ統合の画面要件整理":
+                    - heading "新聞統合アーカイブの画面・帳票設計" [level=3]:
+                        - link "新聞統合アーカイブの画面・帳票設計":
                             - /url: /ja/projects/newspaper-archive/
-                    - paragraph: 新聞社2社の表示要件を比較し、画面モックを使って合意形成を支援しました。
+                    - paragraph: 記事・写真・動画を扱う統合アーカイブの要件定義と基本設計を担当しました。
                     - term: 期間
                     - definition: /\d+\.\d+ – \d+\.\d+/
                     - term: 担当工程
                     - definition:
                         - list:
                             - listitem: 要件定義 （担当）
-                            - listitem: 設計 （担当外）
+                            - listitem: 設計 （担当）
                             - listitem: 開発 （担当外）
                             - listitem: テスト （担当外）
                             - listitem: 運用 （担当外）
                     - term: 役割
-                    - definition: サブリーダー・画面要件定義
+                    - definition: サブリーダー
                     - term: 成果
                     - definition:
                         - list:
-                            - listitem: 会議中に画面モックを修正し、変更案をその場で比較
-                            - listitem: 共通項目と各社固有の表示項目を整理
+                            - listitem: 会議中に画面案を変更して各社の要望を照合し、合意した項目と配置を設計書に反映しました。
                     - term: 技術
                     - definition:
                         - list:
                             - listitem: HTML
                             - listitem: CSS
                             - listitem: Excel
+            - listitem:
+                - article:
+                    - heading "教職員給与・休暇管理の承認者検索" [level=3]:
+                        - link "教職員給与・休暇管理の承認者検索":
+                            - /url: /ja/projects/staff-leave-approval/
+                    - paragraph: 給与・休暇管理システムで、休暇申請・承認の画面とAPIの実装、テストを担当しました。
+                    - term: 期間
+                    - definition: /\d+\.\d+ – \d+\.\d+/
+                    - term: 担当工程
+                    - definition:
+                        - list:
+                            - listitem: 要件定義 （担当外）
+                            - listitem: 設計 （担当外）
+                            - listitem: 開発 （担当）
+                            - listitem: テスト （担当）
+                            - listitem: 運用 （担当外）
+                    - term: 役割
+                    - definition: 開発メンバー
+                    - term: 成果
+                    - definition:
+                        - list:
+                            - listitem: 複数画面の不具合を一つの原因に絞り込み、組織の深さに応じて承認者を探す共通処理で解消しました。
+                    - term: 技術
+                    - definition:
+                        - list:
+                            - listitem: Java
+                            - listitem: JUnit
+                            - listitem: Oracle SQL
+            - listitem:
+                - article:
+                    - heading "自動車関連サービスの顧客ID統合" [level=3]:
+                        - link "自動車関連サービスの顧客ID統合":
+                            - /url: /ja/projects/customer-id-integration/
+                    - paragraph: 既存のサービスIDで認証するJavaログインAPIの詳細設計・実装・テストを担当しました。
+                    - term: 期間
+                    - definition: /\d+\.\d+ – \d+\.\d+/
+                    - term: 担当工程
+                    - definition:
+                        - list:
+                            - listitem: 要件定義 （担当外）
+                            - listitem: 設計 （担当）
+                            - listitem: 開発 （担当）
+                            - listitem: テスト （担当）
+                            - listitem: 運用 （担当外）
+                    - term: 役割
+                    - definition: 開発メンバー
+                    - term: 成果
+                    - definition:
+                        - list:
+                            - listitem: パスワード再設定が必要な利用者への応答を修正し、失敗時の処理と再設定後のログインを検証しました。
+                    - term: 技術
+                    - definition:
+                        - list:
+                            - listitem: Java
+                            - listitem: AWS SDK for Java
+                            - listitem: SQL
+                            - listitem: Amazon RDS
+                            - listitem: Amazon Cognito
+            - listitem:
+                - article:
+                    - heading "放送向け選挙開票速報の運用" [level=3]:
+                        - link "放送向け選挙開票速報の運用":
+                            - /url: /ja/projects/election-results-operations/
+                    - paragraph: 開票データを放送局に届けるため、当日の運用手順書を作成し、事前の障害切替テストを担当しました。
+                    - term: 期間
+                    - definition: /\d+\.\d+ – \d+\.\d+/
+                    - term: 担当工程
+                    - definition:
+                        - list:
+                            - listitem: 要件定義 （担当外）
+                            - listitem: 設計 （担当外）
+                            - listitem: 開発 （担当外）
+                            - listitem: テスト （担当）
+                            - listitem: 運用 （担当）
+                    - term: 役割
+                    - definition: 運用チームのサブリーダー
+                    - term: 成果
+                    - definition:
+                        - list:
+                            - listitem: 切替手順を事前に確認し、選挙当日は開票データの受信と放送局への送信を担当しました。
+                    - term: 技術
+                    - definition:
+                        - list:
+                            - listitem: Windows
+                            - listitem: Linux
+            - listitem:
+                - article:
+                    - heading "保険代理店向け委託手数料の調査・補正" [level=3]:
+                        - link "保険代理店向け委託手数料の調査・補正":
+                            - /url: /ja/projects/insurance-commission-operations/
+                    - paragraph: 契約と委託手数料の不整合を調査し、既知の事象の補正データ作成と新規事象の切り分けを担当しました。
+                    - term: 期間
+                    - definition: /\d+\.\d+ – \d+\.\d+/
+                    - term: 担当工程
+                    - definition:
+                        - list:
+                            - listitem: 要件定義 （担当外）
+                            - listitem: 設計 （担当外）
+                            - listitem: 開発 （担当外）
+                            - listitem: テスト （担当外）
+                            - listitem: 運用 （担当）
+                    - term: 役割
+                    - definition: サブリーダー
+                    - term: 成果
+                    - definition:
+                        - list:
+                            - listitem: 補正後の合計額を月末反映前に報告し、新規事象は同じ条件のデータを抽出して調査部門に引き継ぎました。
+                    - term: 技術
+                    - definition:
+                        - list:
+                            - listitem: JCL
+                            - listitem: Db2 SQL
+                            - listitem: COBOL
     - region "個人開発":
         - heading "個人開発" [level=2]
         - list:
@@ -133,8 +244,6 @@
                     - paragraph: Udemyの英語クイズに日本語訳を表示するChrome拡張機能です。
                     - term: 期間
                     - definition: 個人開発
-                    - term: 役割
-                    - definition: 個人開発
                     - term: 担当工程
                     - definition:
                         - list:
@@ -143,6 +252,13 @@
                             - listitem: 開発 （担当）
                             - listitem: テスト （担当）
                             - listitem: 運用 （担当外）
+                    - term: 役割
+                    - definition: 個人開発
+                    - term: 成果
+                    - definition:
+                        - list:
+                            - listitem: 用語辞書で専門用語の表記を調整
+                            - listitem: 次の問題に移動した後、古い翻訳結果で画面を上書きしない
                     - term: 技術
                     - definition:
                         - list:

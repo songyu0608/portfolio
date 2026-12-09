@@ -1,24 +1,26 @@
 placeholder: false
-title: Screen Requirements for a Newspaper Archive
-summary: Compared display requirements from two newspaper companies and used a mockup to help them reach agreement.
+title: Screen and Report Design for a Newspaper Archive
+summary: I gathered requirements and designed screens and reports for a shared archive of articles, photos and videos.
 period: 2021.06 – 2022.01
-role: Sub-lead, screen requirements
+role: Deputy team lead
 highlights:
-  - Adjusted screen mockups during meetings
-  - Organized shared and company-specific display fields
+  - I revised mockups in meetings to compare the publishers’ requests and recorded the agreed fields and layouts in the designs.
 tech:
   - HTML
   - CSS
   - Excel
 phases:
   - requirements
+  - design
 challenge:
-  body: The two companies needed different display fields on a shared archive interface.
+  body: The publishers wanted different fields on article detail screens and different reading orders in downloadable reports. Some fields appeared in existing documents without a clear purpose. Even small layout changes had to wait until the next meeting for review.
 design:
-  body: I updated the mockup during meetings to compare shared and company-specific tabs. I reflected agreed requirements in the screen list, flow diagrams, and layouts.
+  body: I asked who used each unclear field and in what situation. I prepared shared and publisher-specific designs and proposed editing the HTML and CSS mockups during meetings. We compared positions and widths directly on article and image screens. For reports, I designed separate field selections and display orders to match each publisher’s article detail view.
 result:
-  body: I supported agreement on screen requirements and handed them over to basic design. I did not implement the production system.
+  body: I recorded agreed decisions in the screen inventory, navigation diagrams and layouts, and kept unresolved items for the next meeting. During basic design, I assigned work by screen and reviewed display fields, character limits and editable fields against the source material and the agreed requirements.
 techDetails:
-  - label: Prototyping and design documents
-    value: HTML / CSS / Excel
+  - label: Screen mockups
+    value: HTML / CSS
+  - label: Screen and report specifications
+    value: Excel
 featuredOrder: 3

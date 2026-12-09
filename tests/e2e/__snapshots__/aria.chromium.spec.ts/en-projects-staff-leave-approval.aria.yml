@@ -1,0 +1,81 @@
+- link "Skip to main content":
+    - /url: '#main'
+- banner:
+    - link "choi":
+        - /url: /en/
+    - navigation "Main":
+        - list:
+            - listitem:
+                - link "About":
+                    - /url: /en/about/
+            - listitem:
+                - link "Projects":
+                    - /url: /en/projects/
+            - listitem:
+                - link "Contact":
+                    - /url: /en/contact/
+    - button "Open command palette"
+    - navigation "Language":
+        - list:
+            - listitem:
+                - link "日本語":
+                    - /url: /ja/projects/staff-leave-approval/
+            - listitem: English
+    - button "Dark mode"
+- main:
+    - link "All projects":
+        - /url: /en/projects/
+    - heading "Approver Lookup for School Staff Leave" [level=1]
+    - paragraph: I implemented and tested leave request and approval screens and APIs in a school staff payroll and leave system.
+    - term: Period
+    - definition: /\d+\.\d+ – \d+\.\d+/
+    - term: Role
+    - definition: Developer
+    - term: Phases
+    - definition:
+        - list:
+            - listitem: Requirements (not handled)
+            - listitem: Design (not handled)
+            - listitem: Development (handled)
+            - listitem: Testing (handled)
+            - listitem: Operations (not handled)
+    - term: Tech
+    - definition:
+        - list:
+            - listitem: Java
+            - listitem: JUnit
+            - listitem: Oracle SQL
+    - region "Challenge":
+        - heading "Challenge" [level=2]
+        - paragraph: Leave requests could show a blank approver, while approval lists could display the wrong person. Comparing logs revealed that the failures occurred in deeper organizational hierarchies. Individual screens and APIs searched only a fixed number of levels for an approver.
+    - region "Design":
+        - heading "Design" [level=2]
+        - paragraph: I implemented a shared method that starts at the employee’s unit and moves up until it finds an eligible approver or reaches the top. It excludes approvers on leave and tracks visited units so the search terminates even if the organizational data contains a cycle.
+    - region "Results":
+        - heading "Results" [level=2]
+        - paragraph: The shared lookup resolved several defects caused by the depth limit. I showed the team how to replace the old logic so new screens could reuse it. For the screens and APIs I worked on, I prepared test data and recorded the results of unit, integration and system tests.
+    - region "Tech":
+        - heading "Tech" [level=2]
+        - term: Screens, APIs and shared lookup
+        - definition: Java
+        - term: Unit testing
+        - definition: JUnit
+        - term: Test data preparation
+        - definition: Oracle SQL
+    - navigation "More projects":
+        - link "Previous project Screen and Report Design for a Newspaper Archive":
+            - /url: /en/projects/newspaper-archive/
+        - link "Next project Customer ID Integration for Automotive Services":
+            - /url: /en/projects/customer-id-integration/
+- contentinfo:
+    - list "Contact":
+        - listitem:
+            - link "Email":
+                - /url: mailto:songyu0608@gmail.com
+        - listitem:
+            - link "GitHub":
+                - /url: https://github.com/songyu0608
+        - listitem:
+            - link "LinkedIn":
+                - /url: https://www.linkedin.com/in/songyu0608
+    - paragraph: /© \d+ choi/

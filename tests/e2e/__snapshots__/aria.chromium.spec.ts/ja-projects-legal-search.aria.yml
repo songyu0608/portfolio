@@ -26,12 +26,12 @@
     - link "プロジェクト一覧":
         - /url: /ja/projects/
     - paragraph: 代表プロジェクト
-    - heading "法律情報検索のSQL改善" [level=1]
-    - paragraph: 法律情報検索サイトの外部Web APIを開発し、テストで見つけた2つの検索条件のSQLを改善しました。
+    - heading "法律情報検索のAPI開発とSQL改善" [level=1]
+    - paragraph: 外部連携用Web APIの詳細設計・実装・テストを担当し、検索の遅延を調査しました。
     - term: 期間
     - definition: /\d+\.\d+ – \d+\.\d+/
     - term: 役割
-    - definition: API設計・実装・テスト
+    - definition: 開発メンバー
     - term: 担当工程
     - definition:
         - list:
@@ -43,31 +43,31 @@
     - term: 技術
     - definition:
         - list:
+            - listitem: SQL
             - listitem: Java
             - listitem: PHP
-            - listitem: Spring
+            - listitem: Spring Framework
             - listitem: PostgreSQL
-            - listitem: Tomcat
+            - listitem: Apache Tomcat
     - region "課題":
         - heading "課題" [level=2]
-        - paragraph: テスト中に、特定の検索条件で応答が遅いことが分かりました。
+        - paragraph: 法律情報サイトの刷新に伴い、外部システムと連携するWeb APIとデータベース処理を開発しました。開発後、画面ごとに検索条件を変えて応答時間を測ると、特定の条件に限って結果が返るまでに時間がかかりました。
     - region "設計":
         - heading "設計" [level=2]
-        - paragraph: SQLを分解して実行し、遅い箇所を切り分けてクエリを修正しました。
+        - paragraph: 時間のかかる処理を特定するため、長い検索SQLを区間に分けて実行しました。実行に時間がかかった箇所を絞り込んでクエリを修正し、変更前と同じ検索条件で応答時間を測り直しました。
     - region "結果":
         - heading "結果" [level=2]
-        - list:
-            - listitem: /検索条件1の応答時間 約\d+秒 → 1秒/
-            - listitem: 検索条件2の応答時間 約8秒 → 1秒
-        - paragraph: 変更後に結果の件数と並び順を確認しました。数値はテストで確認した2条件に限ります。
+        - paragraph: /テストで確認した一方の条件では約\d+秒から約1秒に、もう一方では約8秒から約1秒に短縮しました。この数値は同じ2条件での修正前後の測定結果です。修正によって検索の内容が変わっていないか、返された件数と並び順も確認しました。/
     - region "技術":
         - heading "技術" [level=2]
+        - term: 区間別の実行、クエリ修正、結果の照合
+        - definition: SQL
         - term: 開発環境
-        - definition: Java / PHP / Spring / PostgreSQL / Tomcat
+        - definition: Java / PHP / Spring Framework / PostgreSQL / Apache Tomcat
     - navigation "ほかのプロジェクト":
         - link "前のプロジェクト 経営分析基盤のETL改修":
             - /url: /ja/projects/data-platform/
-        - link "次のプロジェクト 新聞アーカイブ統合の画面要件整理":
+        - link "次のプロジェクト 新聞統合アーカイブの画面・帳票設計":
             - /url: /ja/projects/newspaper-archive/
 - contentinfo:
     - list "連絡先":

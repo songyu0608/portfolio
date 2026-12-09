@@ -34,8 +34,45 @@
                 - heading "Ubicom Holdings, Inc." [level=3]
                 - paragraph: ETL Developer
                 - list:
-                    - listitem: /Since August \d+, I have worked on ETL updates and verification for an enterprise analytics platform\./
-                    - listitem: Used Python, PySpark, SQL, and AWS.
+                    - listitem: /I joined the ETL project for a management reporting platform in August \d+\./
+                    - listitem: I review specifications and existing jobs, propose changes, implement aggregation and allocation logic, and verify the results locally.
+                - link "Read about the management reporting ETL project":
+                    - /url: /en/projects/data-platform/
+    - region "Previous project experience":
+        - heading "Previous project experience" [level=2]
+        - paragraph: I implemented and tested screens and APIs, then worked on requirements and basic design for a newspaper archive and developed an authentication API for automotive services. I later supported election-day operations and investigated and corrected insurance commission data.
+        - table:
+            - rowgroup:
+                - row "Project participation dates Role and responsibilities":
+                    - columnheader "Project participation dates"
+                    - columnheader "Role and responsibilities"
+            - rowgroup:
+                - row /\d+\.\d+ – \d+\.\d+ Deputy lead for insurance agency commissions\. Investigated discrepancies between contracts and fees, prepared corrections and handed over new cases\./:
+                    - rowheader /\d+\.\d+ – \d+\.\d+/
+                    - cell "Deputy lead for insurance agency commissions. Investigated discrepancies between contracts and fees, prepared corrections and handed over new cases."
+                - row /\d+\.\d+ – \d+\.\d+ Deputy operations lead for election coverage\. Wrote the election-day runbook, tested failover and handled incoming and outgoing vote counts\./:
+                    - rowheader /\d+\.\d+ – \d+\.\d+/
+                    - cell "Deputy operations lead for election coverage. Wrote the election-day runbook, tested failover and handled incoming and outgoing vote counts."
+                - row /\d+\.\d+ – \d+\.\d+ Developer for automotive services\. Designed, implemented and tested the login API for customer ID integration\./:
+                    - rowheader /\d+\.\d+ – \d+\.\d+/
+                    - cell "Developer for automotive services. Designed, implemented and tested the login API for customer ID integration."
+                - row /\d+\.\d+ – \d+\.\d+ Deputy lead for the newspaper archive\. Gathered screen and report requirements, assigned screen designs and reviewed the specifications\. Screen and Report Design for a Newspaper Archive/:
+                    - rowheader /\d+\.\d+ – \d+\.\d+/
+                    - cell "Deputy lead for the newspaper archive. Gathered screen and report requirements, assigned screen designs and reviewed the specifications. Screen and Report Design for a Newspaper Archive":
+                        - text: ''
+                        - link "Screen and Report Design for a Newspaper Archive":
+                            - /url: /en/projects/newspaper-archive/
+                - row /\d+\.\d+ – \d+\.\d+ Developer for legal information search\. Built an external API and investigated and resolved search delays found in testing\. API Development and SQL Tuning for Legal Search/:
+                    - rowheader /\d+\.\d+ – \d+\.\d+/
+                    - cell "Developer for legal information search. Built an external API and investigated and resolved search delays found in testing. API Development and SQL Tuning for Legal Search":
+                        - text: ''
+                        - link "API Development and SQL Tuning for Legal Search":
+                            - /url: /en/projects/legal-search/
+                - row /\d+\.\d+ – \d+\.\d+ Developer for school staff payroll and leave management\. Implemented leave and approval screens and APIs, fixed defects and tested across development stages\./:
+                    - rowheader /\d+\.\d+ – \d+\.\d+/
+                    - cell "Developer for school staff payroll and leave management. Implemented leave and approval screens and APIs, fixed defects and tested across development stages."
+        - link "View the professional projects":
+            - /url: /en/projects/
     - region "Tech stack":
         - heading "Tech stack" [level=2]
         - paragraph: Filled tags mark core technologies.

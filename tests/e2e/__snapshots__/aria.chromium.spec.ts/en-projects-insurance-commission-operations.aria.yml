@@ -1,0 +1,79 @@
+- link "Skip to main content":
+    - /url: '#main'
+- banner:
+    - link "choi":
+        - /url: /en/
+    - navigation "Main":
+        - list:
+            - listitem:
+                - link "About":
+                    - /url: /en/about/
+            - listitem:
+                - link "Projects":
+                    - /url: /en/projects/
+            - listitem:
+                - link "Contact":
+                    - /url: /en/contact/
+    - button "Open command palette"
+    - navigation "Language":
+        - list:
+            - listitem:
+                - link "日本語":
+                    - /url: /ja/projects/insurance-commission-operations/
+            - listitem: English
+    - button "Dark mode"
+- main:
+    - link "All projects":
+        - /url: /en/projects/
+    - heading "Investigating Insurance Agency Commission Discrepancies" [level=1]
+    - paragraph: I investigated differences between contract and commission data, prepared corrections for known cases and assessed new ones.
+    - term: Period
+    - definition: /\d+\.\d+ – \d+\.\d+/
+    - term: Role
+    - definition: Deputy team lead
+    - term: Phases
+    - definition:
+        - list:
+            - listitem: Requirements (not handled)
+            - listitem: Design (not handled)
+            - listitem: Development (not handled)
+            - listitem: Testing (not handled)
+            - listitem: Operations (handled)
+    - term: Tech
+    - definition:
+        - list:
+            - listitem: JCL
+            - listitem: Db2 SQL
+            - listitem: COBOL
+    - region "Challenge":
+        - heading "Challenge" [level=2]
+        - paragraph: Some discrepancies could be corrected using a known procedure. Others required further investigation. I compared contract and commission data to identify the applicable conditions before deciding how to handle each alert.
+    - region "Design":
+        - heading "Design" [level=2]
+        - paragraph: For known cases, I prepared correction data using the matching procedure. For unfamiliar cases, I inferred possible conditions from the error data, then ran Db2 SQL through JCL to find other records that met those conditions.
+    - region "Results":
+        - heading "Results" [level=2]
+        - paragraph: Before month-end processing, I verified and reported what the total would be after the corrections. For new cases, I handed over the selection criteria and matching records so investigators could follow up. I also supported changes to existing COBOL programs and reviewed code.
+    - region "Tech":
+        - heading "Tech" [level=2]
+        - term: Investigation and data extraction
+        - definition: JCL / Db2 SQL
+        - term: Maintenance support and code review
+        - definition: COBOL
+    - navigation "More projects":
+        - link "Previous project Election Results Operations for Local Broadcasting":
+            - /url: /en/projects/election-results-operations/
+        - link "Next project Japanese Translation Extension for Udemy Quizzes":
+            - /url: /en/projects/udemy-quiz-translator/
+- contentinfo:
+    - list "Contact":
+        - listitem:
+            - link "Email":
+                - /url: mailto:songyu0608@gmail.com
+        - listitem:
+            - link "GitHub":
+                - /url: https://github.com/songyu0608
+        - listitem:
+            - link "LinkedIn":
+                - /url: https://www.linkedin.com/in/songyu0608
+    - paragraph: /© \d+ choi/

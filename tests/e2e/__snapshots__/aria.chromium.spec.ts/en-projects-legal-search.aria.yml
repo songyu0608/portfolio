@@ -26,12 +26,12 @@
     - link "All projects":
         - /url: /en/projects/
     - paragraph: Featured projects
-    - heading "SQL Tuning for Legal Information Search" [level=1]
-    - paragraph: Developed an external web API for a legal information search site and tuned SQL for two slow search conditions found in testing.
+    - heading "API Development and SQL Tuning for Legal Search" [level=1]
+    - paragraph: I designed, implemented and tested a web API for external systems and investigated slow searches.
     - term: Period
     - definition: /\d+\.\d+ – \d+\.\d+/
     - term: Role
-    - definition: API design, development, and testing
+    - definition: Developer
     - term: Phases
     - definition:
         - list:
@@ -43,31 +43,31 @@
     - term: Tech
     - definition:
         - list:
+            - listitem: SQL
             - listitem: Java
             - listitem: PHP
-            - listitem: Spring
+            - listitem: Spring Framework
             - listitem: PostgreSQL
-            - listitem: Tomcat
+            - listitem: Apache Tomcat
     - region "Challenge":
         - heading "Challenge" [level=2]
-        - paragraph: Testing revealed slow responses for two specific search conditions.
+        - paragraph: As part of a legal information site's redesign, I developed a web API and database operations for external integrations. After development, I varied the search conditions on each screen and found delays under specific conditions.
     - region "Design":
         - heading "Design" [level=2]
-        - paragraph: I ran parts of the SQL separately to isolate slow statements and revised the affected queries.
+        - paragraph: I ran a long SQL query in sections to isolate the slow part. After revising it, I repeated the measurements under the same search conditions.
     - region "Results":
         - heading "Results" [level=2]
-        - list:
-            - listitem: /Response time for condition 1 About \d+ s → 1 s/
-            - listitem: Response time for condition 2 About 8 s → 1 s
-        - paragraph: I checked the result counts and ordering. The timings apply only to the two tested conditions.
+        - paragraph: /In one test condition, response time fell from about \d+ seconds to about 1 second\. In the other, it fell from about 8 seconds to about 1 second\. These timings apply only to those two before-and-after tests\. I also checked the number and order of the returned results\./
     - region "Tech":
         - heading "Tech" [level=2]
-        - term: Stack
-        - definition: Java / PHP / Spring / PostgreSQL / Tomcat
+        - term: Query isolation, tuning and verification
+        - definition: SQL
+        - term: Development environment
+        - definition: Java / PHP / Spring Framework / PostgreSQL / Apache Tomcat
     - navigation "More projects":
-        - link "Previous project ETL Improvements for an Analytics Platform":
+        - link "Previous project ETL for Management Reporting":
             - /url: /en/projects/data-platform/
-        - link "Next project Screen Requirements for a Newspaper Archive":
+        - link "Next project Screen and Report Design for a Newspaper Archive":
             - /url: /en/projects/newspaper-archive/
 - contentinfo:
     - list "Contact":

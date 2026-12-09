@@ -1,0 +1,31 @@
+placeholder: false
+title: 自動車関連サービスの顧客ID統合
+summary: 既存のサービスIDで認証するJavaログインAPIの詳細設計・実装・テストを担当しました。
+period: 2022.02 – 2022.04
+role: 開発メンバー
+highlights:
+  - パスワード再設定が必要な利用者への応答を修正し、失敗時の処理と再設定後のログインを検証しました。
+tech:
+  - Java
+  - AWS SDK for Java
+  - SQL
+  - Amazon RDS
+  - Amazon Cognito
+phases:
+  - design
+  - development
+  - testing
+challenge:
+  body: 既存サービスのIDを統合顧客IDに対応付けてログインできるようにする開発でした。テストでは、IDの対応が正しくても、パスワードの再設定が必要な利用者には一般的なエラーが返り、呼び出し元が次に必要な操作を判別できませんでした。
+design:
+  body: チームが用意した基盤と共通のエラー形式に合わせ、私はAPI内の入力チェック、ID照合、認証結果に応じた応答を実装しました。再設定を要する状態をテスト用アカウントで再現し、認証時の例外が共通処理に流れていることを確認しました。このケースを専用のエラーに対応付け、認証サービスの資料を照合して、仕様書に不足していたテストケースも追加しました。
+result:
+  body: 修正後、再設定が必要な場合に所定の応答が返ることを確認しました。失敗時にはトークンが発行されず、成功時のログイン履歴も登録されないこと、ログにパスワードが出ないことを検証しました。再設定を終えた利用者は、再ログインでトークンを取得できました。
+techDetails:
+  - label: ログインAPIの実装
+    value: Java / AWS SDK for Java
+  - label: ID照合
+    value: SQL / Amazon RDS
+  - label: 認証連携
+    value: Amazon Cognito
+order: 2

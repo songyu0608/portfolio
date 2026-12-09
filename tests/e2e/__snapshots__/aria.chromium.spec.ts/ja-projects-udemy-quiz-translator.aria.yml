@@ -59,8 +59,8 @@
         - term: 実装
         - definition: JavaScript / Chrome Extensions / Chrome Translator API
     - navigation "ほかのプロジェクト":
-        - link "前のプロジェクト 新聞アーカイブ統合の画面要件整理":
-            - /url: /ja/projects/newspaper-archive/
+        - link "前のプロジェクト 保険代理店向け委託手数料の調査・補正":
+            - /url: /ja/projects/insurance-commission-operations/
         - link "次のプロジェクト 経営分析基盤のETL改修":
             - /url: /ja/projects/data-platform/
 - contentinfo:

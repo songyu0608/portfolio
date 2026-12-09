@@ -1,0 +1,81 @@
+- link "本文へ移動":
+    - /url: '#main'
+- banner:
+    - link "choi":
+        - /url: /ja/
+    - navigation "メイン":
+        - list:
+            - listitem:
+                - link "経歴":
+                    - /url: /ja/about/
+            - listitem:
+                - link "プロジェクト":
+                    - /url: /ja/projects/
+            - listitem:
+                - link "連絡先":
+                    - /url: /ja/contact/
+    - button "コマンドパレットを開く"
+    - navigation "言語":
+        - list:
+            - listitem: 日本語
+            - listitem:
+                - link "English":
+                    - /url: /en/projects/staff-leave-approval/
+    - button "ダークモード"
+- main:
+    - link "プロジェクト一覧":
+        - /url: /ja/projects/
+    - heading "教職員給与・休暇管理の承認者検索" [level=1]
+    - paragraph: 給与・休暇管理システムで、休暇申請・承認の画面とAPIの実装、テストを担当しました。
+    - term: 期間
+    - definition: /\d+\.\d+ – \d+\.\d+/
+    - term: 役割
+    - definition: 開発メンバー
+    - term: 担当工程
+    - definition:
+        - list:
+            - listitem: 要件定義 （担当外）
+            - listitem: 設計 （担当外）
+            - listitem: 開発 （担当）
+            - listitem: テスト （担当）
+            - listitem: 運用 （担当外）
+    - term: 技術
+    - definition:
+        - list:
+            - listitem: Java
+            - listitem: JUnit
+            - listitem: Oracle SQL
+    - region "課題":
+        - heading "課題" [level=2]
+        - paragraph: 休暇申請で承認者が空欄になる、承認一覧に別の担当者が表示されるなど、別々の画面から異なる症状が報告されていました。ログを突き合わせると、いずれも組織階層が深い場合に起きていました。画面やAPIが個別に承認者を探し、さかのぼる階層数を固定していたことが共通の原因でした。
+    - region "設計":
+        - heading "設計" [level=2]
+        - paragraph: 学校によって組織の深さが異なるため、所属組織から上位を順にたどり、有効な承認者が見つかるか、上位組織が尽きた時点で終了する共通メソッドを実装しました。候補から休職中の承認者を除き、確認済みの組織を記録して、組織データが循環しても探索を終えられるようにしました。
+    - region "結果":
+        - heading "結果" [level=2]
+        - paragraph: 階層数の制限に起因していた複数の不具合を解消しました。既存処理の置き換え方をチームに共有し、新しい画面でも同じ検索処理を使えるようにしました。担当した画面とAPIについては、検証用データを用意し、単体・結合・総合テストの実行結果を記録しました。
+    - region "技術":
+        - heading "技術" [level=2]
+        - term: 画面・API、承認者検索の共通処理
+        - definition: Java
+        - term: 単体テスト
+        - definition: JUnit
+        - term: 検証データの抽出・作成
+        - definition: Oracle SQL
+    - navigation "ほかのプロジェクト":
+        - link "前のプロジェクト 新聞統合アーカイブの画面・帳票設計":
+            - /url: /ja/projects/newspaper-archive/
+        - link "次のプロジェクト 自動車関連サービスの顧客ID統合":
+            - /url: /ja/projects/customer-id-integration/
+- contentinfo:
+    - list "連絡先":
+        - listitem:
+            - link "メール":
+                - /url: mailto:songyu0608@gmail.com
+        - listitem:
+            - link "GitHub":
+                - /url: https://github.com/songyu0608
+        - listitem:
+            - link "LinkedIn":
+                - /url: https://www.linkedin.com/in/songyu0608
+    - paragraph: /© \d+ choi/
