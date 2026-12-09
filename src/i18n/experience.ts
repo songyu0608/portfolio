@@ -2,6 +2,7 @@ export const experienceText = {
   ja: {
     currentLink: '経営分析基盤のETL改修を見る',
     workTitle: '実務プロジェクト',
+    otherWorkTitle: 'その他の実務プロジェクト',
     projectsIntro:
       '担当した業務と、その中で判断・検証したことを、プロジェクトごとに紹介します。',
     historyTitle: 'これまでに担当した実務',
@@ -14,6 +15,7 @@ export const experienceText = {
   en: {
     currentLink: 'Read about the management reporting ETL project',
     workTitle: 'Professional projects',
+    otherWorkTitle: 'Other professional projects',
     projectsIntro:
       'Explore my responsibilities on each project, the decisions I made and how I checked the results.',
     historyTitle: 'Previous project experience',

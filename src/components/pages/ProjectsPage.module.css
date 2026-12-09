@@ -12,6 +12,21 @@
   margin-top: var(--space-16);
 }
 
+.subsection {
+  margin-top: var(--space-8);
+}
+
+.subsection h4 {
+  margin-block: 0;
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-heading);
+  letter-spacing: -0.025em;
+}
+
+:global(html[lang='ja']) .subsection h4 {
+  word-break: auto-phrase;
+}
+
 .body {
   margin-top: var(--space-6);
 }

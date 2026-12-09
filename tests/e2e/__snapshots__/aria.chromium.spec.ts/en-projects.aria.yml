@@ -28,211 +28,216 @@
         - paragraph: Explore my responsibilities on each project, the decisions I made and how I checked the results.
     - region "Professional projects":
         - heading "Professional projects" [level=2]
-        - list:
-            - listitem:
-                - article:
-                    - heading "ETL for Management Reporting" [level=3]:
-                        - link "ETL for Management Reporting":
-                            - /url: /en/projects/data-platform/
-                    - paragraph: I investigated and implemented an adjustment that allocates the difference between accounting data and the income statement across organizational units.
-                    - term: Period
-                    - definition: /\d+\.\d+ – Present/
-                    - term: Phases
-                    - definition:
-                        - list:
-                            - listitem: Requirements (not handled)
-                            - listitem: Design (handled)
-                            - listitem: Development (handled)
-                            - listitem: Testing (handled)
-                            - listitem: Operations (not handled)
-                    - term: Role
-                    - definition: ETL developer
-                    - term: Results
-                    - definition:
-                        - list:
-                            - listitem: Local unit tests confirmed that the allocations added up to the difference being corrected.
-                    - term: Tech
-                    - definition:
-                        - list:
-                            - listitem: Python
-                            - listitem: PySpark
-                            - listitem: SQL
-                            - listitem: AWS Glue
-                            - listitem: Amazon Aurora
-                            - listitem: Amazon Redshift
-                            - listitem: GitHub
-            - listitem:
-                - article:
-                    - heading "API Development and SQL Tuning for Legal Search" [level=3]:
-                        - link "API Development and SQL Tuning for Legal Search":
-                            - /url: /en/projects/legal-search/
-                    - paragraph: I designed, implemented and tested a web API for external systems and investigated slow searches.
-                    - term: Period
-                    - definition: /\d+\.\d+ – \d+\.\d+/
-                    - term: Phases
-                    - definition:
-                        - list:
-                            - listitem: Requirements (not handled)
-                            - listitem: Design (handled)
-                            - listitem: Development (handled)
-                            - listitem: Testing (handled)
-                            - listitem: Operations (not handled)
-                    - term: Role
-                    - definition: Developer
-                    - term: Results
-                    - definition:
-                        - list:
-                            - listitem: I repeated the affected searches to check response times, result counts and ordering.
-                    - term: Tech
-                    - definition:
-                        - list:
-                            - listitem: SQL
-                            - listitem: Java
-                            - listitem: PHP
-                            - listitem: Spring Framework
-                            - listitem: PostgreSQL
-                            - listitem: Apache Tomcat
-            - listitem:
-                - article:
-                    - heading "Screen and Report Design for a Newspaper Archive" [level=3]:
-                        - link "Screen and Report Design for a Newspaper Archive":
-                            - /url: /en/projects/newspaper-archive/
-                    - paragraph: I gathered requirements and designed screens and reports for a shared archive of articles, photos and videos.
-                    - term: Period
-                    - definition: /\d+\.\d+ – \d+\.\d+/
-                    - term: Phases
-                    - definition:
-                        - list:
-                            - listitem: Requirements (handled)
-                            - listitem: Design (handled)
-                            - listitem: Development (not handled)
-                            - listitem: Testing (not handled)
-                            - listitem: Operations (not handled)
-                    - term: Role
-                    - definition: Deputy team lead
-                    - term: Results
-                    - definition:
-                        - list:
-                            - listitem: I revised mockups in meetings to compare the publishers’ requests and recorded the agreed fields and layouts in the designs.
-                    - term: Tech
-                    - definition:
-                        - list:
-                            - listitem: HTML
-                            - listitem: CSS
-                            - listitem: Excel
-            - listitem:
-                - article:
-                    - heading "Approver Lookup for School Staff Leave" [level=3]:
-                        - link "Approver Lookup for School Staff Leave":
-                            - /url: /en/projects/staff-leave-approval/
-                    - paragraph: I implemented and tested leave request and approval screens and APIs in a school staff payroll and leave system.
-                    - term: Period
-                    - definition: /\d+\.\d+ – \d+\.\d+/
-                    - term: Phases
-                    - definition:
-                        - list:
-                            - listitem: Requirements (not handled)
-                            - listitem: Design (not handled)
-                            - listitem: Development (handled)
-                            - listitem: Testing (handled)
-                            - listitem: Operations (not handled)
-                    - term: Role
-                    - definition: Developer
-                    - term: Results
-                    - definition:
-                        - list:
-                            - listitem: I traced issues across several screens to a shared cause and implemented an approver lookup that works across different hierarchy depths.
-                    - term: Tech
-                    - definition:
-                        - list:
-                            - listitem: Java
-                            - listitem: JUnit
-                            - listitem: Oracle SQL
-            - listitem:
-                - article:
-                    - heading "Customer ID Integration for Automotive Services" [level=3]:
-                        - link "Customer ID Integration for Automotive Services":
-                            - /url: /en/projects/customer-id-integration/
-                    - paragraph: I designed, implemented and tested a Java login API that authenticates users with their existing service IDs.
-                    - term: Period
-                    - definition: /\d+\.\d+ – \d+\.\d+/
-                    - term: Phases
-                    - definition:
-                        - list:
-                            - listitem: Requirements (not handled)
-                            - listitem: Design (handled)
-                            - listitem: Development (handled)
-                            - listitem: Testing (handled)
-                            - listitem: Operations (not handled)
-                    - term: Role
-                    - definition: Developer
-                    - term: Results
-                    - definition:
-                        - list:
-                            - listitem: I corrected the password-reset response and verified both the failed login and the subsequent login after a reset.
-                    - term: Tech
-                    - definition:
-                        - list:
-                            - listitem: Java
-                            - listitem: AWS SDK for Java
-                            - listitem: SQL
-                            - listitem: Amazon RDS
-                            - listitem: Amazon Cognito
-            - listitem:
-                - article:
-                    - heading "Election Results Operations for Local Broadcasting" [level=3]:
-                        - link "Election Results Operations for Local Broadcasting":
-                            - /url: /en/projects/election-results-operations/
-                    - paragraph: I wrote the election-day runbook and tested failover before the team relayed vote counts to local broadcasters.
-                    - term: Period
-                    - definition: /\d+\.\d+ – \d+\.\d+/
-                    - term: Phases
-                    - definition:
-                        - list:
-                            - listitem: Requirements (not handled)
-                            - listitem: Design (not handled)
-                            - listitem: Development (not handled)
-                            - listitem: Testing (handled)
-                            - listitem: Operations (handled)
-                    - term: Role
-                    - definition: Deputy operations lead
-                    - term: Results
-                    - definition:
-                        - list:
-                            - listitem: I checked the switchover procedure in advance and handled receipt and transmission of the vote counts on election day.
-                    - term: Tech
-                    - definition:
-                        - list:
-                            - listitem: Windows
-                            - listitem: Linux
-            - listitem:
-                - article:
-                    - heading "Investigating Insurance Agency Commission Discrepancies" [level=3]:
-                        - link "Investigating Insurance Agency Commission Discrepancies":
-                            - /url: /en/projects/insurance-commission-operations/
-                    - paragraph: I investigated differences between contract and commission data, prepared corrections for known cases and assessed new ones.
-                    - term: Period
-                    - definition: /\d+\.\d+ – \d+\.\d+/
-                    - term: Phases
-                    - definition:
-                        - list:
-                            - listitem: Requirements (not handled)
-                            - listitem: Design (not handled)
-                            - listitem: Development (not handled)
-                            - listitem: Testing (not handled)
-                            - listitem: Operations (handled)
-                    - term: Role
-                    - definition: Deputy team lead
-                    - term: Results
-                    - definition:
-                        - list:
-                            - listitem: I reported the projected total before month-end processing and handed new cases to investigators with matching records.
-                    - term: Tech
-                    - definition:
-                        - list:
-                            - listitem: JCL
-                            - listitem: Db2 SQL
-                            - listitem: COBOL
+        - region "Featured projects":
+            - heading "Featured projects" [level=3]
+            - list:
+                - listitem:
+                    - article:
+                        - heading "ETL for Management Reporting" [level=4]:
+                            - link "ETL for Management Reporting":
+                                - /url: /en/projects/data-platform/
+                        - paragraph: I investigated and implemented an adjustment that allocates the difference between accounting data and the income statement across organizational units.
+                        - term: Period
+                        - definition: /\d+\.\d+ – Present/
+                        - term: Phases
+                        - definition:
+                            - list:
+                                - listitem: Requirements (not handled)
+                                - listitem: Design (handled)
+                                - listitem: Development (handled)
+                                - listitem: Testing (handled)
+                                - listitem: Operations (not handled)
+                        - term: Role
+                        - definition: ETL developer
+                        - term: Results
+                        - definition:
+                            - list:
+                                - listitem: Local unit tests confirmed that the allocations added up to the difference being corrected.
+                        - term: Tech
+                        - definition:
+                            - list:
+                                - listitem: Python
+                                - listitem: PySpark
+                                - listitem: SQL
+                                - listitem: AWS Glue
+                                - listitem: Amazon Aurora
+                                - listitem: Amazon Redshift
+                                - listitem: GitHub
+                - listitem:
+                    - article:
+                        - heading "API Development and SQL Tuning for Legal Search" [level=4]:
+                            - link "API Development and SQL Tuning for Legal Search":
+                                - /url: /en/projects/legal-search/
+                        - paragraph: I designed, implemented and tested a web API for external systems and investigated slow searches.
+                        - term: Period
+                        - definition: /\d+\.\d+ – \d+\.\d+/
+                        - term: Phases
+                        - definition:
+                            - list:
+                                - listitem: Requirements (not handled)
+                                - listitem: Design (handled)
+                                - listitem: Development (handled)
+                                - listitem: Testing (handled)
+                                - listitem: Operations (not handled)
+                        - term: Role
+                        - definition: Developer
+                        - term: Results
+                        - definition:
+                            - list:
+                                - listitem: I repeated the affected searches to check response times, result counts and ordering.
+                        - term: Tech
+                        - definition:
+                            - list:
+                                - listitem: SQL
+                                - listitem: Java
+                                - listitem: PHP
+                                - listitem: Spring Framework
+                                - listitem: PostgreSQL
+                                - listitem: Apache Tomcat
+                - listitem:
+                    - article:
+                        - heading "Screen and Report Design for a Newspaper Archive" [level=4]:
+                            - link "Screen and Report Design for a Newspaper Archive":
+                                - /url: /en/projects/newspaper-archive/
+                        - paragraph: I gathered requirements and designed screens and reports for a shared archive of articles, photos and videos.
+                        - term: Period
+                        - definition: /\d+\.\d+ – \d+\.\d+/
+                        - term: Phases
+                        - definition:
+                            - list:
+                                - listitem: Requirements (handled)
+                                - listitem: Design (handled)
+                                - listitem: Development (not handled)
+                                - listitem: Testing (not handled)
+                                - listitem: Operations (not handled)
+                        - term: Role
+                        - definition: Deputy team lead
+                        - term: Results
+                        - definition:
+                            - list:
+                                - listitem: I revised mockups in meetings to compare the publishers’ requests and recorded the agreed fields and layouts in the designs.
+                        - term: Tech
+                        - definition:
+                            - list:
+                                - listitem: HTML
+                                - listitem: CSS
+                                - listitem: Excel
+        - region "Other professional projects":
+            - heading "Other professional projects" [level=3]
+            - list:
+                - listitem:
+                    - article:
+                        - heading "Approver Lookup for School Staff Leave" [level=4]:
+                            - link "Approver Lookup for School Staff Leave":
+                                - /url: /en/projects/staff-leave-approval/
+                        - paragraph: I implemented and tested leave request and approval screens and APIs in a school staff payroll and leave system.
+                        - term: Period
+                        - definition: /\d+\.\d+ – \d+\.\d+/
+                        - term: Phases
+                        - definition:
+                            - list:
+                                - listitem: Requirements (not handled)
+                                - listitem: Design (not handled)
+                                - listitem: Development (handled)
+                                - listitem: Testing (handled)
+                                - listitem: Operations (not handled)
+                        - term: Role
+                        - definition: Developer
+                        - term: Results
+                        - definition:
+                            - list:
+                                - listitem: I traced issues across several screens to a shared cause and implemented an approver lookup that works across different hierarchy depths.
+                        - term: Tech
+                        - definition:
+                            - list:
+                                - listitem: Java
+                                - listitem: JUnit
+                                - listitem: Oracle SQL
+                - listitem:
+                    - article:
+                        - heading "Customer ID Integration for Automotive Services" [level=4]:
+                            - link "Customer ID Integration for Automotive Services":
+                                - /url: /en/projects/customer-id-integration/
+                        - paragraph: I designed, implemented and tested a Java login API that authenticates users with their existing service IDs.
+                        - term: Period
+                        - definition: /\d+\.\d+ – \d+\.\d+/
+                        - term: Phases
+                        - definition:
+                            - list:
+                                - listitem: Requirements (not handled)
+                                - listitem: Design (handled)
+                                - listitem: Development (handled)
+                                - listitem: Testing (handled)
+                                - listitem: Operations (not handled)
+                        - term: Role
+                        - definition: Developer
+                        - term: Results
+                        - definition:
+                            - list:
+                                - listitem: I corrected the password-reset response and verified both the failed login and the subsequent login after a reset.
+                        - term: Tech
+                        - definition:
+                            - list:
+                                - listitem: Java
+                                - listitem: AWS SDK for Java
+                                - listitem: SQL
+                                - listitem: Amazon RDS
+                                - listitem: Amazon Cognito
+                - listitem:
+                    - article:
+                        - heading "Election Results Operations for Local Broadcasting" [level=4]:
+                            - link "Election Results Operations for Local Broadcasting":
+                                - /url: /en/projects/election-results-operations/
+                        - paragraph: I wrote the election-day runbook and tested failover before the team relayed vote counts to local broadcasters.
+                        - term: Period
+                        - definition: /\d+\.\d+ – \d+\.\d+/
+                        - term: Phases
+                        - definition:
+                            - list:
+                                - listitem: Requirements (not handled)
+                                - listitem: Design (not handled)
+                                - listitem: Development (not handled)
+                                - listitem: Testing (handled)
+                                - listitem: Operations (handled)
+                        - term: Role
+                        - definition: Deputy operations lead
+                        - term: Results
+                        - definition:
+                            - list:
+                                - listitem: I checked the switchover procedure in advance and handled receipt and transmission of the vote counts on election day.
+                        - term: Tech
+                        - definition:
+                            - list:
+                                - listitem: Windows
+                                - listitem: Linux
+                - listitem:
+                    - article:
+                        - heading "Investigating Insurance Agency Commission Discrepancies" [level=4]:
+                            - link "Investigating Insurance Agency Commission Discrepancies":
+                                - /url: /en/projects/insurance-commission-operations/
+                        - paragraph: I investigated differences between contract and commission data, prepared corrections for known cases and assessed new ones.
+                        - term: Period
+                        - definition: /\d+\.\d+ – \d+\.\d+/
+                        - term: Phases
+                        - definition:
+                            - list:
+                                - listitem: Requirements (not handled)
+                                - listitem: Design (not handled)
+                                - listitem: Development (not handled)
+                                - listitem: Testing (not handled)
+                                - listitem: Operations (handled)
+                        - term: Role
+                        - definition: Deputy team lead
+                        - term: Results
+                        - definition:
+                            - list:
+                                - listitem: I reported the projected total before month-end processing and handed new cases to investigators with matching records.
+                        - term: Tech
+                        - definition:
+                            - list:
+                                - listitem: JCL
+                                - listitem: Db2 SQL
+                                - listitem: COBOL
     - region "Personal projects":
         - heading "Personal projects" [level=2]
         - list:
