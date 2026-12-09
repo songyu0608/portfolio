@@ -27,10 +27,12 @@
         - heading "choi seonggyu" [level=1]
         - paragraph: Backend Engineer | Data Platforms and AI-assisted Development
         - paragraph: I work on ETL improvements for an analytics platform. My experience also includes defining screen requirements, building APIs, tuning SQL, and testing.
-        - link "View projects":
-            - /url: /en/projects/
-        - link "Get in touch":
-            - /url: /en/contact/
+        - link "Email me":
+            - /url: mailto:songyu0608@gmail.com
+        - link "LinkedIn":
+            - /url: https://www.linkedin.com/in/songyu0608
+        - link "GitHub":
+            - /url: https://github.com/songyu0608
     - region "Core skills":
         - heading "Core skills" [level=2]
         - paragraph: Filled tags mark core technologies.

@@ -290,3 +290,8 @@ IT 엔지니어(백엔드)인 choi의 이직·채용용 포트폴리오 사이�
 | 2026-11-01 | T17 구현: `wrangler` 4.156.0(새 패키지 55개, 기존 패키지 버전 변경 없음, `pnpm audit` 2건 그대로), `wrangler.jsonc`(`compatibility_date` 2026-10-23 = 설치한 `workerd`가 지원하는 가장 늦은 날짜), `public/_redirects`·`_headers`, Cloudflare 동작 테스트 45개(`pnpm test:workers`, 결함 주입 3건 모두 실패 확인), CI `check`에 `pnpm test:workers`, `deploy` 작업(`environment: production`, checkout은 `persist-credentials: false`). 빌드 결과는 main과 `_redirects`·`_headers` 두 파일만 다르다 | T17 구현 (`docs/ARCHITECTURE.md` A15) |
 | 2026-11-01 | T17 구현 PR #52 merge, 첫 배포 성공(main CI `deploy`, 자산 179개). 사용자 준비: 하위 도메인 `songyu0608.workers.dev`, Zero Trust Free(결제 수단 등록 필요), 계정 단위 Access(All traffic, Cloudflare account), API 토큰 1년 만료, GitHub 환경 `production`(main만). 시크릿 창에서 Access 로그인 화면만 보이고, 로그인 뒤 `/ja/`·404 페이지 확인 | 사용자 준비(choi), T17 완료 |
 | 2026-11-01 | 프로젝트 카드 hover: 틸트(T08, 스크립트)를 떠오르기 + 테두리 그리기 + 화살표 밀기·제목 밑줄(CSS만)로 바꾼다. 테두리는 0.4초 동안 그려지고, hover와 키보드 포커스가 모두 풀리면 바로 사라진다. 대체 효과 5가지와 조합 4가지를 시안 페이지에서 비교해 골랐다. 고르지 않은 안: 스포트라이트(스크립트 필요), 제목 디코딩(Home 히어로와 겹침), ① + ④(Claude 추천안, 더 평범함), ③ + ④(카드가 덜 눌러 볼 수 있어 보임) | 사용자 결정, T08-followup 지시서 |
+
+### T04 홈 연락 버튼 후속
+
+- 2026-12-09 사용자 결정: 홈의 기존 행동 링크 대신 이메일·LinkedIn·GitHub 버튼 3개를 둔다. 이메일은 기존 공개용 주소를 재사용한다. 연락 폼(T18)과 공개 범위는 변경하지 않는다.
+- 지시서: [T04 홈 연락 버튼](tasks/T04-home-contact-actions.md). 상태: review, 담당: codex.

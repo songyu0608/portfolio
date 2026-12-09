@@ -27,10 +27,12 @@
         - heading "チェ ソンギュ" [level=1]
         - paragraph: バックエンドエンジニア｜データ基盤・AI活用
         - paragraph: 経営分析基盤のETL改修を担当。画面要件の整理からAPI開発、SQLの性能改善、テストまで。
-        - link "プロジェクトを見る":
-            - /url: /ja/projects/
-        - link "連絡する":
-            - /url: /ja/contact/
+        - link "メールで連絡":
+            - /url: mailto:songyu0608@gmail.com
+        - link "LinkedIn":
+            - /url: https://www.linkedin.com/in/songyu0608
+        - link "GitHub":
+            - /url: https://github.com/songyu0608
     - region "主な技術":
         - heading "主な技術" [level=2]
         - paragraph: 塗りつぶしたタグは主軸の技術です。

@@ -4,7 +4,11 @@
 import { localizePath } from '../../i18n/paths';
 import { ui, type Locale } from '../../i18n/ui';
 import { cx } from '../../lib/cx';
-import type { HomeContent } from '../../lib/content';
+import type {
+  ContactContent,
+  ContactLinkId,
+  HomeContent,
+} from '../../lib/content';
 import Phrases from '../Phrases';
 import ProjectCard from '../ProjectCard';
 import SkillTag from '../SkillTag';
@@ -12,12 +16,46 @@ import styles from './HomePage.module.css';
 
 interface Props extends HomeContent {
   locale: Locale;
+  contact: ContactContent;
 }
 
-export default function HomePage({ locale, profile, skills, projects }: Props) {
+const socialOrder = ['linkedin', 'github'] as const;
+
+const iconPaths: Record<ContactLinkId | 'email', string> = {
+  email: 'M3 5h18v14H3z M3 6l9 7 9-7',
+  linkedin: 'M5 9v10 M5 5v.01 M10 19V9 M10 13a4 4 0 0 1 8 0v6',
+  github:
+    'M9 19c-4 1.2-4-2-6-2m12 4v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.1-1.5 6.1-6.7A5.2 5.2 0 0 0 18.8 4 4.8 4.8 0 0 0 18.7 1S17.6.7 15 2.4a12 12 0 0 0-6 0C6.4.7 5.3 1 5.3 1A4.8 4.8 0 0 0 5.2 4a5.2 5.2 0 0 0-1.4 3.8c0 5.2 3.1 6.4 6.1 6.7a3.4 3.4 0 0 0-.9 2.6V21',
+};
+
+function ContactIcon({ id }: { id: keyof typeof iconPaths }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={iconPaths[id]} />
+    </svg>
+  );
+}
+
+export default function HomePage({
+  locale,
+  contact,
+  profile,
+  skills,
+  projects,
+}: Props) {
   const text = ui[locale].home;
   const projectsHref = localizePath(locale, 'projects');
-  const contactHref = localizePath(locale, 'contact');
+  const contactText = ui[locale].contact;
   return (
     <div className="container">
       <section className={styles.hero} aria-labelledby="home-title">
@@ -27,12 +65,29 @@ export default function HomePage({ locale, profile, skills, projects }: Props) {
           <Phrases text={profile.tagline} />
         </p>
         <div className={styles.actions}>
-          <a className="button button--primary" href={projectsHref}>
-            {text.actions.projects}
+          <a
+            className={cx('button', 'button--primary', styles.contactButton)}
+            href={`mailto:${contact.email.address}`}
+          >
+            <ContactIcon id="email" />
+            {text.actions.email}
+            {contact.email.placeholder && contactText.placeholder}
           </a>
-          <a className="button" href={contactHref}>
-            {text.actions.contact}
-          </a>
+          {socialOrder.map((id) => {
+            const link = contact.links.find((item) => item.id === id);
+            if (!link) return null;
+            return (
+              <a
+                key={id}
+                className={cx('button', styles.contactButton)}
+                href={link.url}
+              >
+                <ContactIcon id={id} />
+                {contactText.method[id]}
+                {link.placeholder && contactText.placeholder}
+              </a>
+            );
+          })}
         </div>
       </section>
 
