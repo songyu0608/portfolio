@@ -31,6 +31,10 @@
   margin-top: var(--space-6);
 }
 
+.body > li {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 @media (min-width: 40rem) {
   .intro {
     padding-top: var(--space-16);
