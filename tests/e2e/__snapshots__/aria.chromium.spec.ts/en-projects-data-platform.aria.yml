@@ -26,12 +26,12 @@
     - link "All projects":
         - /url: /en/projects/
     - paragraph: Featured projects
-    - heading "ETL Improvements for an Analytics Platform" [level=1]
-    - paragraph: Updated existing ETL jobs and verified results locally.
+    - heading "ETL for Management Reporting" [level=1]
+    - paragraph: I investigated and implemented an adjustment that allocates the difference between accounting data and the income statement across organizational units.
     - term: Period
     - definition: /\d+\.\d+ – Present/
     - term: Role
-    - definition: ETL development and verification
+    - definition: ETL developer
     - term: Phases
     - definition:
         - list:
@@ -52,23 +52,28 @@
             - listitem: GitHub
     - region "Challenge":
         - heading "Challenge" [level=2]
-        - paragraph: The existing jobs needed changes that met new requirements without diverging from established patterns.
+        - paragraph: Meeting notes and specifications described different allocation criteria. Checking the grand total alone could conceal a change in the amount assigned to each unit. Recalculation also had to replace earlier adjustments without leaving stale data behind.
     - region "Design":
         - heading "Design" [level=2]
-        - paragraph: I compared implementations and SQL style with existing jobs, prepared a Python reference and review procedure, and assessed whether out-of-scope AI suggestions were needed before implementation.
+        - paragraph: Working on the adjustment with other developers, I applied both criteria to the same sample and showed how the breakdown by unit changed while the total stayed the same. I identified the decisions that needed clarification and proposed how to handle replacement, rounding and division by zero under the agreed requirements.
+        - list:
+            - listitem: I reviewed how each existing ETL job identified records to update and adjusted which records would be replaced on recalculation to avoid leaving old data behind.
+            - listitem: When using generative AI, I compared the generated code with existing jobs and checked the required functionality and scope myself. I assessed suggestions outside the request before proceeding and left unnecessary changes out.
     - region "Results":
         - heading "Results" [level=2]
-        - paragraph: I checked processing results with local unit tests. My scope covered changes and local verification, not production rollout.
+        - paragraph: I implemented the difference calculation and allocation logic. In local unit tests, I compared the sum of the allocations with the amount to be corrected and confirmed they matched. My work covered implementation and local verification. Production rollout was outside my role.
     - region "Tech":
         - heading "Tech" [level=2]
-        - term: Languages and processing
+        - term: ETL development and verification
         - definition: Python / PySpark / SQL
-        - term: Cloud and version control
-        - definition: AWS Glue / Amazon Aurora / Amazon Redshift / GitHub
+        - term: Platform
+        - definition: AWS Glue / Amazon Aurora / Amazon Redshift
+        - term: Version control
+        - definition: GitHub
     - navigation "More projects":
         - link "Previous project Japanese Translation Extension for Udemy Quizzes":
             - /url: /en/projects/udemy-quiz-translator/
-        - link "Next project SQL Tuning for Legal Information Search":
+        - link "Next project API Development and SQL Tuning for Legal Search":
             - /url: /en/projects/legal-search/
 - contentinfo:
     - list "Contact":

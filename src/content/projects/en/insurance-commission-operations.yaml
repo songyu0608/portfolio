@@ -1,0 +1,25 @@
+placeholder: false
+title: Investigating Insurance Agency Commission Discrepancies
+summary: I investigated differences between contract and commission data, prepared corrections for known cases and assessed new ones.
+period: 2022.08 – 2024.08
+role: Deputy team lead
+highlights:
+  - I reported the projected total before month-end processing and handed new cases to investigators with matching records.
+tech:
+  - JCL
+  - Db2 SQL
+  - COBOL
+phases:
+  - operation
+challenge:
+  body: Some discrepancies could be corrected using a known procedure. Others required further investigation. I compared contract and commission data to identify the applicable conditions before deciding how to handle each alert.
+design:
+  body: For known cases, I prepared correction data using the matching procedure. For unfamiliar cases, I inferred possible conditions from the error data, then ran Db2 SQL through JCL to find other records that met those conditions.
+result:
+  body: Before month-end processing, I verified and reported what the total would be after the corrections. For new cases, I handed over the selection criteria and matching records so investigators could follow up. I also supported changes to existing COBOL programs and reviewed code.
+techDetails:
+  - label: Investigation and data extraction
+    value: JCL / Db2 SQL
+  - label: Maintenance support and code review
+    value: COBOL
+order: 4

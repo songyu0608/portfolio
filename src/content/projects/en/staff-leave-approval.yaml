@@ -1,0 +1,28 @@
+placeholder: false
+title: Approver Lookup for School Staff Leave
+summary: I implemented and tested leave request and approval screens and APIs in a school staff payroll and leave system.
+period: 2019.07 – 2020.01
+role: Developer
+highlights:
+  - I traced issues across several screens to a shared cause and implemented an approver lookup that works across different hierarchy depths.
+tech:
+  - Java
+  - JUnit
+  - Oracle SQL
+phases:
+  - development
+  - testing
+challenge:
+  body: Leave requests could show a blank approver, while approval lists could display the wrong person. Comparing logs revealed that the failures occurred in deeper organizational hierarchies. Individual screens and APIs searched only a fixed number of levels for an approver.
+design:
+  body: I implemented a shared method that starts at the employee’s unit and moves up until it finds an eligible approver or reaches the top. It excludes approvers on leave and tracks visited units so the search terminates even if the organizational data contains a cycle.
+result:
+  body: The shared lookup resolved several defects caused by the depth limit. I showed the team how to replace the old logic so new screens could reuse it. For the screens and APIs I worked on, I prepared test data and recorded the results of unit, integration and system tests.
+techDetails:
+  - label: Screens, APIs and shared lookup
+    value: Java
+  - label: Unit testing
+    value: JUnit
+  - label: Test data preparation
+    value: Oracle SQL
+order: 1

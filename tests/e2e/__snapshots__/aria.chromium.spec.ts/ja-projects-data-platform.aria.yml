@@ -27,11 +27,11 @@
         - /url: /ja/projects/
     - paragraph: 代表プロジェクト
     - heading "経営分析基盤のETL改修" [level=1]
-    - paragraph: 経営分析基盤の既存ETLジョブを改修し、処理結果をローカルで検証しました。
+    - paragraph: 会計データと損益計算書の差額を組織別に配賦する処理の調査・実装を担当しました。
     - term: 期間
     - definition: /\d+\.\d+ – 現在/
     - term: 役割
-    - definition: ETL開発・検証
+    - definition: ETL開発メンバー
     - term: 担当工程
     - definition:
         - list:
@@ -52,23 +52,28 @@
             - listitem: GitHub
     - region "課題":
         - heading "課題" [level=2]
-        - paragraph: 新しい要件を反映しながら、既存ジョブとの整合性を保つ必要がありました。
+        - paragraph: 会計データと損益計算書の差額を補正するにあたり、会議記録と仕様資料で配賦の基準が異なっていました。差額の総額だけを照合しても、組織ごとの配賦額が意図どおりかは判断できません。また、同じ対象を再計算したときに、以前の補正データが残らないようにする必要がありました。
     - region "設計":
         - heading "設計" [level=2]
-        - paragraph: 実装では既存ジョブと構成やSQLの書き方を比較しました。Pythonの実装例と確認手順をまとめ、AIが依頼範囲外の変更を提案した場合は、実装前に要否を判断しました。
+        - paragraph: 他のメンバーと補正処理を開発する中で、私は両方の基準を同じサンプルに適用し、総額が同じでも組織別の内訳が変わる例を示しました。確認が必要な点を整理し、合意済みの要件を踏まえて、再計算で置き換える範囲、端数処理、ゼロ除算時の扱いを提案しました。
+        - list:
+            - listitem: 既存のETLジョブごとに、更新対象を決める条件を見直しました。再計算で以前のデータが残らないよう、置き換える範囲を調整しました。
+            - listitem: 生成AIを使う際は、生成されたコードを既存ジョブの実装例と照合し、必要な機能と変更範囲を自分で確認しました。依頼範囲外の機能が提案された場合は、着手前に必要性を確認し、不要と判断したものは実装対象から外しました。
     - region "結果":
         - heading "結果" [level=2]
-        - paragraph: ローカル単体テストで処理結果を確認しました。業務への適用範囲は改修とローカル検証で、本番反映は担当範囲に含みません。
+        - paragraph: 差額計算と配賦のロジックを実装し、ローカルの単体テストで配賦額の合計を補正対象の差額と照合して、一致を確認しました。担当した範囲は実務での改修とローカル検証までです。本番反映は担当範囲外です。
     - region "技術":
         - heading "技術" [level=2]
-        - term: 言語・処理
+        - term: ETLの改修・検証
         - definition: Python / PySpark / SQL
-        - term: クラウド・管理
-        - definition: AWS Glue / Amazon Aurora / Amazon Redshift / GitHub
+        - term: 基盤環境
+        - definition: AWS Glue / Amazon Aurora / Amazon Redshift
+        - term: コード管理
+        - definition: GitHub
     - navigation "ほかのプロジェクト":
         - link "前のプロジェクト Udemyクイズの日本語翻訳拡張":
             - /url: /ja/projects/udemy-quiz-translator/
-        - link "次のプロジェクト 法律情報検索のSQL改善":
+        - link "次のプロジェクト 法律情報検索のAPI開発とSQL改善":
             - /url: /ja/projects/legal-search/
 - contentinfo:
     - list "連絡先":

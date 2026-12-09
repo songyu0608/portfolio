@@ -1,0 +1,23 @@
+placeholder: false
+title: Election Results Operations for Local Broadcasting
+summary: I wrote the election-day runbook and tested failover before the team relayed vote counts to local broadcasters.
+period: 2022.05 – 2022.07
+role: Deputy operations lead
+highlights:
+  - I checked the switchover procedure in advance and handled receipt and transmission of the vote counts on election day.
+tech:
+  - Windows
+  - Linux
+phases:
+  - testing
+  - operation
+challenge:
+  body: The team needed to receive vote counts from the election authorities and forward them to local broadcasters. Existing documentation left gaps in the sequence of operations, and only a few experienced operators knew the full process.
+design:
+  body: I interviewed experienced operators about where to start and how each step followed the last. I used that sequence to write an election-day runbook. Before the election, I tested failover to verify the switchover procedure in practice.
+result:
+  body: On election day, I received the counts and sent them to local broadcasters. With the operators’ knowledge documented and the switchover procedure tested in advance, the team kept the results service running reliably.
+techDetails:
+  - label: Operating environment
+    value: Windows / Linux
+order: 3

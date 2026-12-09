@@ -1,11 +1,10 @@
 placeholder: false
-title: ETL Improvements for an Analytics Platform
-summary: Updated existing ETL jobs and verified results locally.
+title: ETL for Management Reporting
+summary: I investigated and implemented an adjustment that allocates the difference between accounting data and the income statement across organizational units.
 period: 2026.08 – Present
-role: ETL development and verification
+role: ETL developer
 highlights:
-  - Updated existing jobs and ran local unit tests
-  - Documented how to compare AI-generated code with existing jobs
+  - Local unit tests confirmed that the allocations added up to the difference being corrected.
 tech:
   - Python
   - PySpark
@@ -19,14 +18,19 @@ phases:
   - development
   - testing
 challenge:
-  body: The existing jobs needed changes that met new requirements without diverging from established patterns.
+  body: Meeting notes and specifications described different allocation criteria. Checking the grand total alone could conceal a change in the amount assigned to each unit. Recalculation also had to replace earlier adjustments without leaving stale data behind.
 design:
-  body: I compared implementations and SQL style with existing jobs, prepared a Python reference and review procedure, and assessed whether out-of-scope AI suggestions were needed before implementation.
+  body: Working on the adjustment with other developers, I applied both criteria to the same sample and showed how the breakdown by unit changed while the total stayed the same. I identified the decisions that needed clarification and proposed how to handle replacement, rounding and division by zero under the agreed requirements.
+  points:
+    - I reviewed how each existing ETL job identified records to update and adjusted which records would be replaced on recalculation to avoid leaving old data behind.
+    - When using generative AI, I compared the generated code with existing jobs and checked the required functionality and scope myself. I assessed suggestions outside the request before proceeding and left unnecessary changes out.
 result:
-  body: I checked processing results with local unit tests. My scope covered changes and local verification, not production rollout.
+  body: I implemented the difference calculation and allocation logic. In local unit tests, I compared the sum of the allocations with the amount to be corrected and confirmed they matched. My work covered implementation and local verification. Production rollout was outside my role.
 techDetails:
-  - label: Languages and processing
+  - label: ETL development and verification
     value: Python / PySpark / SQL
-  - label: Cloud and version control
-    value: AWS Glue / Amazon Aurora / Amazon Redshift / GitHub
+  - label: Platform
+    value: AWS Glue / Amazon Aurora / Amazon Redshift
+  - label: Version control
+    value: GitHub
 featuredOrder: 1

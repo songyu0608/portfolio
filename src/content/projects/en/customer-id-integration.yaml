@@ -1,0 +1,31 @@
+placeholder: false
+title: Customer ID Integration for Automotive Services
+summary: I designed, implemented and tested a Java login API that authenticates users with their existing service IDs.
+period: 2022.02 – 2022.04
+role: Developer
+highlights:
+  - I corrected the password-reset response and verified both the failed login and the subsequent login after a reset.
+tech:
+  - Java
+  - AWS SDK for Java
+  - SQL
+  - Amazon RDS
+  - Amazon Cognito
+phases:
+  - design
+  - development
+  - testing
+challenge:
+  body: The API linked an existing service ID to a unified customer ID. In testing, a correctly linked account that needed a password reset received a generic error. The calling application could not tell the user what to do next.
+design:
+  body: Using the team’s infrastructure and shared error format, I implemented input checks, ID lookup and authentication responses. With a test account requiring a reset, I traced the exception to the generic error handler and mapped it to a distinct response. I checked the authentication documentation and added missing cases to the test specification.
+result:
+  body: I verified the expected reset response. A failed login returned no token, created no successful login record and wrote no password to the log. After the reset, the test user could log in again and obtain a token.
+techDetails:
+  - label: Login API implementation
+    value: Java / AWS SDK for Java
+  - label: ID lookup
+    value: SQL / Amazon RDS
+  - label: Authentication integration
+    value: Amazon Cognito
+order: 2

@@ -47,7 +47,7 @@
                     - heading "経営分析基盤のETL改修" [level=3]:
                         - link "経営分析基盤のETL改修":
                             - /url: /ja/projects/data-platform/
-                    - paragraph: 経営分析基盤の既存ETLジョブを改修し、処理結果をローカルで検証しました。
+                    - paragraph: 会計データと損益計算書の差額を組織別に配賦する処理の調査・実装を担当しました。
                     - term: 期間
                     - definition: /\d+\.\d+ – 現在/
                     - term: 担当工程
@@ -59,12 +59,11 @@
                             - listitem: テスト （担当）
                             - listitem: 運用 （担当外）
                     - term: 役割
-                    - definition: ETL開発・検証
+                    - definition: ETL開発メンバー
                     - term: 成果
                     - definition:
                         - list:
-                            - listitem: 既存ジョブの改修とローカル単体テストを担当
-                            - listitem: AIが生成したコードを既存ジョブと照合する手順を整備
+                            - listitem: ローカルの単体テストで、組織別の配賦額を合計すると補正対象の差額と一致することを確認しました。
                     - term: 技術
                     - definition:
                         - list:
@@ -77,10 +76,10 @@
                             - listitem: GitHub
             - listitem:
                 - article:
-                    - heading "法律情報検索のSQL改善" [level=3]:
-                        - link "法律情報検索のSQL改善":
+                    - heading "法律情報検索のAPI開発とSQL改善" [level=3]:
+                        - link "法律情報検索のAPI開発とSQL改善":
                             - /url: /ja/projects/legal-search/
-                    - paragraph: 法律情報検索サイトの外部Web APIを開発し、テストで見つけた2つの検索条件のSQLを改善しました。
+                    - paragraph: 外部連携用Web APIの詳細設計・実装・テストを担当し、検索の遅延を調査しました。
                     - term: 期間
                     - definition: /\d+\.\d+ – \d+\.\d+/
                     - term: 担当工程
@@ -92,43 +91,42 @@
                             - listitem: テスト （担当）
                             - listitem: 運用 （担当外）
                     - term: 役割
-                    - definition: API設計・実装・テスト
+                    - definition: 開発メンバー
                     - term: 成果
                     - definition:
                         - list:
-                            - listitem: /検索条件2件で約\d+秒→1秒、約8秒→1秒/
-                            - listitem: 検索結果の件数と並び順を確認
+                            - listitem: テストで遅延した条件を再測定し、応答時間と、検索結果の件数・並び順を確認しました。
                     - term: 技術
                     - definition:
                         - list:
+                            - listitem: SQL
                             - listitem: Java
                             - listitem: PHP
-                            - listitem: Spring
+                            - listitem: Spring Framework
                             - listitem: PostgreSQL
-                            - listitem: Tomcat
+                            - listitem: Apache Tomcat
             - listitem:
                 - article:
-                    - heading "新聞アーカイブ統合の画面要件整理" [level=3]:
-                        - link "新聞アーカイブ統合の画面要件整理":
+                    - heading "新聞統合アーカイブの画面・帳票設計" [level=3]:
+                        - link "新聞統合アーカイブの画面・帳票設計":
                             - /url: /ja/projects/newspaper-archive/
-                    - paragraph: 新聞社2社の表示要件を比較し、画面モックを使って合意形成を支援しました。
+                    - paragraph: 記事・写真・動画を扱う統合アーカイブの要件定義と基本設計を担当しました。
                     - term: 期間
                     - definition: /\d+\.\d+ – \d+\.\d+/
                     - term: 担当工程
                     - definition:
                         - list:
                             - listitem: 要件定義 （担当）
-                            - listitem: 設計 （担当外）
+                            - listitem: 設計 （担当）
                             - listitem: 開発 （担当外）
                             - listitem: テスト （担当外）
                             - listitem: 運用 （担当外）
                     - term: 役割
-                    - definition: サブリーダー・画面要件定義
+                    - definition: サブリーダー
                     - term: 成果
                     - definition:
                         - list:
-                            - listitem: 会議中に画面モックを修正し、変更案をその場で比較
-                            - listitem: 共通項目と各社固有の表示項目を整理
+                            - listitem: 会議中に画面案を変更して各社の要望を照合し、合意した項目と配置を設計書に反映しました。
                     - term: 技術
                     - definition:
                         - list:

@@ -1,0 +1,76 @@
+- link "本文へ移動":
+    - /url: '#main'
+- banner:
+    - link "choi":
+        - /url: /ja/
+    - navigation "メイン":
+        - list:
+            - listitem:
+                - link "経歴":
+                    - /url: /ja/about/
+            - listitem:
+                - link "プロジェクト":
+                    - /url: /ja/projects/
+            - listitem:
+                - link "連絡先":
+                    - /url: /ja/contact/
+    - button "コマンドパレットを開く"
+    - navigation "言語":
+        - list:
+            - listitem: 日本語
+            - listitem:
+                - link "English":
+                    - /url: /en/projects/election-results-operations/
+    - button "ダークモード"
+- main:
+    - link "プロジェクト一覧":
+        - /url: /ja/projects/
+    - heading "放送向け選挙開票速報の運用" [level=1]
+    - paragraph: 開票データを放送局に届けるため、当日の運用手順書を作成し、事前の障害切替テストを担当しました。
+    - term: 期間
+    - definition: /\d+\.\d+ – \d+\.\d+/
+    - term: 役割
+    - definition: 運用チームのサブリーダー
+    - term: 担当工程
+    - definition:
+        - list:
+            - listitem: 要件定義 （担当外）
+            - listitem: 設計 （担当外）
+            - listitem: 開発 （担当外）
+            - listitem: テスト （担当）
+            - listitem: 運用 （担当）
+    - term: 技術
+    - definition:
+        - list:
+            - listitem: Windows
+            - listitem: Linux
+    - region "課題":
+        - heading "課題" [level=2]
+        - paragraph: 選挙当日は、選挙管理機関から届く開票データを受信し、地方放送局へ送る必要があります。資料には実際の作業順序や操作が十分に記載されておらず、一部の経験者に知識が集中していました。
+    - region "設計":
+        - heading "設計" [level=2]
+        - paragraph: 運用経験者に、当日にどの作業から始め、どの順序で操作するかを聞き取りました。その順序に沿って選挙当日用の手順書を新たに作成しました。障害時に必要な切替操作については、選挙前に実際にテストして手順を確認しました。
+    - region "結果":
+        - heading "結果" [level=2]
+        - paragraph: 選挙当日は開票データを受信し、地方放送局への送信を担当しました。経験者への聞き取りを手順書として残し、事前に切替手順を確認したうえで、チームとして当日の速報を安定して運用できました。
+    - region "技術":
+        - heading "技術" [level=2]
+        - term: 速報システムの運用環境
+        - definition: Windows / Linux
+    - navigation "ほかのプロジェクト":
+        - link "前のプロジェクト 自動車関連サービスの顧客ID統合":
+            - /url: /ja/projects/customer-id-integration/
+        - link "次のプロジェクト 保険代理店向け委託手数料の調査・補正":
+            - /url: /ja/projects/insurance-commission-operations/
+- contentinfo:
+    - list "連絡先":
+        - listitem:
+            - link "メール":
+                - /url: mailto:songyu0608@gmail.com
+        - listitem:
+            - link "GitHub":
+                - /url: https://github.com/songyu0608
+        - listitem:
+            - link "LinkedIn":
+                - /url: https://www.linkedin.com/in/songyu0608
+    - paragraph: /© \d+ choi/

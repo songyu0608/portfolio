@@ -1,0 +1,83 @@
+- link "本文へ移動":
+    - /url: '#main'
+- banner:
+    - link "choi":
+        - /url: /ja/
+    - navigation "メイン":
+        - list:
+            - listitem:
+                - link "経歴":
+                    - /url: /ja/about/
+            - listitem:
+                - link "プロジェクト":
+                    - /url: /ja/projects/
+            - listitem:
+                - link "連絡先":
+                    - /url: /ja/contact/
+    - button "コマンドパレットを開く"
+    - navigation "言語":
+        - list:
+            - listitem: 日本語
+            - listitem:
+                - link "English":
+                    - /url: /en/projects/customer-id-integration/
+    - button "ダークモード"
+- main:
+    - link "プロジェクト一覧":
+        - /url: /ja/projects/
+    - heading "自動車関連サービスの顧客ID統合" [level=1]
+    - paragraph: 既存のサービスIDで認証するJavaログインAPIの詳細設計・実装・テストを担当しました。
+    - term: 期間
+    - definition: /\d+\.\d+ – \d+\.\d+/
+    - term: 役割
+    - definition: 開発メンバー
+    - term: 担当工程
+    - definition:
+        - list:
+            - listitem: 要件定義 （担当外）
+            - listitem: 設計 （担当）
+            - listitem: 開発 （担当）
+            - listitem: テスト （担当）
+            - listitem: 運用 （担当外）
+    - term: 技術
+    - definition:
+        - list:
+            - listitem: Java
+            - listitem: AWS SDK for Java
+            - listitem: SQL
+            - listitem: Amazon RDS
+            - listitem: Amazon Cognito
+    - region "課題":
+        - heading "課題" [level=2]
+        - paragraph: 既存サービスのIDを統合顧客IDに対応付けてログインできるようにする開発でした。テストでは、IDの対応が正しくても、パスワードの再設定が必要な利用者には一般的なエラーが返り、呼び出し元が次に必要な操作を判別できませんでした。
+    - region "設計":
+        - heading "設計" [level=2]
+        - paragraph: チームが用意した基盤と共通のエラー形式に合わせ、私はAPI内の入力チェック、ID照合、認証結果に応じた応答を実装しました。再設定を要する状態をテスト用アカウントで再現し、認証時の例外が共通処理に流れていることを確認しました。このケースを専用のエラーに対応付け、認証サービスの資料を照合して、仕様書に不足していたテストケースも追加しました。
+    - region "結果":
+        - heading "結果" [level=2]
+        - paragraph: 修正後、再設定が必要な場合に所定の応答が返ることを確認しました。失敗時にはトークンが発行されず、成功時のログイン履歴も登録されないこと、ログにパスワードが出ないことを検証しました。再設定を終えた利用者は、再ログインでトークンを取得できました。
+    - region "技術":
+        - heading "技術" [level=2]
+        - term: ログインAPIの実装
+        - definition: Java / AWS SDK for Java
+        - term: ID照合
+        - definition: SQL / Amazon RDS
+        - term: 認証連携
+        - definition: Amazon Cognito
+    - navigation "ほかのプロジェクト":
+        - link "前のプロジェクト 教職員給与・休暇管理の承認者検索":
+            - /url: /ja/projects/staff-leave-approval/
+        - link "次のプロジェクト 放送向け選挙開票速報の運用":
+            - /url: /ja/projects/election-results-operations/
+- contentinfo:
+    - list "連絡先":
+        - listitem:
+            - link "メール":
+                - /url: mailto:songyu0608@gmail.com
+        - listitem:
+            - link "GitHub":
+                - /url: https://github.com/songyu0608
+        - listitem:
+            - link "LinkedIn":
+                - /url: https://www.linkedin.com/in/songyu0608
+    - paragraph: /© \d+ choi/

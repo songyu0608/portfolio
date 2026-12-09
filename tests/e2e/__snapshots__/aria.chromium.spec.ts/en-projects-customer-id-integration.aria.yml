@@ -1,0 +1,83 @@
+- link "Skip to main content":
+    - /url: '#main'
+- banner:
+    - link "choi":
+        - /url: /en/
+    - navigation "Main":
+        - list:
+            - listitem:
+                - link "About":
+                    - /url: /en/about/
+            - listitem:
+                - link "Projects":
+                    - /url: /en/projects/
+            - listitem:
+                - link "Contact":
+                    - /url: /en/contact/
+    - button "Open command palette"
+    - navigation "Language":
+        - list:
+            - listitem:
+                - link "日本語":
+                    - /url: /ja/projects/customer-id-integration/
+            - listitem: English
+    - button "Dark mode"
+- main:
+    - link "All projects":
+        - /url: /en/projects/
+    - heading "Customer ID Integration for Automotive Services" [level=1]
+    - paragraph: I designed, implemented and tested a Java login API that authenticates users with their existing service IDs.
+    - term: Period
+    - definition: /\d+\.\d+ – \d+\.\d+/
+    - term: Role
+    - definition: Developer
+    - term: Phases
+    - definition:
+        - list:
+            - listitem: Requirements (not handled)
+            - listitem: Design (handled)
+            - listitem: Development (handled)
+            - listitem: Testing (handled)
+            - listitem: Operations (not handled)
+    - term: Tech
+    - definition:
+        - list:
+            - listitem: Java
+            - listitem: AWS SDK for Java
+            - listitem: SQL
+            - listitem: Amazon RDS
+            - listitem: Amazon Cognito
+    - region "Challenge":
+        - heading "Challenge" [level=2]
+        - paragraph: The API linked an existing service ID to a unified customer ID. In testing, a correctly linked account that needed a password reset received a generic error. The calling application could not tell the user what to do next.
+    - region "Design":
+        - heading "Design" [level=2]
+        - paragraph: Using the team’s infrastructure and shared error format, I implemented input checks, ID lookup and authentication responses. With a test account requiring a reset, I traced the exception to the generic error handler and mapped it to a distinct response. I checked the authentication documentation and added missing cases to the test specification.
+    - region "Results":
+        - heading "Results" [level=2]
+        - paragraph: I verified the expected reset response. A failed login returned no token, created no successful login record and wrote no password to the log. After the reset, the test user could log in again and obtain a token.
+    - region "Tech":
+        - heading "Tech" [level=2]
+        - term: Login API implementation
+        - definition: Java / AWS SDK for Java
+        - term: ID lookup
+        - definition: SQL / Amazon RDS
+        - term: Authentication integration
+        - definition: Amazon Cognito
+    - navigation "More projects":
+        - link "Previous project Approver Lookup for School Staff Leave":
+            - /url: /en/projects/staff-leave-approval/
+        - link "Next project Election Results Operations for Local Broadcasting":
+            - /url: /en/projects/election-results-operations/
+- contentinfo:
+    - list "Contact":
+        - listitem:
+            - link "Email":
+                - /url: mailto:songyu0608@gmail.com
+        - listitem:
+            - link "GitHub":
+                - /url: https://github.com/songyu0608
+        - listitem:
+            - link "LinkedIn":
+                - /url: https://www.linkedin.com/in/songyu0608
+    - paragraph: /© \d+ choi/

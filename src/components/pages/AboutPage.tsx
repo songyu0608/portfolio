@@ -2,7 +2,8 @@
 // 콘텐츠 값은 About 레이아웃(src/layouts/AboutLayout.astro)이 조회해 넘기고, UI 문구는 src/i18n/ui.ts에서 가져온다.
 import { ui, type Locale } from '../../i18n/ui';
 import { cx } from '../../lib/cx';
-import type { AboutContent } from '../../lib/content';
+import ProjectHistory from './ProjectHistory';
+import type { AboutContent, Project } from '../../lib/content';
 import CareerTimeline from '../CareerTimeline';
 import CertificationList from '../CertificationList';
 import SkillStack from '../SkillStack';
@@ -10,11 +11,13 @@ import styles from './AboutPage.module.css';
 
 interface Props extends AboutContent {
   locale: Locale;
+  projects: Project[];
 }
 
 export default function AboutPage({
   locale,
   profile,
+  projects,
   career,
   skillCategories,
   certifications,
@@ -60,9 +63,11 @@ export default function AboutPage({
       <section className={styles.section} aria-labelledby="about-career-title">
         <h2 id="about-career-title">{text.career.title}</h2>
         <div className={styles.body}>
-          <CareerTimeline entries={career} />
+          <CareerTimeline entries={career} locale={locale} />
         </div>
       </section>
+
+      <ProjectHistory locale={locale} projects={projects} />
 
       <section className={styles.section} aria-labelledby="about-skills-title">
         <h2 id="about-skills-title">{text.skills.title}</h2>

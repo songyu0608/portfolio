@@ -1,0 +1,76 @@
+- link "Skip to main content":
+    - /url: '#main'
+- banner:
+    - link "choi":
+        - /url: /en/
+    - navigation "Main":
+        - list:
+            - listitem:
+                - link "About":
+                    - /url: /en/about/
+            - listitem:
+                - link "Projects":
+                    - /url: /en/projects/
+            - listitem:
+                - link "Contact":
+                    - /url: /en/contact/
+    - button "Open command palette"
+    - navigation "Language":
+        - list:
+            - listitem:
+                - link "日本語":
+                    - /url: /ja/projects/election-results-operations/
+            - listitem: English
+    - button "Dark mode"
+- main:
+    - link "All projects":
+        - /url: /en/projects/
+    - heading "Election Results Operations for Local Broadcasting" [level=1]
+    - paragraph: I wrote the election-day runbook and tested failover before the team relayed vote counts to local broadcasters.
+    - term: Period
+    - definition: /\d+\.\d+ – \d+\.\d+/
+    - term: Role
+    - definition: Deputy operations lead
+    - term: Phases
+    - definition:
+        - list:
+            - listitem: Requirements (not handled)
+            - listitem: Design (not handled)
+            - listitem: Development (not handled)
+            - listitem: Testing (handled)
+            - listitem: Operations (handled)
+    - term: Tech
+    - definition:
+        - list:
+            - listitem: Windows
+            - listitem: Linux
+    - region "Challenge":
+        - heading "Challenge" [level=2]
+        - paragraph: The team needed to receive vote counts from the election authorities and forward them to local broadcasters. Existing documentation left gaps in the sequence of operations, and only a few experienced operators knew the full process.
+    - region "Design":
+        - heading "Design" [level=2]
+        - paragraph: I interviewed experienced operators about where to start and how each step followed the last. I used that sequence to write an election-day runbook. Before the election, I tested failover to verify the switchover procedure in practice.
+    - region "Results":
+        - heading "Results" [level=2]
+        - paragraph: On election day, I received the counts and sent them to local broadcasters. With the operators’ knowledge documented and the switchover procedure tested in advance, the team kept the results service running reliably.
+    - region "Tech":
+        - heading "Tech" [level=2]
+        - term: Operating environment
+        - definition: Windows / Linux
+    - navigation "More projects":
+        - link "Previous project Customer ID Integration for Automotive Services":
+            - /url: /en/projects/customer-id-integration/
+        - link "Next project Investigating Insurance Agency Commission Discrepancies":
+            - /url: /en/projects/insurance-commission-operations/
+- contentinfo:
+    - list "Contact":
+        - listitem:
+            - link "Email":
+                - /url: mailto:songyu0608@gmail.com
+        - listitem:
+            - link "GitHub":
+                - /url: https://github.com/songyu0608
+        - listitem:
+            - link "LinkedIn":
+                - /url: https://www.linkedin.com/in/songyu0608
+    - paragraph: /© \d+ choi/

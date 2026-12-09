@@ -1,33 +1,30 @@
 placeholder: false
-title: SQL Tuning for Legal Information Search
-summary: Developed an external web API for a legal information search site and tuned SQL for two slow search conditions found in testing.
+title: API Development and SQL Tuning for Legal Search
+summary: I designed, implemented and tested a web API for external systems and investigated slow searches.
 period: 2020.02 – 2021.05
-role: API design, development, and testing
+role: Developer
 highlights:
-  - 'Two tested conditions: about 30 s to 1 s and 8 s to 1 s'
-  - Verified result counts and order after the changes
+  - I repeated the affected searches to check response times, result counts and ordering.
 tech:
+  - SQL
   - Java
   - PHP
-  - Spring
+  - Spring Framework
   - PostgreSQL
-  - Tomcat
+  - Apache Tomcat
 phases:
   - design
   - development
   - testing
 challenge:
-  body: Testing revealed slow responses for two specific search conditions.
+  body: As part of a legal information site's redesign, I developed a web API and database operations for external integrations. After development, I varied the search conditions on each screen and found delays under specific conditions.
 design:
-  body: I ran parts of the SQL separately to isolate slow statements and revised the affected queries.
+  body: I ran a long SQL query in sections to isolate the slow part. After revising it, I repeated the measurements under the same search conditions.
 result:
-  metrics:
-    - label: Response time for condition 1
-      value: About 30 s → 1 s
-    - label: Response time for condition 2
-      value: About 8 s → 1 s
-  body: I checked the result counts and ordering. The timings apply only to the two tested conditions.
+  body: In one test condition, response time fell from about 30 seconds to about 1 second. In the other, it fell from about 8 seconds to about 1 second. These timings apply only to those two before-and-after tests. I also checked the number and order of the returned results.
 techDetails:
-  - label: Stack
-    value: Java / PHP / Spring / PostgreSQL / Tomcat
+  - label: Query isolation, tuning and verification
+    value: SQL
+  - label: Development environment
+    value: Java / PHP / Spring Framework / PostgreSQL / Apache Tomcat
 featuredOrder: 2
