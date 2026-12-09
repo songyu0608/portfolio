@@ -46,8 +46,7 @@ const ja = {
   },
   home: {
     actions: {
-      projects: 'プロジェクトを見る',
-      contact: '連絡する',
+      email: 'メールで連絡',
     },
     skills: {
       title: '主な技術',
@@ -246,8 +245,7 @@ const en: UiText = {
   },
   home: {
     actions: {
-      projects: 'View projects',
-      contact: 'Get in touch',
+      email: 'Email me',
     },
     skills: {
       title: 'Core skills',
