@@ -1,8 +1,8 @@
+import { professionalSlugs } from '../../content/project-history';
 import { experienceText } from '../../i18n/experience';
 import { ui, type Locale } from '../../i18n/ui';
-import { professionalSlugs } from '../../content/project-history';
+import type { Project, ProjectsContent } from '../../lib/content';
 import { cx } from '../../lib/cx';
-import type { ProjectsContent } from '../../lib/content';
 import ProjectCard from '../ProjectCard';
 import styles from './ProjectsPage.module.css';
 
@@ -10,52 +10,87 @@ interface Props extends ProjectsContent {
   locale: Locale;
 }
 
+function ProjectGrid({
+  locale,
+  projects,
+  heading,
+}: {
+  locale: Locale;
+  projects: Project[];
+  heading: 'h3' | 'h4';
+}) {
+  return (
+    <ul
+      className={cx('project-grid', styles.body)}
+      data-count={projects.length}
+    >
+      {projects.map((project) => (
+        <li key={project.slug}>
+          <ProjectCard locale={locale} project={project} heading={heading} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function ProjectsPage({ locale, featured, others }: Props) {
   const text = experienceText[locale];
-  const projects = [...featured, ...others];
-  const groups = [
+  const isWork = (project: Project) => professionalSlugs.has(project.slug);
+  const workGroups = [
     {
-      id: 'work',
-      title: text.workTitle,
-      projects: projects.filter((project) =>
-        professionalSlugs.has(project.slug),
-      ),
+      id: 'featured',
+      title: ui[locale].project.featured,
+      projects: featured.filter(isWork),
     },
     {
-      id: 'personal',
-      title: ui[locale].projects.others,
-      projects: projects.filter(
-        (project) => !professionalSlugs.has(project.slug),
-      ),
+      id: 'other-work',
+      title: text.otherWorkTitle,
+      projects: others.filter(isWork),
     },
-  ];
+  ].filter((group) => group.projects.length > 0);
+  const personal = [...featured, ...others].filter(
+    (project) => !isWork(project),
+  );
+
   return (
     <div className="container">
       <section className={styles.intro} aria-labelledby="projects-title">
         <h1 id="projects-title">{ui[locale].pages.projects.name}</h1>
         <p className={styles.introText}>{text.projectsIntro}</p>
       </section>
-      {groups
-        .filter((group) => group.projects.length > 0)
-        .map((group) => (
-          <section
-            key={group.id}
-            className={styles.section}
-            aria-labelledby={`projects-${group.id}-title`}
-          >
-            <h2 id={`projects-${group.id}-title`}>{group.title}</h2>
-            <ul
-              className={cx('project-grid', styles.body)}
-              data-count={group.projects.length}
+
+      {workGroups.length > 0 && (
+        <section
+          className={styles.section}
+          aria-labelledby="projects-work-title"
+        >
+          <h2 id="projects-work-title">{text.workTitle}</h2>
+          {workGroups.map((group) => (
+            <section
+              key={group.id}
+              className={styles.subsection}
+              aria-labelledby={`projects-${group.id}-title`}
             >
-              {group.projects.map((project) => (
-                <li key={project.slug}>
-                  <ProjectCard locale={locale} project={project} />
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+              <h3 id={`projects-${group.id}-title`}>{group.title}</h3>
+              <ProjectGrid
+                locale={locale}
+                projects={group.projects}
+                heading="h4"
+              />
+            </section>
+          ))}
+        </section>
+      )}
+
+      {personal.length > 0 && (
+        <section
+          className={styles.section}
+          aria-labelledby="projects-personal-title"
+        >
+          <h2 id="projects-personal-title">{ui[locale].projects.others}</h2>
+          <ProjectGrid locale={locale} projects={personal} heading="h3" />
+        </section>
+      )}
     </div>
   );
 }

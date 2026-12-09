@@ -18,12 +18,14 @@ interface Props {
   locale: Locale;
   project: Project;
   variant?: 'full' | 'compact';
+  heading?: 'h3' | 'h4';
 }
 
 export default function ProjectCard({
   locale,
   project,
   variant = 'full',
+  heading: Heading = 'h3',
 }: Props) {
   const text = ui[locale].project;
   const href = localizeProjectPath(locale, project.slug);
@@ -36,11 +38,11 @@ export default function ProjectCard({
       )}
       data-tilt
     >
-      <h3 style={{ viewTransitionName: `project-title-${project.slug}` }}>
+      <Heading style={{ viewTransitionName: `project-title-${project.slug}` }}>
         <a className={styles.link} href={href}>
           <Phrases text={project.title} />
         </a>
-      </h3>
+      </Heading>
       <p className={styles.summary}>{project.summary}</p>
       <dl className={styles.facts}>
         <div>
