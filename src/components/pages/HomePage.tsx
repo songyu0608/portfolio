@@ -51,6 +51,7 @@ export default function HomePage({
   contact,
   profile,
   skills,
+  aiTools,
   projects,
 }: Props) {
   const text = ui[locale].home;
@@ -105,6 +106,18 @@ export default function HomePage({
             </li>
           ))}
         </ul>
+        {aiTools.length > 0 && (
+          <div className={styles.aiTools}>
+            <h3>{ui[locale].skill.aiTools}</h3>
+            <ul className="tag-list">
+              {aiTools.map((name) => (
+                <li key={name}>
+                  <SkillTag locale={locale} name={name} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
       <section className={styles.section} aria-labelledby="home-projects-title">

@@ -41,6 +41,8 @@ export interface HomeContent {
   profile: Profile;
   /** Home 핵심 기술. homeOrder 순서. */
   skills: LocalizedSkill[];
+  /** About의 AI 활용 개발 분류. 주력 기술과 따로 표시한다. */
+  aiTools: string[];
   /** Home 대표 프로젝트. featuredOrder 순서. */
   projects: Project[];
 }
@@ -257,6 +259,10 @@ async function loadContent() {
           `프로젝트: ${slug} — ${key}가 언어마다 다르다 (${locales.map((l, i) => `${l}: ${values[i] ?? '없음'}`).join(', ')})`,
         );
       }
+    }
+    const tools = found.map((p) => JSON.stringify(p?.aiTools));
+    if (new Set(tools).size > 1) {
+      errors.push(`프로젝트: ${slug} — aiTools 목록이 언어마다 다르다`);
     }
     // phases는 조회 시 고정 순서로 정렬했으므로 이어 붙인 문자열로 집합을 비교할 수 있다.
     const phaseSets = found.map((p) => p?.phases.join(', '));
@@ -511,6 +517,10 @@ export async function getHomeContent(locale: Locale): Promise<HomeContent> {
     skills: content.homeSkills
       .toSorted((a, b) => (a.homeOrder ?? 0) - (b.homeOrder ?? 0))
       .map((skill) => ({ ...skill, name: localize(skill.name, locale) })),
+    aiTools:
+      content.categories
+        .find((category) => category.id === 'ai-development')
+        ?.items.map((item) => localize(item.name, locale)) ?? [],
     projects: sortProjects(content.projects[locale]).featured,
   };
 }

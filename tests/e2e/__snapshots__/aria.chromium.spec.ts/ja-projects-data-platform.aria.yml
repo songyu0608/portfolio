@@ -50,6 +50,12 @@
             - listitem: Amazon Aurora
             - listitem: Amazon Redshift
             - listitem: GitHub
+    - term: AI開発支援ツール
+    - definition:
+        - list:
+            - listitem: Claude Code
+            - listitem: Codex
+            - listitem: IBM Bob
     - region "課題":
         - heading "課題" [level=2]
         - paragraph: 会計データと損益計算書の差額を補正するにあたり、会議記録と仕様資料で配賦の基準が異なっていました。差額の総額だけを照合しても、組織ごとの配賦額が意図どおりかは判断できません。また、同じ対象を再計算したときに、以前の補正データが残らないようにする必要がありました。
@@ -70,6 +76,8 @@
         - definition: AWS Glue / Amazon Aurora / Amazon Redshift
         - term: コード管理
         - definition: GitHub
+        - term: AI開発支援ツール
+        - definition: Claude Code / Codex / IBM Bob
     - navigation "ほかのプロジェクト":
         - link "前のプロジェクト Udemyクイズの日本語翻訳拡張":
             - /url: /ja/projects/udemy-quiz-translator/

@@ -7,7 +7,7 @@ import { cx } from '../../lib/cx';
 import type { ProjectPage } from '../../lib/content';
 import PhaseList from '../PhaseList';
 import Phrases from '../Phrases';
-import SkillTag from '../SkillTag';
+import ProjectTech from '../ProjectTech';
 import styles from './ProjectDetailPage.module.css';
 
 type Props = ProjectPage & { locale: Locale };
@@ -69,18 +69,11 @@ export default function ProjectDetailPage({
             <PhaseList locale={locale} phases={project.phases} size="detail" />
           </dd>
         </div>
-        <div className={styles.wide}>
-          <dt>{text.tech}</dt>
-          <dd>
-            <ul className="tag-list">
-              {project.tech.map((name) => (
-                <li key={name}>
-                  <SkillTag locale={locale} name={name} />
-                </li>
-              ))}
-            </ul>
-          </dd>
-        </div>
+        <ProjectTech
+          locale={locale}
+          project={project}
+          className={styles.wide}
+        />
       </dl>
 
       <div className={styles.body}>
@@ -134,6 +127,12 @@ export default function ProjectDetailPage({
                       <dd>{item.value}</dd>
                     </div>
                   ))}
+                  {project.aiTools && (
+                    <div>
+                      <dt>{ui[locale].skill.aiTools}</dt>
+                      <dd>{project.aiTools.join(' / ')}</dd>
+                    </div>
+                  )}
                 </dl>
               )}
             </div>

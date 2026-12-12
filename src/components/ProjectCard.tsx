@@ -11,7 +11,7 @@ import { cx } from '../lib/cx';
 import type { Project } from '../lib/content';
 import PhaseList from './PhaseList';
 import Phrases from './Phrases';
-import SkillTag from './SkillTag';
+import ProjectTech from './ProjectTech';
 import styles from './ProjectCard.module.css';
 
 interface Props {
@@ -79,18 +79,11 @@ export default function ProjectCard({
             </div>
           </>
         )}
-        <div className={styles.wide}>
-          <dt>{text.tech}</dt>
-          <dd>
-            <ul className="tag-list">
-              {project.tech.map((name) => (
-                <li key={name}>
-                  <SkillTag locale={locale} name={name} />
-                </li>
-              ))}
-            </ul>
-          </dd>
-        </div>
+        <ProjectTech
+          locale={locale}
+          project={project}
+          className={styles.wide}
+        />
       </dl>
       <p className={styles.more} aria-hidden="true">
         {text.more} →

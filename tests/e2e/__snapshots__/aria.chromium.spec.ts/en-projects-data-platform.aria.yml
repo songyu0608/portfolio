@@ -50,6 +50,12 @@
             - listitem: Amazon Aurora
             - listitem: Amazon Redshift
             - listitem: GitHub
+    - term: AI coding tools
+    - definition:
+        - list:
+            - listitem: Claude Code
+            - listitem: Codex
+            - listitem: IBM Bob
     - region "Challenge":
         - heading "Challenge" [level=2]
         - paragraph: Meeting notes and specifications described different allocation criteria. Checking the grand total alone could conceal a change in the amount assigned to each unit. Recalculation also had to replace earlier adjustments without leaving stale data behind.
@@ -70,6 +76,8 @@
         - definition: AWS Glue / Amazon Aurora / Amazon Redshift
         - term: Version control
         - definition: GitHub
+        - term: AI coding tools
+        - definition: Claude Code / Codex / IBM Bob
     - navigation "More projects":
         - link "Previous project Japanese Translation Extension for Udemy Quizzes":
             - /url: /en/projects/udemy-quiz-translator/
