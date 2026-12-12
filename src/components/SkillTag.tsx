@@ -3,6 +3,7 @@
 // 스타일은 전역 클래스 tag·tag--featured(src/styles/global.css)다.
 import { ui, type Locale } from '../i18n/ui';
 import { cx } from '../lib/cx';
+import SkillIcon from './SkillIcon';
 
 interface Props {
   locale: Locale;
@@ -14,6 +15,7 @@ export default function SkillTag({ locale, name, primary = false }: Props) {
   return (
     <span className={cx('tag', primary && 'tag--featured')}>
       {primary && <span className="sr-only">{ui[locale].skill.primary}</span>}
+      <SkillIcon name={name} />
       {name}
     </span>
   );

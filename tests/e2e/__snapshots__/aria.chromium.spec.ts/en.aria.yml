@@ -41,6 +41,11 @@
             - listitem: 'Core: SQL'
             - listitem: 'Core: AWS'
             - listitem: Java
+        - heading "AI coding tools" [level=3]
+        - list:
+            - listitem: Claude Code
+            - listitem: Codex
+            - listitem: IBM Bob
     - region "Featured projects":
         - heading "Featured projects" [level=2]
         - list:
@@ -76,6 +81,12 @@
                             - listitem: Amazon Aurora
                             - listitem: Amazon Redshift
                             - listitem: GitHub
+                    - term: AI coding tools
+                    - definition:
+                        - list:
+                            - listitem: Claude Code
+                            - listitem: Codex
+                            - listitem: IBM Bob
             - listitem:
                 - article:
                     - heading "API Development and SQL Tuning for Legal Search" [level=3]:

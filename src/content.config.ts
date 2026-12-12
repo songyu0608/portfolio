@@ -112,6 +112,8 @@ const projects = defineCollection({
     role: z.string().min(1),
     highlights: z.array(z.string().min(1)).min(1).max(2),
     tech: z.array(z.string().min(1)).min(1),
+    /** 해당 프로젝트에서 사용한 AI 개발 도구만 기록한다. */
+    aiTools: z.array(z.string().min(1)).min(1).optional(),
     /** 있으면 Home 대표 프로젝트에 이 순서로 표시한다. Projects 목록에서도 먼저 나온다. */
     featuredOrder: z.number().int().positive().optional(),
     /** 대표가 아닌 프로젝트의 목록 순서. featuredOrder가 없는 항목에만 쓴다(src/lib/content.ts 검사). */

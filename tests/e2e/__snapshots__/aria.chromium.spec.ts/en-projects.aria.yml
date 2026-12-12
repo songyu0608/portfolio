@@ -63,6 +63,12 @@
                                 - listitem: Amazon Aurora
                                 - listitem: Amazon Redshift
                                 - listitem: GitHub
+                        - term: AI coding tools
+                        - definition:
+                            - list:
+                                - listitem: Claude Code
+                                - listitem: Codex
+                                - listitem: IBM Bob
                 - listitem:
                     - article:
                         - heading "API Development and SQL Tuning for Legal Search" [level=4]:

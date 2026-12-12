@@ -63,6 +63,12 @@
                                 - listitem: Amazon Aurora
                                 - listitem: Amazon Redshift
                                 - listitem: GitHub
+                        - term: AI開発支援ツール
+                        - definition:
+                            - list:
+                                - listitem: Claude Code
+                                - listitem: Codex
+                                - listitem: IBM Bob
                 - listitem:
                     - article:
                         - heading "法律情報検索のAPI開発とSQL改善" [level=4]:

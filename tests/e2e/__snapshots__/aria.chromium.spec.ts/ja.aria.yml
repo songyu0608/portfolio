@@ -41,6 +41,11 @@
             - listitem: 主軸： SQL
             - listitem: 主軸： AWS
             - listitem: Java
+        - heading "AI開発支援ツール" [level=3]
+        - list:
+            - listitem: Claude Code
+            - listitem: Codex
+            - listitem: IBM Bob
     - region "代表プロジェクト":
         - heading "代表プロジェクト" [level=2]
         - list:
@@ -76,6 +81,12 @@
                             - listitem: Amazon Aurora
                             - listitem: Amazon Redshift
                             - listitem: GitHub
+                    - term: AI開発支援ツール
+                    - definition:
+                        - list:
+                            - listitem: Claude Code
+                            - listitem: Codex
+                            - listitem: IBM Bob
             - listitem:
                 - article:
                     - heading "法律情報検索のAPI開発とSQL改善" [level=3]:

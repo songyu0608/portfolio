@@ -100,6 +100,7 @@ const ja = {
   skill: {
     // 주력 기술 태그 앞에 붙는 시각적으로 숨긴 텍스트. 색만으로 의미를 전하지 않기 위함.
     primary: '主軸：',
+    aiTools: 'AI開発支援ツール',
     // 주력 기술 범례. Home 핵심 기술과 About 기술 스택이 함께 쓴다.
     legend: '塗りつぶしたタグは主軸の技術です。',
   },
@@ -292,6 +293,7 @@ const en: UiText = {
   },
   skill: {
     primary: 'Core: ',
+    aiTools: 'AI coding tools',
     legend: 'Filled tags mark core technologies.',
   },
   project: {
