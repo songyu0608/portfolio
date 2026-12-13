@@ -1,10 +1,10 @@
 placeholder: false
 title: ETL for Management Reporting
-summary: I investigated and implemented an adjustment that allocates the difference between accounting data and the income statement across organizational units.
+summary: I investigated existing ETL jobs for a management reporting platform, updated their aggregation logic, and verified the results with SQL.
 period: 2026.08 – Present
 role: ETL developer
 highlights:
-  - Local unit tests confirmed that the allocations added up to the difference being corrected.
+  - I used sample data to verify that the aggregation results matched the expected values.
 tech:
   - Python
   - PySpark
@@ -22,14 +22,14 @@ phases:
   - development
   - testing
 challenge:
-  body: Meeting notes and specifications described different allocation criteria. Checking the grand total alone could conceal a change in the amount assigned to each unit. Recalculation also had to replace earlier adjustments without leaving stale data behind.
+  body: I compared the specifications with the existing code and identified aggregation conditions that needed clarification.
 design:
-  body: Working on the adjustment with other developers, I applied both criteria to the same sample and showed how the breakdown by unit changed while the total stayed the same. I identified the decisions that needed clarification and proposed how to handle replacement, rounding and division by zero under the agreed requirements.
+  body: I updated the aggregation logic based on the confirmed requirements.
   points:
-    - I reviewed how each existing ETL job identified records to update and adjusted which records would be replaced on recalculation to avoid leaving old data behind.
+    - I reviewed the existing jobs to identify what needed to change.
     - When using generative AI, I compared the generated code with existing jobs and checked the required functionality and scope myself. I assessed suggestions outside the request before proceeding and left unnecessary changes out.
 result:
-  body: I implemented the difference calculation and allocation logic. In local unit tests, I compared the sum of the allocations with the amount to be corrected and confirmed they matched. My work covered implementation and local verification. Production rollout was outside my role.
+  body: I used sample data, SQL, and local unit tests to confirm that the aggregation results matched the expected values. Production rollout was outside my role.
 techDetails:
   - label: ETL development and verification
     value: Python / PySpark / SQL

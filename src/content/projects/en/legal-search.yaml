@@ -12,6 +12,7 @@ tech:
   - Spring Framework
   - PostgreSQL
   - Apache Tomcat
+  - GitHub
 phases:
   - design
   - development

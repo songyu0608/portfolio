@@ -1,9 +1,11 @@
+import { translationExtension } from '../../content/personal-projects';
 import { professionalSlugs } from '../../content/project-history';
 import { experienceText } from '../../i18n/experience';
 import { ui, type Locale } from '../../i18n/ui';
 import type { Project, ProjectsContent } from '../../lib/content';
 import { cx } from '../../lib/cx';
 import ProjectCard from '../ProjectCard';
+import PersonalProjects from './PersonalProjects';
 import styles from './ProjectsPage.module.css';
 
 interface Props extends ProjectsContent {
@@ -52,6 +54,11 @@ export default function ProjectsPage({ locale, featured, others }: Props) {
     (project) => !isWork(project),
   );
 
+  const extension = personal.find(
+    (project) => project.slug === translationExtension.slug,
+  );
+  const remaining = personal.filter((project) => project !== extension);
+
   return (
     <div className="container">
       <section className={styles.intro} aria-labelledby="projects-title">
@@ -88,7 +95,12 @@ export default function ProjectsPage({ locale, featured, others }: Props) {
           aria-labelledby="projects-personal-title"
         >
           <h2 id="projects-personal-title">{ui[locale].projects.others}</h2>
-          <ProjectGrid locale={locale} projects={personal} heading="h3" />
+          {extension && (
+            <PersonalProjects locale={locale} extension={extension} />
+          )}
+          {remaining.length > 0 && (
+            <ProjectGrid locale={locale} projects={remaining} heading="h3" />
+          )}
         </section>
       )}
     </div>

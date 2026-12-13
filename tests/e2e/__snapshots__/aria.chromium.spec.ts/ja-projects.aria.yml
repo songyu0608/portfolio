@@ -36,7 +36,7 @@
                         - heading "経営分析基盤のETL改修" [level=4]:
                             - link "経営分析基盤のETL改修":
                                 - /url: /ja/projects/data-platform/
-                        - paragraph: 会計データと損益計算書の差額を組織別に配賦する処理の調査・実装を担当しました。
+                        - paragraph: 経営分析基盤のETL改修で、既存ジョブの調査、集計ロジックの改修、SQLによる結果の検証を担当しました。
                         - term: 期間
                         - definition: /\d+\.\d+ – 現在/
                         - term: 担当工程
@@ -52,7 +52,7 @@
                         - term: 成果
                         - definition:
                             - list:
-                                - listitem: ローカルの単体テストで、組織別の配賦額を合計すると補正対象の差額と一致することを確認しました。
+                                - listitem: サンプルデータを使い、集計結果が期待値と一致することを確認しました。
                         - term: 技術
                         - definition:
                             - list:
@@ -100,6 +100,7 @@
                                 - listitem: Spring Framework
                                 - listitem: PostgreSQL
                                 - listitem: Apache Tomcat
+                                - listitem: GitHub
                 - listitem:
                     - article:
                         - heading "新聞統合アーカイブの画面・帳票設計" [level=4]:
@@ -159,6 +160,7 @@
                                 - listitem: Java
                                 - listitem: JUnit
                                 - listitem: Oracle SQL
+                                - listitem: GitHub
                 - listitem:
                     - article:
                         - heading "自動車関連サービスの顧客ID統合" [level=4]:
@@ -189,6 +191,7 @@
                                 - listitem: SQL
                                 - listitem: Amazon RDS
                                 - listitem: Amazon Cognito
+                                - listitem: GitHub
                 - listitem:
                     - article:
                         - heading "放送向け選挙開票速報の運用" [level=4]:
@@ -249,33 +252,46 @@
         - list:
             - listitem:
                 - article:
-                    - heading "Udemyクイズの日本語翻訳拡張" [level=3]:
-                        - link "Udemyクイズの日本語翻訳拡張":
-                            - /url: /ja/projects/udemy-quiz-translator/
-                    - paragraph: Udemyの英語クイズに日本語訳を表示するChrome拡張機能です。
-                    - term: 期間
-                    - definition: 個人開発
-                    - term: 担当工程
-                    - definition:
-                        - list:
-                            - listitem: 要件定義 （担当外）
-                            - listitem: 設計 （担当）
-                            - listitem: 開発 （担当）
-                            - listitem: テスト （担当）
-                            - listitem: 運用 （担当外）
-                    - term: 役割
-                    - definition: 個人開発
-                    - term: 成果
-                    - definition:
-                        - list:
-                            - listitem: 用語辞書で専門用語の表記を調整
-                            - listitem: 次の問題に移動した後、古い翻訳結果で画面を上書きしない
-                    - term: 技術
-                    - definition:
-                        - list:
-                            - listitem: JavaScript
-                            - listitem: Chrome Extensions
-                            - listitem: Chrome Translator API
+                    - paragraph: Extension
+                    - heading "Udemyクイズ日本語翻訳" [level=3]
+                    - paragraph: 英語の問題文と選択肢に日本語訳を添えるChrome拡張機能です。用語辞書で専門用語の英語表記を保ちます。
+                    - paragraph: 問題番号を認識できるのは英語・韓国語の画面です。日本語の画面には対応していません。
+                    - list:
+                        - listitem: JavaScript
+                        - listitem: Chrome Extensions
+                        - listitem: Chrome Translator API
+                    - paragraph: /デスクトップ版Chrome \d+以降でTranslator APIが必要です。GitHubからZIPをダウンロードし、解凍して拡張機能として読み込みます。/
+                    - link "GitHub · Udemyクイズ日本語翻訳":
+                        - /url: https://github.com/songyu0608/udemy-quiz-translator-ja
+                        - text: ''
+                    - link "詳細を見る":
+                        - /url: /ja/projects/udemy-quiz-translator/
+            - listitem:
+                - article:
+                    - paragraph: Cloud demo
+                    - heading "Exam Import Cloud" [level=3]
+                    - paragraph: 取り込み前に問題集のJSONを検証し、IDの重複や正解の指定ミスを問題ごとに表示します。
+                    - paragraph: ローカル環境とAWSのモックで検証しました。AWSには未デプロイです。
+                    - list:
+                        - listitem: Python
+                        - listitem: AWS SAM
+                        - listitem: REST API
+                    - link "GitHub · Exam Import Cloud":
+                        - /url: https://github.com/songyu0608/exam-import-cloud
+                        - text: ''
+            - listitem:
+                - article:
+                    - paragraph: Review tool
+                    - heading "Question Bank Review" [level=3]
+                    - paragraph: ローカルのGitリポジトリで問題集の2つの版を比較し、追加・削除・変更された問題を抽出します。
+                    - paragraph: ブラウザーで変更前後の選択肢や正解を見比べられるローカルツールです。
+                    - list:
+                        - listitem: Python
+                        - listitem: SQLite
+                        - listitem: REST API
+                    - link "GitHub · Question Bank Review":
+                        - /url: https://github.com/songyu0608/question-bank-review
+                        - text: ''
 - contentinfo:
     - list "連絡先":
         - listitem:

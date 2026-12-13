@@ -47,6 +47,7 @@
             - listitem: SQL
             - listitem: Amazon RDS
             - listitem: Amazon Cognito
+            - listitem: GitHub
     - region "Challenge":
         - heading "Challenge" [level=2]
         - paragraph: The API linked an existing service ID to a unified customer ID. In testing, a correctly linked account that needed a password reset received a generic error. The calling application could not tell the user what to do next.

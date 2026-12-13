@@ -47,6 +47,7 @@
             - listitem: SQL
             - listitem: Amazon RDS
             - listitem: Amazon Cognito
+            - listitem: GitHub
     - region "課題":
         - heading "課題" [level=2]
         - paragraph: 既存サービスのIDを統合顧客IDに対応付けてログインできるようにする開発でした。テストでは、IDの対応が正しくても、パスワードの再設定が必要な利用者には一般的なエラーが返り、呼び出し元が次に必要な操作を判別できませんでした。

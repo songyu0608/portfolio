@@ -39,10 +39,8 @@ export interface SkillCategory {
 
 export interface HomeContent {
   profile: Profile;
-  /** Home 핵심 기술. homeOrder 순서. */
-  skills: LocalizedSkill[];
-  /** About의 AI 활용 개발 분류. 주력 기술과 따로 표시한다. */
-  aiTools: string[];
+  /** 홈에 표시할 사용 기술. AI 도구는 별도 분류다. */
+  skillGroups: { id: string; label: string; names: string[] }[];
   /** Home 대표 프로젝트. featuredOrder 순서. */
   projects: Project[];
 }
@@ -482,7 +480,6 @@ async function loadContent() {
   return {
     profiles: profiles as Map<Locale, Profile>,
     projects,
-    homeSkills,
     career,
     categories,
     certifications,
@@ -512,15 +509,33 @@ function sortProjects(projects: Project[]): ProjectsContent {
 
 export async function getHomeContent(locale: Locale): Promise<HomeContent> {
   const content = await loadContent();
+  // About의 원래 분류와 순서는 유지하고 홈에서만 관련 개발 도구를 한 줄로 묶는다.
+  const groups = [
+    { id: 'languages' },
+    { id: 'databases' },
+    {
+      id: 'development',
+      label: ui[locale].home.skills.development,
+      categories: ['frameworks', 'infrastructure', 'tools'],
+    },
+    { id: 'ai-development', label: ui[locale].skill.aiTools },
+  ];
+  const skillGroups = groups.flatMap(({ id, label, categories = [id] }) => {
+    const sources = content.categories.filter((group) =>
+      categories.includes(group.id),
+    );
+    const names = sources.flatMap((group) =>
+      group.items
+        .filter((item) => !item.placeholder)
+        .map((item) => localize(item.name, locale)),
+    );
+    return names.length
+      ? [{ id, label: label ?? sources[0].name[locale], names }]
+      : [];
+  });
   return {
     profile: getProfile(content.profiles, locale),
-    skills: content.homeSkills
-      .toSorted((a, b) => (a.homeOrder ?? 0) - (b.homeOrder ?? 0))
-      .map((skill) => ({ ...skill, name: localize(skill.name, locale) })),
-    aiTools:
-      content.categories
-        .find((category) => category.id === 'ai-development')
-        ?.items.map((item) => localize(item.name, locale)) ?? [],
+    skillGroups,
     projects: sortProjects(content.projects[locale]).featured,
   };
 }

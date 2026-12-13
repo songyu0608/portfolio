@@ -33,14 +33,28 @@
             - /url: https://www.linkedin.com/in/songyu0608
         - link "GitHub":
             - /url: https://github.com/songyu0608
-    - region "Core skills":
-        - heading "Core skills" [level=2]
-        - paragraph: Filled tags mark core technologies.
+    - region "Technologies used":
+        - heading "Technologies used" [level=2]
+        - heading "Languages and processing" [level=3]
         - list:
-            - listitem: 'Core: Python'
-            - listitem: 'Core: SQL'
-            - listitem: 'Core: AWS'
+            - listitem: Python
+            - listitem: SQL
             - listitem: Java
+            - listitem: PySpark
+            - listitem: JavaScript
+            - listitem: PHP
+        - heading "Databases" [level=3]
+        - list:
+            - listitem: PostgreSQL
+            - listitem: Amazon Aurora
+            - listitem: Amazon Redshift
+            - listitem: Oracle
+        - heading "Development & cloud" [level=3]
+        - list:
+            - listitem: Spring
+            - listitem: AWS
+            - listitem: AWS Glue
+            - listitem: GitHub
         - heading "AI coding tools" [level=3]
         - list:
             - listitem: Claude Code
@@ -54,7 +68,7 @@
                     - heading "ETL for Management Reporting" [level=3]:
                         - link "ETL for Management Reporting":
                             - /url: /en/projects/data-platform/
-                    - paragraph: I investigated and implemented an adjustment that allocates the difference between accounting data and the income statement across organizational units.
+                    - paragraph: I investigated existing ETL jobs for a management reporting platform, updated their aggregation logic, and verified the results with SQL.
                     - term: Period
                     - definition: /\d+\.\d+ – Present/
                     - term: Phases
@@ -70,7 +84,7 @@
                     - term: Results
                     - definition:
                         - list:
-                            - listitem: Local unit tests confirmed that the allocations added up to the difference being corrected.
+                            - listitem: I used sample data to verify that the aggregation results matched the expected values.
                     - term: Tech
                     - definition:
                         - list:
@@ -118,6 +132,7 @@
                             - listitem: Spring Framework
                             - listitem: PostgreSQL
                             - listitem: Apache Tomcat
+                            - listitem: GitHub
             - listitem:
                 - article:
                     - heading "Screen and Report Design for a Newspaper Archive" [level=3]:

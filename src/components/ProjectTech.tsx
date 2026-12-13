@@ -24,7 +24,7 @@ export default function ProjectTech({ locale, project, className }: Props) {
           <ul className="tag-list">
             {names.map((name) => (
               <li key={name}>
-                <SkillTag locale={locale} name={name} />
+                <SkillTag locale={locale} name={name} project />
               </li>
             ))}
           </ul>

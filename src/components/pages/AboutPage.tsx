@@ -1,5 +1,6 @@
 // About(経歴): 페이지 머리 → 職歴 → 技術スタック → 資格. 배치 규칙은 docs/DESIGN.md §6.
 // 콘텐츠 값은 About 레이아웃(src/layouts/AboutLayout.astro)이 조회해 넘기고, UI 문구는 src/i18n/ui.ts에서 가져온다.
+import { currentProjectSlug } from '../../content/project-history';
 import { ui, type Locale } from '../../i18n/ui';
 import { cx } from '../../lib/cx';
 import ProjectHistory from './ProjectHistory';
@@ -23,6 +24,10 @@ export default function AboutPage({
   certifications,
 }: Props) {
   const text = ui[locale].about;
+  const currentProject = projects.find(
+    (project) => project.slug === currentProjectSlug,
+  );
+  if (!currentProject) throw new Error('Unknown current project');
   // 이력서 PDF는 파일이 있을 때만 콘텐츠에 쓴다. 없으면 링크 영역을 출력하지 않는다.
   const resumes = profile.resumes ?? [];
   return (
@@ -63,7 +68,11 @@ export default function AboutPage({
       <section className={styles.section} aria-labelledby="about-career-title">
         <h2 id="about-career-title">{text.career.title}</h2>
         <div className={styles.body}>
-          <CareerTimeline entries={career} locale={locale} />
+          <CareerTimeline
+            entries={career}
+            locale={locale}
+            currentProject={currentProject}
+          />
         </div>
       </section>
 

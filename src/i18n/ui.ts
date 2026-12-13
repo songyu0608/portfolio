@@ -49,7 +49,8 @@ const ja = {
       email: 'メールで連絡',
     },
     skills: {
-      title: '主な技術',
+      title: '使用技術',
+      development: '開発ツール・クラウド',
     },
     projects: {
       all: 'すべてのプロジェクト',
@@ -249,7 +250,8 @@ const en: UiText = {
       email: 'Email me',
     },
     skills: {
-      title: 'Core skills',
+      title: 'Technologies used',
+      development: 'Development & cloud',
     },
     projects: {
       all: 'All projects',

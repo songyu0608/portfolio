@@ -45,6 +45,7 @@
             - listitem: Java
             - listitem: JUnit
             - listitem: Oracle SQL
+            - listitem: GitHub
     - region "Challenge":
         - heading "Challenge" [level=2]
         - paragraph: Leave requests could show a blank approver, while approval lists could display the wrong person. Comparing logs revealed that the failures occurred in deeper organizational hierarchies. Individual screens and APIs searched only a fixed number of levels for an approver.

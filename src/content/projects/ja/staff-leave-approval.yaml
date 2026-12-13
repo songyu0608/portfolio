@@ -9,6 +9,7 @@ tech:
   - Java
   - JUnit
   - Oracle SQL
+  - GitHub
 phases:
   - development
   - testing

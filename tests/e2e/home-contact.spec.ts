@@ -31,6 +31,15 @@ for (const locale of ['ja', 'en'] as const) {
         expect(href).toMatch(/^https:\/\//);
         await expect(link).toHaveAttribute('href', href!);
         await expect(link).not.toHaveClass(/button--primary/);
+        const mark = link.locator('[aria-hidden="true"]');
+        await expect(mark).toBeVisible();
+        const image = await mark.evaluate(
+          (el) => getComputedStyle(el).backgroundImage,
+        );
+        const src = image.match(/^url\("(.+)"\)$/)?.[1];
+        expect(src).toBeTruthy();
+        expect(new URL(src!).origin).toBe(new URL(page.url()).origin);
+        expect((await page.request.get(src!)).ok()).toBe(true);
       }
 
       await email.focus();

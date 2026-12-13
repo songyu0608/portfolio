@@ -11,6 +11,7 @@ tech:
   - SQL
   - Amazon RDS
   - Amazon Cognito
+  - GitHub
 phases:
   - design
   - development

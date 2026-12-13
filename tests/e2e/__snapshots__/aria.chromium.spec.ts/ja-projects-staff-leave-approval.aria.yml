@@ -45,6 +45,7 @@
             - listitem: Java
             - listitem: JUnit
             - listitem: Oracle SQL
+            - listitem: GitHub
     - region "課題":
         - heading "課題" [level=2]
         - paragraph: 休暇申請で承認者が空欄になる、承認一覧に別の担当者が表示されるなど、別々の画面から異なる症状が報告されていました。ログを突き合わせると、いずれも組織階層が深い場合に起きていました。画面やAPIが個別に承認者を探し、さかのぼる階層数を固定していたことが共通の原因でした。

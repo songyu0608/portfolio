@@ -35,9 +35,10 @@
                 - paragraph: ETL Developer
                 - list:
                     - listitem: /I joined the ETL project for a management reporting platform in August \d+\./
-                    - listitem: I review specifications and existing jobs, propose changes, implement aggregation and allocation logic, and verify the results locally.
+                    - listitem: I review specifications and existing jobs, propose changes, update aggregation logic, and verify the results locally.
                 - link "Read about the management reporting ETL project":
                     - /url: /en/projects/data-platform/
+                - text: Tech GitHub
     - region "Previous project experience":
         - heading "Previous project experience" [level=2]
         - paragraph: I implemented and tested screens and APIs, then worked on requirements and basic design for a newspaper archive and developed an authentication API for automotive services. I later supported election-day operations and investigated and corrected insurance commission data.
@@ -53,24 +54,25 @@
                 - row /\d+\.\d+ – \d+\.\d+ Deputy operations lead for election coverage\. Wrote the election-day runbook, tested failover and handled incoming and outgoing vote counts\./:
                     - rowheader /\d+\.\d+ – \d+\.\d+/
                     - cell "Deputy operations lead for election coverage. Wrote the election-day runbook, tested failover and handled incoming and outgoing vote counts."
-                - row /\d+\.\d+ – \d+\.\d+ Developer for automotive services\. Designed, implemented and tested the login API for customer ID integration\./:
+                - row /\d+\.\d+ – \d+\.\d+ Developer for automotive services\. Designed, implemented and tested the login API for customer ID integration\. Tech GitHub/:
                     - rowheader /\d+\.\d+ – \d+\.\d+/
-                    - cell "Developer for automotive services. Designed, implemented and tested the login API for customer ID integration."
+                    - cell "Developer for automotive services. Designed, implemented and tested the login API for customer ID integration. Tech GitHub"
                 - row /\d+\.\d+ – \d+\.\d+ Deputy lead for the newspaper archive\. Gathered screen and report requirements, assigned screen designs and reviewed the specifications\. Screen and Report Design for a Newspaper Archive/:
                     - rowheader /\d+\.\d+ – \d+\.\d+/
                     - cell "Deputy lead for the newspaper archive. Gathered screen and report requirements, assigned screen designs and reviewed the specifications. Screen and Report Design for a Newspaper Archive":
                         - text: ''
                         - link "Screen and Report Design for a Newspaper Archive":
                             - /url: /en/projects/newspaper-archive/
-                - row /\d+\.\d+ – \d+\.\d+ Developer for legal information search\. Built an external API and investigated and resolved search delays found in testing\. API Development and SQL Tuning for Legal Search/:
+                - row /\d+\.\d+ – \d+\.\d+ Developer for legal information search\. Built an external API and investigated and resolved search delays found in testing\. API Development and SQL Tuning for Legal Search Tech GitHub/:
                     - rowheader /\d+\.\d+ – \d+\.\d+/
-                    - cell "Developer for legal information search. Built an external API and investigated and resolved search delays found in testing. API Development and SQL Tuning for Legal Search":
+                    - cell "Developer for legal information search. Built an external API and investigated and resolved search delays found in testing. API Development and SQL Tuning for Legal Search Tech GitHub":
                         - text: ''
                         - link "API Development and SQL Tuning for Legal Search":
                             - /url: /en/projects/legal-search/
-                - row /\d+\.\d+ – \d+\.\d+ Developer for school staff payroll and leave management\. Implemented leave and approval screens and APIs, fixed defects and tested across development stages\./:
+                        - text: ''
+                - row /\d+\.\d+ – \d+\.\d+ Developer for school staff payroll and leave management\. Implemented leave and approval screens and APIs, fixed defects and tested across development stages\. Tech GitHub/:
                     - rowheader /\d+\.\d+ – \d+\.\d+/
-                    - cell "Developer for school staff payroll and leave management. Implemented leave and approval screens and APIs, fixed defects and tested across development stages."
+                    - cell "Developer for school staff payroll and leave management. Implemented leave and approval screens and APIs, fixed defects and tested across development stages. Tech GitHub"
         - link "View the professional projects":
             - /url: /en/projects/
     - region "Tech stack":

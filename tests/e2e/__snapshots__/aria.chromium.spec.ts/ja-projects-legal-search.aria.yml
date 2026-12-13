@@ -49,6 +49,7 @@
             - listitem: Spring Framework
             - listitem: PostgreSQL
             - listitem: Apache Tomcat
+            - listitem: GitHub
     - region "課題":
         - heading "課題" [level=2]
         - paragraph: 法律情報サイトの刷新に伴い、外部システムと連携するWeb APIとデータベース処理を開発しました。開発後、画面ごとに検索条件を変えて応答時間を測ると、特定の条件に限って結果が返るまでに時間がかかりました。

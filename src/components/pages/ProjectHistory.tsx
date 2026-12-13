@@ -3,6 +3,7 @@ import { experienceText } from '../../i18n/experience';
 import { localizePath, localizeProjectPath } from '../../i18n/paths';
 import type { Locale } from '../../i18n/ui';
 import type { Project } from '../../lib/content';
+import CareerProjectTool from '../CareerProjectTool';
 import Phrases from '../Phrases';
 import styles from './AboutPage.module.css';
 
@@ -41,6 +42,7 @@ export default function ProjectHistory({
                       <Phrases text={project.title} />
                     </a>
                   )}
+                  <CareerProjectTool project={project} locale={locale} />
                 </td>
               </tr>
             );

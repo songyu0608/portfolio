@@ -49,6 +49,7 @@
             - listitem: Spring Framework
             - listitem: PostgreSQL
             - listitem: Apache Tomcat
+            - listitem: GitHub
     - region "Challenge":
         - heading "Challenge" [level=2]
         - paragraph: As part of a legal information site's redesign, I developed a web API and database operations for external integrations. After development, I varied the search conditions on each screen and found delays under specific conditions.

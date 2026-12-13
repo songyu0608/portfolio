@@ -33,14 +33,28 @@
             - /url: https://www.linkedin.com/in/songyu0608
         - link "GitHub":
             - /url: https://github.com/songyu0608
-    - region "主な技術":
-        - heading "主な技術" [level=2]
-        - paragraph: 塗りつぶしたタグは主軸の技術です。
+    - region "使用技術":
+        - heading "使用技術" [level=2]
+        - heading "言語・処理" [level=3]
         - list:
-            - listitem: 主軸： Python
-            - listitem: 主軸： SQL
-            - listitem: 主軸： AWS
+            - listitem: Python
+            - listitem: SQL
             - listitem: Java
+            - listitem: PySpark
+            - listitem: JavaScript
+            - listitem: PHP
+        - heading "データベース" [level=3]
+        - list:
+            - listitem: PostgreSQL
+            - listitem: Amazon Aurora
+            - listitem: Amazon Redshift
+            - listitem: Oracle
+        - heading "開発ツール・クラウド" [level=3]
+        - list:
+            - listitem: Spring
+            - listitem: AWS
+            - listitem: AWS Glue
+            - listitem: GitHub
         - heading "AI開発支援ツール" [level=3]
         - list:
             - listitem: Claude Code
@@ -54,7 +68,7 @@
                     - heading "経営分析基盤のETL改修" [level=3]:
                         - link "経営分析基盤のETL改修":
                             - /url: /ja/projects/data-platform/
-                    - paragraph: 会計データと損益計算書の差額を組織別に配賦する処理の調査・実装を担当しました。
+                    - paragraph: 経営分析基盤のETL改修で、既存ジョブの調査、集計ロジックの改修、SQLによる結果の検証を担当しました。
                     - term: 期間
                     - definition: /\d+\.\d+ – 現在/
                     - term: 担当工程
@@ -70,7 +84,7 @@
                     - term: 成果
                     - definition:
                         - list:
-                            - listitem: ローカルの単体テストで、組織別の配賦額を合計すると補正対象の差額と一致することを確認しました。
+                            - listitem: サンプルデータを使い、集計結果が期待値と一致することを確認しました。
                     - term: 技術
                     - definition:
                         - list:
@@ -118,6 +132,7 @@
                             - listitem: Spring Framework
                             - listitem: PostgreSQL
                             - listitem: Apache Tomcat
+                            - listitem: GitHub
             - listitem:
                 - article:
                     - heading "新聞統合アーカイブの画面・帳票設計" [level=3]:
