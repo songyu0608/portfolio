@@ -1,4 +1,4 @@
-// About(経歴): 페이지 머리 → 職歴 → 技術スタック → 資格. 배치 규칙은 docs/DESIGN.md §6.
+// About(経歴): 페이지 머리 → 職歴 → 実務 → 自己学習 → 技術スタック → 資格. 배치 규칙은 docs/DESIGN.md §6.
 // 콘텐츠 값은 About 레이아웃(src/layouts/AboutLayout.astro)이 조회해 넘기고, UI 문구는 src/i18n/ui.ts에서 가져온다.
 import { currentProjectSlug } from '../../content/project-history';
 import { ui, type Locale } from '../../i18n/ui';
@@ -77,6 +77,11 @@ export default function AboutPage({
       </section>
 
       <ProjectHistory locale={locale} projects={projects} />
+
+      <section className={styles.section} aria-labelledby="about-study-title">
+        <h2 id="about-study-title">{text.selfStudy.title}</h2>
+        <p className={styles.body}>{text.selfStudy.body}</p>
+      </section>
 
       <section className={styles.section} aria-labelledby="about-skills-title">
         <h2 id="about-skills-title">{text.skills.title}</h2>

@@ -88,6 +88,10 @@ const ja = {
     career: {
       title: '職歴',
     },
+    selfStudy: {
+      title: '自己学習',
+      body: '現職に就く前、Pythonの独学に生成AIを使いました。AIが書いたコードを読みながら、実装をどこまでAIに任せられるか、どの部分を自分で確認すべきかを学びました。',
+    },
     skills: {
       title: '技術スタック',
     },
@@ -283,6 +287,10 @@ const en: UiText = {
   about: {
     career: {
       title: 'Experience',
+    },
+    selfStudy: {
+      title: 'Independent study',
+      body: 'Before joining my current company, I used generative AI while studying Python on my own. Reading the code it wrote helped me judge how much of the implementation I could leave to AI and which parts I needed to check myself.',
     },
     skills: {
       title: 'Tech stack',

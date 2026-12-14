@@ -75,6 +75,9 @@
                     - cell "Developer for school staff payroll and leave management. Implemented leave and approval screens and APIs, fixed defects and tested across development stages. Tech GitHub"
         - link "View the professional projects":
             - /url: /en/projects/
+    - region "Independent study":
+        - heading "Independent study" [level=2]
+        - paragraph: Before joining my current company, I used generative AI while studying Python on my own. Reading the code it wrote helped me judge how much of the implementation I could leave to AI and which parts I needed to check myself.
     - region "Tech stack":
         - heading "Tech stack" [level=2]
         - paragraph: Filled tags mark core technologies.
