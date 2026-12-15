@@ -4,7 +4,7 @@
 
 const ja = {
   site: {
-    // 헤더·푸터·<title>에 쓰는 사이트 이름. Home 히어로의 이름은 프로필 콘텐츠
+    // 푸터·<title> 등에 쓰는 사이트 이름. Home 히어로의 이름은 프로필 콘텐츠
     // (src/content/profile/*.yaml의 name)이며 별개 값이다(docs/ARCHITECTURE.md §2).
     name: 'choi',
     // 공유 이미지(public/og/<locale>.png)에 프로필 이름과 함께 쓰는 문구. 이미지는 scripts/brand/가
@@ -14,6 +14,7 @@ const ja = {
   skipLink: '本文へ移動',
   nav: {
     label: 'メイン',
+    home: 'ホーム',
   },
   language: {
     label: '言語',
@@ -221,6 +222,7 @@ const en: UiText = {
   skipLink: 'Skip to main content',
   nav: {
     label: 'Main',
+    home: 'Home',
   },
   language: {
     label: 'Language',

@@ -1,7 +1,7 @@
 - link "本文へ移動":
     - /url: '#main'
 - banner:
-    - link "choi":
+    - link "ホーム":
         - /url: /ja/
     - navigation "メイン":
         - list:
