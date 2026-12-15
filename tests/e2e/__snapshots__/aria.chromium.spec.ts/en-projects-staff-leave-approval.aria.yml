@@ -1,7 +1,7 @@
 - link "Skip to main content":
     - /url: '#main'
 - banner:
-    - link "choi":
+    - link "Home":
         - /url: /en/
     - navigation "Main":
         - list:
