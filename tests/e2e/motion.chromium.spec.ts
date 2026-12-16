@@ -32,13 +32,21 @@ for (const mode of ['reduce', 'no-preference'] as const) {
     }) => {
       // 디코딩은 1초 안에 끝나므로 겹침 요소가 한 번이라도 붙었는지 처음부터 지켜본다.
       await page.addInitScript(() => {
-        const state = { decoded: false };
+        const state = { decoded: false, isolated: false };
         Object.assign(window, { __motion: state });
         new MutationObserver((records) => {
           for (const record of records) {
             for (const node of record.addedNodes) {
               if (node instanceof Element && node.matches('.decode-overlay')) {
                 state.decoded = true;
+                // 일본어 원문은 inline, 장식용 복제 문절만 독립된 상자를 만든다.
+                const copies = node.querySelectorAll(':scope > span > span');
+                state.isolated =
+                  node.getAttribute('aria-hidden') === 'true' &&
+                  copies.length > 0 &&
+                  Array.from(copies).every(
+                    (copy) => getComputedStyle(copy).display === 'inline-block',
+                  );
               }
             }
           }
@@ -47,15 +55,20 @@ for (const mode of ['reduce', 'no-preference'] as const) {
       const home = pageOf('home');
       await page.goto(home.path, { waitUntil: 'networkidle' });
       await expect(page.locator('[data-decode]')).toHaveCount(1);
-      expect(
-        await page.evaluate(
-          () =>
-            (window as unknown as { __motion: { decoded: boolean } }).__motion
-              .decoded,
-        ),
-      ).toBe(on);
+      const motion = await page.evaluate(
+        () =>
+          (
+            window as unknown as {
+              __motion: { decoded: boolean; isolated: boolean };
+            }
+          ).__motion,
+      );
+      expect(motion).toEqual({ decoded: on, isolated: on });
       // 끝난 뒤에는 겹침 요소가 남지 않는다.
       await expect(page.locator('.decode-overlay')).toHaveCount(0);
+      await expect(
+        page.locator('[data-decode] > span > span').first(),
+      ).toHaveCSS('display', 'inline');
     });
 
     test(`프로젝트 카드 틸트가 ${on ? '동작한다' : '꺼진다'}`, async ({
