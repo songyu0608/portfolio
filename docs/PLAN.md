@@ -2,20 +2,20 @@
 
 이 파일은 계획·결정·진행 상태의 **원본**이다. 결정이 바뀌면 이 파일을 먼저 고친다.
 
-마지막 갱신: 2026-11-06 (T17-followup 구현·검증)
+마지막 갱신: 2026-12-24 (T17 후속 교차 검수)
 
 ## 현재 진행 상태
 
 | 항목 | 값 |
 | --- | --- |
 | 현재 단계 | 단계 8 배포와 동적 기능 — T17 배포 기반 완료, T18 지시서 작성 전 |
-| 진행 중인 작업 | T17-followup 어사인용 변형 구현(codex, review): 구현·전체 CI·실패 주입·스크린샷 검증 완료, PR #57 교차 리뷰 대기 |
-| 다음 작업 | T18 연락 폼 지시서(커스텀 도메인과 메일 발송 방식을 이때 정한다, §7·§8) → T19 회사별 비공개 페이지 → T20 방문 분석(안, T17 지시서 배경). 원고 반영은 맨 마지막(2026-10-31 사용자 결정) |
-| 블로커 | 없음. 콘텐츠 원고(`docs/CONTENT.md`)는 미수집이며, 단계 4는 임시 문구로 진행한다. 공개 배포 전에 실제 원고로 교체해야 한다. 그 전의 배포는 Cloudflare Access로 choi만 본다(2026-11-01 사용자 결정) |
+| 진행 중인 작업 | 공개 주소 검증(#68)과 어사인용 빌드 검토(#56·#57·#67). 기본 사이트는 로그인 없이 열람하는 것을 목표로 한다 |
+| 다음 작업 | 변형별 누출·임시 원고 검사와 접근 범위 확인 후 배포 여부를 별도로 결정한다. 그 뒤 T18 연락 폼, T19 회사별 비공개 페이지, T20 방문 통계 순으로 검토한다 |
+| 블로커 | 새 Worker에 적용될 Cloudflare Access 규칙과 배포 권한을 확인하지 않았다. 어사인용 원고 검토 및 첫 배포는 보류한다 |
 
 ## 1. 개요
 
-IT 엔지니어(백엔드)인 choi의 이직·채용용 포트폴리오 사이트를 정적 사이트 기반으로 만든다. 백엔드 경력과 함께 AI 활용 개발 경험을 어필한다(2026-10-30 사용자 결정, §2).
+IT 엔지니어(백엔드)인 choi의 이직·채용용 포트폴리오 사이트를 정적 사이트 기반으로 만든다. 같은 원고로 연락처와 개인 저장소 링크 노출을 조정한 프로젝트 어사인(社内·客先 프로젝트 배정)용 버전을 다른 URL로 분리한다(2026-11-04 사용자 결정, §2). 백엔드 경력과 함께 AI 활용 개발 경험을 어필한다(2026-10-30 사용자 결정, §2).
 
 - 주 독자: 채용 담당자, 현업 엔지니어
 - 목적: 경력, 프로젝트, 기술 스택을 짧은 시간에 파악하고 바로 연락할 수 있게 한다.
@@ -27,7 +27,7 @@ IT 엔지니어(백엔드)인 choi의 이직·채용용 포트폴리오 사이�
 
 | 항목 | 결정 | 이유 |
 | --- | --- | --- |
-| 목적 | 이직·채용용 포트폴리오 | 사용자 결정 |
+| 목적 | 이직·채용용 포트폴리오. 프로젝트 어사인용 버전을 따로 둔다: 같은 원고, URL `profile.songyu0608.workers.dev`, 연락처는 회사 메일만(GitHub·LinkedIn 링크 없음) | 사용자 결정(어사인용은 2026-11-04 추가). GitHub 링크는 Public 저장소를 거쳐 이직용 문구·주소가 보이므로 뺀다. 세부는 `docs/tasks/T17-followup-assign-site.md` |
 | 전문 분야 | 백엔드 + AI 활용 개발. AI 엔지니어로도 어필한다 | 사용자 결정(2026-10-30 변경, 이전: 백엔드). 일본 채용 시장에서 AI 개발 경험을 높이 평가하기 때문. 프로젝트 카드는 설계·규모·성능·안정성 지표를 강조. 기술 스택 첫 분류를 「AI活用開発」로 둔다. 직함(후보 「AIエンジニア / バックエンドエンジニア」)·한 줄 소개는 원고 반영 때 확정 |
 | 블로그 | 제외 | 사용자 결정 |
 | 언어 | 일본어 기본, 영어 전환 (`/ja`, `/en`) | 사용자 결정 |
@@ -104,6 +104,7 @@ IT 엔지니어(백엔드)인 choi의 이직·채용용 포트폴리오 사이�
 | T06 | Projects (목록·상세·担当工程, 임시 문구) | 4 | T05 | claude | done | `docs/tasks/T06-projects.md` — 지시서 [PR #18](https://github.com/songyu0608/portfolio/pull/18), 구현 [PR #19](https://github.com/songyu0608/portfolio/pull/19) |
 | T07 | Contact (연락 수단 목록·메일 복사 버튼·푸터 연락 링크, 임시 문구) | 4 | T06 | claude | done | `docs/tasks/T07-contact.md` — 지시서 [PR #21](https://github.com/songyu0608/portfolio/pull/21), 구현 [PR #22](https://github.com/songyu0608/portfolio/pull/22) |
 | T08 | Hero 디코딩·프로젝트 카드 틸트와 상세 전환 (인터랙션 컨셉 1·2) | 5 | T07 | claude | done | `docs/tasks/T08-hero-cards.md` — 지시서 [PR #24](https://github.com/songyu0608/portfolio/pull/24), 구현 [PR #25](https://github.com/songyu0608/portfolio/pull/25) |
+| T08-followup | 프로젝트 카드 hover 효과 교체 (틸트 → 떠오르기 + 테두리 그리기 + 화살표 밀기, CSS만) | 8 | T17 | 미배정 | todo | `docs/tasks/T08-followup.md` |
 | T09 | 스크롤 경력 타임라인 (인터랙션 컨셉 5) | 5 | T08 | claude | done | `docs/tasks/T09-career-timeline.md` — 지시서 [PR #27](https://github.com/songyu0608/portfolio/pull/27), 구현 [PR #28](https://github.com/songyu0608/portfolio/pull/28) |
 | T10 | 명령 팔레트·터미널 모드 (인터랙션 컨셉 3·4) | 5 | T09 | claude | done | `docs/tasks/T10-command-palette-terminal.md` — 지시서 [PR #30](https://github.com/songyu0608/portfolio/pull/30), 구현 [PR #31](https://github.com/songyu0608/portfolio/pull/31) |
 | T11 | 성능 최적화 (글꼴 로딩·CLS·스크립트 점검) | 6 | T10 | claude | done | `docs/tasks/T11-performance.md` — 지시서 [PR #33](https://github.com/songyu0608/portfolio/pull/33), 구현 [PR #34](https://github.com/songyu0608/portfolio/pull/34) |
@@ -113,14 +114,15 @@ IT 엔지니어(백엔드)인 choi의 이직·채용용 포트폴리오 사이�
 | T15 | E2E 테스트 (Playwright Test, 3개 브라우저, 기능·키보드·axe·접근성 트리, CI) | 7 | T14 | claude | done | `docs/tasks/T15-e2e-tests.md` — 지시서 [PR #45](https://github.com/songyu0608/portfolio/pull/45), 구현 [PR #46](https://github.com/songyu0608/portfolio/pull/46) |
 | T16 | Lighthouse CI (Lighthouse 13, 성능·접근성·Best Practices·SEO 점수 기준, CI) | 7 | T15 | claude | done | `docs/tasks/T16-lighthouse-ci.md` — 지시서 [PR #48](https://github.com/songyu0608/portfolio/pull/48), 구현 [PR #49](https://github.com/songyu0608/portfolio/pull/49) |
 | T17 | 배포 기반 (Cloudflare Workers 정적 자산, `/` 301·404·응답 헤더, GitHub Actions 배포, 공개 전 Access 잠금) | 8 | T16 | claude | done | `docs/tasks/T17-deploy-base.md` — 지시서 [PR #51](https://github.com/songyu0608/portfolio/pull/51), 구현 [PR #52](https://github.com/songyu0608/portfolio/pull/52) |
-| T17-followup | 프로젝트 어사인용 빌드·연락처 누출 검사 | 8 | T17 | codex | review | `docs/tasks/T17-followup-assign-site.md` — 구현 [PR #57](https://github.com/songyu0608/portfolio/pull/57), 선행 문서 #56 포함 |
+| T17-followup | 어사인용 빌드, 개인 링크 제외, 누출 검사, 배포 분리 | 8 | T17 | codex | review | `docs/tasks/T17-followup-assign-site.md` · #56, #57 |
 
 이후 지시서는 앞 작업이 끝날 때 작성한다. 예정: 단계 8의 T18 연락 폼 → T19 회사별 비공개 페이지 → T20 방문 분석(안, `docs/tasks/T17-deploy-base.md` "단계 8 나누기"). SEO·접근성은 화면 마크업을 점검하므로 React 전환 뒤에 한다(2026-10-31 사용자 결정). 원고 반영(기술 로고 포함)은 개발 작업 중 맨 마지막에 하되, 임시 항목이 남은 채 공개 배포하지 않는다(`docs/CONTENT.md` "임시 문구 규칙").
 
 ## 7. 미결 사항
 
+- [ ] 어사인용 열람 대상과 도메인별 Access 적용 범위를 소유자가 확인한다. 기본 사이트의 비로그인 접근 결과만으로 새 Worker의 보호 여부를 판단할 수 없다.
 - [ ] 커스텀 도메인 구입 여부와 도메인 이름 (T18 연락 폼 전, 메일 발송 설정에 필요할 가능성 높음. T17은 `*.workers.dev`)
-- [ ] 콘텐츠 원고 (`docs/CONTENT.md` 체크리스트). 단계 4는 임시 문구로 진행하고, 공개 배포 전에 교체한다. 그 전의 배포는 Access로 잠근다(2026-11-01 사용자 결정)
+- [ ] 각 변형의 임시 문구와 원고 승인을 따로 확인한다. 어사인용 소개를 덮어쓰면 그 변형의 확인 표시가 필요하다.
 - [x] 패키지 매니저 확정: pnpm 11.25.0 (T01)
 - [x] React 중심 전환(A안, 2026-10-31 사용자 결정): Astro는 라우팅·빌드 틀로 두고, 화면 컴포넌트(`src/components/*.astro` 12개 + `src/components/pages/*.astro` 5개 = 17개. 처음 적은 18개는 오기)를 React(`.tsx`, 빌드 때 HTML로만 렌더하고 브라우저 JS는 늘리지 않음)로 바꾼다. 저장소·사이트의 소개(README, 기술 스택 표기)는 「React + TypeScript」를 중심에 두고 Astro는 정적 빌드 도구로 함께 적는다. 빌드는 Vite 기반이다(Astro가 Vite로 빌드하며, T11 글꼴 통합도 Vite 플러그인). 디코딩·틸트 같은 작은 효과는 지금처럼 가벼운 스크립트로 두는 것이 권고안이다(React로 바꾸면 그 페이지가 React 본체 gzip 약 66KB를 받음). 세부(스타일 방식, 남길 `.astro` 파일)는 `docs/tasks/T12-react-components.md`에서 정했고, `AGENTS.md` §5·§7과 `docs/ARCHITECTURE.md` A1·A2·A11은 T12 지시서 PR에서 갱신했다. 순서: T12 React 전환 → T13 SEO → T14 접근성(사용자 결정). → T12: 화면 컴포넌트 17개를 React(`.tsx`) + CSS Modules로 바꿨다. 콘텐츠 조회·`<head>`·페이지 스크립트는 `BaseLayout`과 페이지 진입점 `src/layouts/*Layout.astro`가 맡는다. main과 비교해 전체 페이지 캡처 45장·18페이지 접근성 트리가 같고, 페이지가 받는 JS는 같으며(헤더 스크립트 +6B), HTML·CSS는 모두 줄었다(`docs/ARCHITECTURE.md` §2 "화면 컴포넌트와 스타일").
   - 고른 이유: 일본 채용 공고에서 React 수요가 크다. 페이지 JS(약 2KB), T11 결과, View Transitions, Cloudflare 배포를 그대로 유지한다. React로 쓴 화면 코드는 나중에 Next.js로 옮길 때 대부분 그대로 쓸 수 있다.
@@ -134,7 +136,7 @@ IT 엔지니어(백엔드)인 choi의 이직·채용용 포트폴리오 사이�
 
 - Cloudflare Email Service: 공개 베타. 공식 문서는 발송을 Workers 유료 플랜 기능으로 안내한다는 조사 결과가 있다. 대안: Resend 무료 플랜(월 3,000통, 하루 100통, 확인 필요)
 - 발신 주소에 커스텀 도메인이 필수인지
-- Cloudflare Access 무료 한도: T17부터 쓴다(원고 반영 전 잠금). Zero Trust Free 플랜은 사용자 50명까지(2026-11-01 요금 페이지). 가입 때 결제 수단 등록과 초과 사용분 청구 동의가 필요했다(T17 사용자 준비 2, 2026-11-01). 좌석은 Access 로그인을 통과한 사용자만 쓰고, 정책이 "Cloudflare account"라 choi 1석이다. 50명을 넘을 때 자동 청구인지 막히는지는 요금 페이지에 없다(확인 필요, 공개 배포 때 Access를 끄면 해당 없음)
+- 첫 배포 당시의 계정 단위 Access 설정은 과거 기록이다. 현재의 정책, 적용 범위와 비용은 변경 전에 소유자가 다시 확인한다.
 - 무료 플랜 수치 전반 (Workers 하루 10만 요청, KV 하루 읽기 10만·쓰기 1,000 등): 2026년 조사 시점 기준이므로 배포 전에 재확인
 
 ### T01 교차 리뷰에서 이월한 항목
@@ -186,7 +188,7 @@ IT 엔지니어(백엔드)인 choi의 이직·채용용 포트폴리오 사이�
 
 ### T13 구현 시 추가한 항목 (단계 8 배포 전)
 
-- [ ] `astro.config.mjs`의 `site`를 실제 주소(`*.workers.dev` 또는 커스텀 도메인)로 바꾸고, 빌드 로그에 `[portfolio:site-placeholder]` 경고가 없는지 확인한다. T04 항목(임시 문구 0건 확인)과 같은 때 한다.
+- [ ] 기본 사이트의 배포 주소를 설정한 뒤 독립적인 sitemap·canonical·OG·hreflang 검사로 확인한다(#68).
 - [x] Workers 설정에 `not_found_handling = "404-page"`를 넣고, 배포 URL에서 없는 경로(`/ja/xyz/`, `/en/projects/xyz/`)가 404 상태로 `404.html`을 보이는지 확인한다. → T17: `wrangler.jsonc`에 넣고 `pnpm test:workers`로 확인. 배포 URL에서는 브라우저로 404 페이지를 확인했다(T17 사용자 준비 6). 상태 코드는 `wrangler dev` 기준이다.
 - [ ] 루트 `/` 이동은 T01 항목(HTTP 301)과 같은 일이다. 서버 이동으로 바꾸면 Home의 `x-default`를 `/`로 바꿀지 다시 정한다. → T17: `/`는 언어와 관계없이 ja로 보내므로 `x-default`는 ja URL 그대로 둔다(`docs/ARCHITECTURE.md` §2 "배포"). Google이 검색 결과 파비콘을 `/` → `/ja/` 이동 뒤 페이지에서 찾는지는 확인하지 못했다(확인 필요, `/favicon.ico`는 루트에 있음).
 - [ ] 공유 미리보기(LINE·Slack·LinkedIn·X 등)를 실제 URL로 확인한다. X 카드(`summary_large_image`)의 이미지 조건은 공식 문서를 찾지 못해 1200×630으로 두었다(확인 필요). sitemap을 Search Console에 제출할지 정한다.
@@ -204,9 +206,10 @@ IT 엔지니어(백엔드)인 choi의 이직·채용용 포트폴리오 사이�
 
 ### T17 구현 시 추가한 항목 (공개 배포 때)
 
-- [ ] 계정 단위 Cloudflare Access("Protect all Workers")를 끈다. 계정에 잠가 둘 다른 Worker가 있으면 이 Worker만 공개로 바꾼다("Make a Worker public").
-- [ ] `public/_headers`의 `X-Robots-Tag: noindex`를 지운다.
-- [ ] `site` 교체(위 T13 항목), 배포 URL에서 Lighthouse·E2E
+- [ ] 기본 사이트의 비로그인 열람과 어사인용 Worker의 접근 제한을 각각 검증한다. 계정 전체 Access 해제는 배포 절차에 포함하지 않는다.
+- [ ] 기본 사이트의 검색 노출 변경은 별도 승인이 있어야 한다. 현재 두 변형 모두 `X-Robots-Tag: noindex`를 유지하며 어사인용은 기본 헤더와 독립적으로 보장한다.
+- [ ] 어사인용 Worker의 Access 적용 범위와 배포 권한을 확인하고 임시 항목이 0건인지 점검한다. 승인 전에는 해당 Worker의 배포 명령을 자동으로 실행하지 않는다.
+- [ ] 승인된 배포 뒤에는 해당 대상의 주소·응답 헤더와 활성 버전을 확인한다.
 - [ ] `Content-Security-Policy`를 정한다(인라인 스크립트: 테마 첫 적용, Home·Projects·Contact 페이지 스크립트, 동적 import 청크). `Strict-Transport-Security`는 커스텀 도메인과 함께 정한다.
 - [ ] 로컬 `wrangler dev`와 배포 환경의 차이(압축 방식, HTTP/2·3, 캐시)와 응답 상태 코드·헤더(`/` 301, 404, 보안 헤더)를 배포 URL에서 확인한다. T17에서는 클라우드 작업 환경의 네트워크 정책이 `*.workers.dev` 연결을 막아 브라우저 화면만 확인했다.
 - [ ] Cloudflare API 토큰(배포용, 만료 1년)을 2027-11-01 전에 새로 만들어 GitHub 환경 `production`의 `CLOUDFLARE_API_TOKEN`을 바꾼다. 만료되면 main의 `deploy`가 실패한다.
@@ -289,3 +292,16 @@ IT 엔지니어(백엔드)인 choi의 이직·채용용 포트폴리오 사이�
 | 2026-11-01 | T17 지시서 PR #51 merge(Codex 교차 리뷰 반영: 첫 배포 전에 계정 단위 Access로 잠근다), T17 구현 담당 claude | 사용자 결정(담당) |
 | 2026-11-01 | T17 구현: `wrangler` 4.156.0(새 패키지 55개, 기존 패키지 버전 변경 없음, `pnpm audit` 2건 그대로), `wrangler.jsonc`(`compatibility_date` 2026-10-23 = 설치한 `workerd`가 지원하는 가장 늦은 날짜), `public/_redirects`·`_headers`, Cloudflare 동작 테스트 45개(`pnpm test:workers`, 결함 주입 3건 모두 실패 확인), CI `check`에 `pnpm test:workers`, `deploy` 작업(`environment: production`, checkout은 `persist-credentials: false`). 빌드 결과는 main과 `_redirects`·`_headers` 두 파일만 다르다 | T17 구현 (`docs/ARCHITECTURE.md` A15) |
 | 2026-11-01 | T17 구현 PR #52 merge, 첫 배포 성공(main CI `deploy`, 자산 179개). 사용자 준비: 하위 도메인 `songyu0608.workers.dev`, Zero Trust Free(결제 수단 등록 필요), 계정 단위 Access(All traffic, Cloudflare account), API 토큰 1년 만료, GitHub 환경 `production`(main만). 시크릿 창에서 Access 로그인 화면만 보이고, 로그인 뒤 `/ja/`·404 페이지 확인 | 사용자 준비(choi), T17 완료 |
+| 2026-11-01 | 프로젝트 카드 hover: 틸트(T08, 스크립트)를 떠오르기 + 테두리 그리기 + 화살표 밀기·제목 밑줄(CSS만)로 바꾼다. 테두리는 0.4초 동안 그려지고, hover와 키보드 포커스가 모두 풀리면 바로 사라진다. 대체 효과 5가지와 조합 4가지를 시안 페이지에서 비교해 골랐다. 고르지 않은 안: 스포트라이트(스크립트 필요), 제목 디코딩(Home 히어로와 겹침), ① + ④(Claude 추천안, 더 평범함), ③ + ④(카드가 덜 눌러 볼 수 있어 보임) | 사용자 결정, T08-followup 지시서 |
+| 2026-11-04 | 프로젝트 어사인용 버전 추가: 이직용 사이트는 유지하고, 같은 원고로 URL만 다른 버전(`profile.songyu0608.workers.dev`)을 배포한다. 어사인용은 LinkedIn·GitHub 링크를 빼고(GitHub는 프로필 → Public 저장소로 이직용 문구·주소가 보이므로. 저장소 Private 전환안은 택하지 않음) 메일을 회사 메일로 바꾼다(Public 저장소에 올리는 것 승인). 열람 범위는 원고 반영 뒤 정한다(§7). 지시서 T17-followup | 사용자 결정 |
+| 2026-12-24 | 기본 사이트 주소 검증을 #68로 분리한다. 어사인용 개인 저장소 링크를 숨기고, 제3자 라이선스 고지는 유지한다. 첫 배포는 Access 확인과 별도 승인 전까지 보류한다. | T17 후속 교차 검수 |
+
+### T04 홈 연락 버튼 후속
+
+- 2026-12-09 사용자 결정: 홈의 기존 행동 링크 대신 이메일·LinkedIn·GitHub 버튼 3개를 둔다. 이메일은 기존 공개용 주소를 재사용한다. 연락 폼(T18)과 공개 범위는 변경하지 않는다.
+- 지시서: [T04 홈 연락 버튼](tasks/T04-home-contact-actions.md). 상태: review, 담당: codex.
+
+### T06 기술 배지와 AI 개발 도구 후속
+
+- 2026-12-12 · 기존 기술 태그에 단색 장식 아이콘을 선택적으로 더한다. AI 개발 도구는 홈의 주요 기술 안에서 별도 분류로 보여 주고, 프로젝트별 사용 여부는 원고에 명시한다.
+- [T06 기술 배지와 AI 개발 도구](tasks/T06-skill-badges.md) · codex · review

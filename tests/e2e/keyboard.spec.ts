@@ -10,6 +10,8 @@ interface Stop {
   id: number;
   label: string;
   rect: { top: number; bottom: number; left: number; right: number };
+  /** 한 카드 안에 여러 링크가 있으면 다음 카드와 비교할 때만 카드 위치를 쓴다. */
+  card: { id: number; rect: Stop['rect'] } | null;
   /** 자기 outline 또는 카드 ::after(docs/DESIGN.md §11 포커스)에 2px 이상 외곽선이 있다 */
   indicator: boolean;
   /** 화면 안에 있고, 가운데 지점에서 다른 요소에 가려지지 않는다 */
@@ -24,6 +26,13 @@ function readFocus(page: Page): Promise<Stop | null> {
     if (!(el instanceof HTMLElement) || el === document.body) return null;
     const all = document.getElementsByTagName('*');
     const rect = el.getBoundingClientRect();
+    const card = el.closest('.project-grid article');
+    const documentRect = (box: DOMRect) => ({
+      top: box.top + window.scrollY,
+      bottom: box.bottom + window.scrollY,
+      left: box.left,
+      right: box.right,
+    });
     const drawn = (style: CSSStyleDeclaration) =>
       style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) >= 2;
     const cx = rect.left + rect.width / 2;
@@ -32,12 +41,13 @@ function readFocus(page: Page): Promise<Stop | null> {
     return {
       id: Array.prototype.indexOf.call(all, el),
       label: `${el.tagName.toLowerCase()} "${(el.textContent ?? '').trim().slice(0, 30)}" ${el.getAttribute('href') ?? ''}`,
-      rect: {
-        top: rect.top + window.scrollY,
-        bottom: rect.bottom + window.scrollY,
-        left: rect.left,
-        right: rect.right,
-      },
+      rect: documentRect(rect),
+      card: card
+        ? {
+            id: Array.prototype.indexOf.call(all, card),
+            rect: documentRect(card.getBoundingClientRect()),
+          }
+        : null,
       indicator:
         drawn(getComputedStyle(el)) || drawn(getComputedStyle(el, '::after')),
       visible:
@@ -141,8 +151,13 @@ async function collectStops(
 function outOfOrder(stops: Stop[]): string[] {
   const errors: string[] = [];
   for (let i = 1; i < stops.length; i += 1) {
-    const a = stops[i - 1].rect;
-    const b = stops[i].rect;
+    const prev = stops[i - 1];
+    const next = stops[i];
+    // 카드 아래의 링크에서 옆 카드 제목으로 이동할 때 카드 행은 그대로다.
+    // 같은 카드 안에서는 각 링크가 실제로 놓인 순서를 계속 검증한다.
+    const acrossCards = prev.card && next.card && prev.card.id !== next.card.id;
+    const a = acrossCards && prev.card ? prev.card.rect : prev.rect;
+    const b = acrossCards && next.card ? next.card.rect : next.rect;
     const sameRow = b.top < a.bottom && a.top < b.bottom;
     const ok = sameRow ? b.left >= a.left : b.top >= a.bottom - 1;
     if (!ok) errors.push(`${stops[i - 1].label} → ${stops[i].label}`);
@@ -193,7 +208,7 @@ for (const { path: pagePath, locale, kind } of representativePages()) {
   test(`본문 바로가기 ${kind} ${pagePath}`, async ({ page }) => {
     await page.goto(pagePath, { waitUntil: 'networkidle' });
     const forward = await collectStops(page, 'Tab');
-    // main 안 첫 요소. main 안에 Tab 정지 위치가 없는 페이지(About)는 main 뒤 첫 요소(푸터)다.
+    // main 안 첫 요소. main 안에 Tab 정지 위치가 없는 페이지는 main 뒤 첫 요소(푸터)다.
     const mainId = await page.evaluate(() =>
       Array.prototype.indexOf.call(
         document.getElementsByTagName('*'),

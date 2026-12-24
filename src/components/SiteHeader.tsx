@@ -1,4 +1,4 @@
-// 사이트 헤더: 사이트 이름(Home 링크) → 주 내비게이션 → 도구(명령 팔레트·언어 전환·테마). docs/DESIGN.md §4.
+// 사이트 헤더: 홈 링크 → 주 내비게이션 → 도구(명령 팔레트·언어 전환·테마). docs/DESIGN.md §4.
 // 테마 버튼 처리와 명령 팔레트 런처는 BaseLayout이 넣는 헤더 스크립트(src/scripts/site-header.ts)가 맡는다.
 import { localizePath, type PageKey } from '../i18n/paths';
 import { ui, type Locale } from '../i18n/ui';
@@ -21,7 +21,7 @@ export default function SiteHeader({ locale, pathname }: Props) {
   const homeHref = localizePath(locale, 'home');
 
   // 그 페이지 자체면 'page', 하위 경로(예: 프로젝트 상세)면 'true'로 현재 위치를 표시한다.
-  // Home은 내비게이션 항목이 없으므로 사이트 이름 링크에 'page'를 붙인다.
+  // Home은 내비게이션 항목이 없으므로 홈 링크에 'page'를 붙인다.
   const navItems = navPages.map((page) => {
     const href = localizePath(locale, page);
     const current: 'page' | 'true' | undefined =
@@ -41,7 +41,7 @@ export default function SiteHeader({ locale, pathname }: Props) {
           href={homeHref}
           aria-current={pathname === homeHref ? 'page' : undefined}
         >
-          {text.site.name}
+          {text.nav.home}
         </a>
         <nav className={styles.nav} aria-label={text.nav.label}>
           <ul>

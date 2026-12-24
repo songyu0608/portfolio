@@ -28,7 +28,7 @@ async function currentLinks(page: Page) {
 
 /**
  * T03 규칙: 그 페이지 자체면 'page', 하위 경로(프로젝트 상세)면 'true'.
- * Home은 내비게이션 항목이 없어 사이트 이름 링크(Home 링크)에 'page'를 붙인다.
+ * Home은 내비게이션 항목이 없어 홈 링크에 'page'를 붙인다.
  */
 function expectedCurrent(pagePath: string): [string, string][] {
   const locale = localeOf(pagePath);
@@ -59,6 +59,25 @@ test('헤더의 현재 위치 표시와 언어 전환 링크', async ({ page }) 
     await expect(link).toHaveCount(1);
     await expect(link, pagePath).toHaveText(localeNames[other]);
     await expect(link).toHaveAttribute('href', pairPath(pagePath, other));
+  }
+});
+
+test('일본어·영어 헤더의 홈 링크가 각 언어 홈으로 이동한다', async ({
+  page,
+}) => {
+  for (const [locale, label] of [
+    ['ja', 'ホーム'],
+    ['en', 'Home'],
+  ]) {
+    const href = `/${locale}/`;
+    await page.goto(`${href}projects/`);
+    const home = page
+      .getByRole('banner')
+      .getByRole('link', { name: label, exact: true });
+    await expect(home).toHaveAttribute('href', href);
+    await home.click();
+    await expect(page).toHaveURL(href);
+    await expect(home).toHaveAttribute('aria-current', 'page');
   }
 });
 

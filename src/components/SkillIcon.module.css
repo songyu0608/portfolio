@@ -1,0 +1,79 @@
+.mark {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+}
+
+.mark img {
+  width: var(--mark-width, 1rem);
+  height: var(--mark-height, 1rem);
+  object-fit: contain;
+}
+
+:global(.tag--featured) .mark {
+  color: inherit;
+}
+
+/* 원본의 투명 영역을 이용해 로고와 주위 텍스트의 색을 맞춘다.
+ * 마스크 미지원 시에는 로컬 이미지가 그대로 남는다. */
+@supports (mask-image: url('')) or (-webkit-mask-image: url('')) {
+  .tone::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    -webkit-mask: var(--skill-mark) left center / var(--mark-width, 1rem)
+      var(--mark-height, 1rem) no-repeat;
+    mask: var(--skill-mark) left center / var(--mark-width, 1rem)
+      var(--mark-height, 1rem) no-repeat;
+    forced-color-adjust: none;
+  }
+
+  .tone img {
+    opacity: 0;
+  }
+}
+
+/* PSF 원본 하단의 여백을 감안하고 상표 기호는 그림 바깥에 둔다. */
+.python {
+  --mark-height: 1.25rem;
+  padding-right: 0.25rem;
+}
+
+.python::after {
+  content: '™';
+  position: absolute;
+  top: 0;
+  right: 0;
+  font: 8px/1 sans-serif;
+}
+
+.symbol {
+  --mark-width: 1.125rem;
+  --mark-height: 1.125rem;
+}
+
+.cssIcon {
+  --mark-width: 1.0625rem;
+  --mark-height: 1.0625rem;
+}
+
+/* 타원은 원본 정사각형 SVG 중앙의 절반 높이만 차지한다. */
+.php {
+  --mark-width: 1.375rem;
+  --mark-height: 1.375rem;
+}
+
+.linux {
+  --mark-width: 0.9375rem;
+  --mark-height: 1.125rem;
+}
+
+@media (forced-colors: active) {
+  .mark {
+    color: inherit;
+  }
+}
