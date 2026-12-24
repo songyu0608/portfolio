@@ -5,12 +5,20 @@ import {
   locales,
   localeOf,
   NOT_FOUND_PATH,
+  pairPath,
   siteOrigin,
   sitemapPaths,
 } from './support/site';
 
-// 절대 URL의 앞부분(Astro `site`). 도메인이 정해지면 바뀌므로 sitemap에서 읽는다.
-const site = siteOrigin();
+// 빌드 설정과 sitemap이 함께 틀려도 잡도록 배포 대상 주소를 독립적으로 적는다.
+const expectedSites = {
+  default: 'https://portfolio.songyu0608.workers.dev',
+  assign: 'https://profile.songyu0608.workers.dev',
+};
+const variant = process.env.SITE_VARIANT ?? 'default';
+if (variant !== 'default' && variant !== 'assign')
+  throw new Error('Unknown SITE_VARIANT');
+const site = expectedSites[variant];
 
 const OG_LOCALES = { ja: 'ja_JP', en: 'en_US' } as const;
 const OG_PROPERTIES = [
@@ -83,7 +91,7 @@ test('sitemap이 빌드된 페이지를 빠짐없이 담는다', () => {
   const built = builtPagePaths();
   expect(built.length).toBeGreaterThan(0);
   expect([...sitemapPaths()].sort()).toEqual(built);
-  for (const loc of sitemapPaths()) expect(`${site}${loc}`).toMatch(/^https:/);
+  expect(siteOrigin()).toBe(site);
 });
 
 for (const pagePath of sitemapPaths()) {
@@ -100,8 +108,9 @@ for (const pagePath of sitemapPaths()) {
     expect(Object.keys(alternates).sort()).toEqual(
       [...locales, 'x-default'].sort(),
     );
-    expect(alternates[locale]).toBe(url);
-    expect(alternates['x-default']).toBe(alternates.ja);
+    for (const code of locales)
+      expect(alternates[code]).toBe(site + pairPath(pagePath, code));
+    expect(alternates['x-default']).toBe(site + pairPath(pagePath, 'ja'));
 
     for (const property of OG_PROPERTIES) {
       expect(head.og[property], property).toHaveLength(1);
@@ -138,12 +147,16 @@ test('짝 페이지의 hreflang 묶음과 sitemap의 xhtml:link가 같다', asyn
     }
   }
   const xml = await (await request.get('/sitemap.xml')).text();
+  const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+    ([, loc]) => loc,
+  );
+  expect(locations.sort()).toEqual(builtPagePaths().map((path) => site + path));
   for (const block of xml.match(/<url>[\s\S]*?<\/url>/g) ?? []) {
     const loc = /<loc>([^<]+)<\/loc>/.exec(block)?.[1] ?? '';
+    const entries = [...block.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)];
+    expect(entries).toHaveLength(locales.length + 1);
     const links = Object.fromEntries(
-      [...block.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)].map(
-        ([, hreflang, href]) => [hreflang, href],
-      ),
+      entries.map(([, hreflang, href]) => [hreflang, href]),
     );
     expect(links, loc).toEqual(groups.get(loc.replace(site, '')));
   }
@@ -164,5 +177,7 @@ test('robots.txt가 전체 허용과 sitemap 위치를 알린다', async ({ requ
   const text = await response.text();
   expect(text).toMatch(/^User-agent: \*$/m);
   expect(text).toMatch(/^Allow: \/$/m);
-  expect(text).toContain(`Sitemap: ${site}/sitemap.xml`);
+  expect(text.match(/^Sitemap: .*$/gm)).toEqual([
+    `Sitemap: ${site}/sitemap.xml`,
+  ]);
 });

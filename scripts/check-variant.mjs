@@ -47,7 +47,7 @@ export async function checkVariant() {
         const body = readFileSync(path, 'utf8').toLowerCase();
         for (const value of forbidden)
           if (body.includes(value.toLowerCase()))
-            errors.push(`${fileURLToPath(path)}: forbidden ${value}`);
+            errors.push(`${fileURLToPath(path)}: forbidden value`);
       }
     }
   }

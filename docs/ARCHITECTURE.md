@@ -86,7 +86,7 @@ Cloudflare Workers (정적 자산)
 ├─ playwright.lighthouse.config.ts ← Lighthouse용: 프로젝트 mobile·desktop, workers 1, 보고서 lighthouse-report/(T16)
 ├─ playwright.workers.config.ts ← Cloudflare 동작 테스트용: wrangler dev(포트 8788), 브라우저 없음(T17)
 ├─ wrangler.jsonc              ← Cloudflare Workers 설정: 정적 자산만(dist/), 404-page, workers.dev(T17)
-├─ astro.config.mjs            ← 정적 출력, site(절대 주소, 임시 값이면 빌드 경고), React, i18n, 글꼴 통합
+├─ astro.config.mjs            ← 정적 출력, 변형별 HTTPS 주소 검사, React, i18n, 글꼴 통합
 ├─ tsconfig.json               ← Astro strict + React JSX
 ├─ eslint.config.mjs            ← JS, TypeScript, Astro, React, Hooks
 ├─ .prettierrc.json / .prettierignore / .editorconfig
@@ -118,8 +118,8 @@ Workers 함수는 T18부터 추가한다. T17까지는 정적 자산만 배포�
 
 ### SEO (T13 결정)
 
-- **`site` 한 곳**: 사이트의 절대 주소는 `astro.config.mjs`의 `site` 상수 하나다. canonical·hreflang·`og:url`·`og:image`·sitemap·robots의 절대 URL은 모두 `src/lib/seo.ts`(`absoluteUrl`·`languageAlternates`·`ogImageUrl`)가 `Astro.site`(엔드포인트는 `site` 인자)로 만들고, 소스의 다른 곳에는 도메인을 적지 않는다. `site`가 없으면 `requireSite`가 빌드를 멈춘다(상대 URL로 내보내지 않기 위해).
-- **임시 값**: 도메인을 정하기 전(단계 8)까지 `site`는 예약 도메인 `https://portfolio.example`이다. 같은 파일의 작은 통합(`portfolio:site-placeholder`)이 `astro:build:done`에서 호스트가 `.example`로 끝나면 경고 한 줄을 낸다. 빌드는 실패시키지 않는다. 배포 전에 바꾸는 일은 `docs/PLAN.md` §8 "T13 구현 시 추가한 항목".
+- **사이트 주소**는 `astro.config.mjs`의 `sites`에서 `SITE_VARIANT`로 고른다. 기본값은 `default`이며 `https://portfolio.songyu0608.workers.dev`를 쓴다. canonical·hreflang·`og:url`·`og:image`·sitemap·robots는 모두 `src/lib/seo.ts`를 통해 `Astro.site`(엔드포인트는 `site` 인자)를 기준으로 만든다.
+- **주소 검증**은 빌드 전에 한다. HTTPS origin 형식이 아니거나 호스트가 `example` 또는 `.example`으로 끝나는 예약 도메인이면 설정 단계에서 실패한다. `tests/e2e/seo.chromium.spec.ts`에는 배포 대상별 기대 주소를 독립적으로 둔다. 주소를 옮길 때는 배포 대상을 먼저 확인한 뒤 설정·테스트·공개 링크를 함께 갱신한다.
 - **`<head>`** (`BaseLayout.astro`): `charset` → `viewport` → `<title>` → `description` → 글꼴 preload → 테마 첫 적용 인라인 스크립트 → SEO 태그 순서다. 첫 렌더에 필요한 것을 앞에 둔다.
 
   | 태그 | 값 |
@@ -201,7 +201,7 @@ Workers 함수는 T18부터 추가한다. T17까지는 정적 자산만 배포�
     | `/*` | `X-Content-Type-Options: nosniff` | MIME 추측 금지 |
     | `/*` | `Referrer-Policy: strict-origin-when-cross-origin` | 다른 사이트로 가는 링크에 전체 경로를 보내지 않는다 |
     | `/*` | `X-Frame-Options: DENY` | 다른 사이트의 frame에 넣지 않는다 |
-    | `/*` | `X-Robots-Tag: noindex` | **공개 배포 때 지운다.** 잠금이 풀린 사이에도 검색에 올라가지 않게 한다 |
+    | `/*` | `X-Robots-Tag: noindex` | 검색 결과에 포함하지 않도록 요청한다. 직접 방문은 별도로 확인한다 |
     | `/_astro/*` | `Cache-Control: public, max-age=31536000, immutable` | 파일 이름에 내용 해시가 있다 |
 
     HTML의 `Cache-Control`은 Cloudflare 기본값(`public, max-age=0, must-revalidate`, `ETag`)이다. CSP·HSTS는 아직 두지 않는다(CSP는 인라인 스크립트의 해시가 필요해 공개 배포 전에, HSTS는 커스텀 도메인과 함께 정한다).
@@ -213,11 +213,11 @@ Workers 함수는 T18부터 추가한다. T17까지는 정적 자산만 배포�
 - **CI 배포**: `.github/workflows/ci.yml`의 `deploy` 작업
   - main push에서만 돈다. `check`·`lighthouse`가 모두 통과해야 시작한다(`needs`). PR에서는 건너뛴다.
   - `environment: production`(GitHub 환경, 배포 브랜치 main만)의 비밀 값을 배포 단계의 `env`로만 준다(§4).
-  - 단계: 설치 → 빌드 → `pnpm exec wrangler deploy`. `cloudflare/wrangler-action`을 쓰지 않고 lockfile에 고정한 `wrangler`를 그대로 쓴다.
-  - 워크플로 `concurrency`(`cancel-in-progress: true`)가 main의 이전 실행을 `deploy`까지 취소한다. 그래서 이전 커밋이 새 커밋보다 늦게 배포되지 않는다. 배포 도중 취소될 때 이전 버전이 그대로 남는지는 공식 문서에 없다(확인 필요). 이상하면 Cloudflare의 이전 버전으로 되돌린다.
-  - 배포 URL은 CI에서 확인하지 않는다(Access 뒤). 사람이 확인한다(T17 사용자 준비 6).
-- **공개 전 잠금**: 계정 단위 Cloudflare Access "Protect all Workers"(범위 All traffic, 정책 "Cloudflare account")를 첫 배포 **전에** 켠다(2026-11-01 사용자 결정, T17 지시서 PR #51 교차 리뷰). 앞으로 배포할 Worker도 막으므로 잠금 없이 열리는 때가 없다. 저장소 코드에는 잠금이 없어 Access 설정이 보호 경계다. 끄거나 규칙을 지우면 바로 공개된다.
-  - 공개 배포 때 할 일: 계정 단위 Access 끄기, `_headers`의 `X-Robots-Tag` 줄 지우기, `site` 교체(`docs/PLAN.md` §8).
+  - `check`에서 기본 빌드와 `assign` 빌드를 차례로 검증한다. 각각 빌드한 직후 해당 변형의 주소로 SEO 테스트를 실행한다. Lighthouse는 기본 빌드를 따로 만든다. `deploy`는 두 변형을 순서대로 다시 빌드해 올린다. 테스트 보고서에는 배포용 `dist/`가 들어 있지 않으며 검증한 파일과 배포한 파일의 바이트 단위 일치까지 보장하지 않는다.
+  - 이전 실행이 취소되거나 두 번째 배포가 실패하면 두 Worker의 활성 버전이 서로 다른 시점일 수 있다. 각 버전을 따로 확인하고 [배포 후 점검과 복구](tasks/T17-public-site-origin.md)를 따른다.
+  - CI의 브라우저 검사는 로컬 미리보기 서버에서 수행한다. 배포 후 기본 사이트의 비로그인 접근 상태는 별도로 확인한다.
+- **접근과 검색 노출**은 따로 결정한다. T17의 Cloudflare Access 잠금은 첫 배포 당시의 준비 절차였다. 기본 사이트의 현재 목표는 비로그인 열람이며 `X-Robots-Tag: noindex`는 유지한다. 저장소만으로 현재 Access 규칙이나 다른 Worker의 공개 범위를 판단할 수 없다.
+  - 과거 공개 준비 목록에 있는 계정 전체 Access 해제와 `noindex` 삭제는 배포 절차에 포함하지 않는다. 각각 별도 승인이 필요하다.
   - 정적 자산이 있는 Worker는 내부 router가 `ctx.access`(로그인 사용자 정보)를 사용자 Worker에 넘기지 않는다([공식 문서](https://developers.cloudflare.com/workers/configuration/cloudflare-access/)). T18에서 함수가 로그인 사용자를 확인해야 하면 그때 방법을 정한다.
 - **한계**: 로컬 `wrangler dev`(miniflare, `@cloudflare/workers-shared`)와 배포 환경은 압축 방식(로컬 gzip), HTTP/2·3, 캐시 동작이 다를 수 있다(확인 필요). 배포 URL의 Lighthouse·E2E는 Access 뒤라 공개 배포 때 한다.
 
@@ -265,9 +265,9 @@ T01 환경: Node 24.19.0, pnpm 11.25.0, Astro 7.4.4, React 19.3.1. TypeScript는
 
 ### 어사인용 빌드 (T17-followup)
 
-`pnpm build:assign`은 Node 스크립트가 빌드 프로세스에 변형을 설정한다. 변형을 읽는 곳은 `astro.config.mjs`와 `src/lib/content.ts`뿐이고, 알 수 없는 값은 실패한다. 연락처 `variants.assign`의 intro/email/links를 필드 단위로 덮어쓴 뒤 같은 화면·명령 데이터 생성기를 사용한다. 기본 site와 어사인 site는 Astro 설정의 `sites`가 원본이다.
+`pnpm build:assign`은 Node 스크립트가 빌드 프로세스에 변형을 설정한다. 빌드할 때 `astro.config.mjs`와 `src/lib/content.ts`가 변형을 읽고, 알 수 없는 값은 실패한다. 연락처 `variants.assign`의 intro/email/links를 필드 단위로 덮어쓴 뒤 같은 화면·명령 데이터 생성기를 사용한다. 기본 site와 어사인 site는 Astro 설정의 `sites`가 원본이다.
 
-빌드 뒤 `dist/_headers`의 `/*` 블록에 noindex를 보장하며 기본 빌드는 수정하지 않는다. `scripts/check-variant.mjs`가 기본 연락처(YAML은 Astro 설치의 기존 파서 사용)·기본 site에서 금지 값을 읽어 HTML/JS/JSON/XML/txt 전체와 noindex를 검사한다. 변형별 코드나 연락처를 브라우저에서 선택하지 않는다.
+빌드 뒤 `dist/_headers`의 `/*` 블록에 noindex를 보장하며 기본 빌드는 수정하지 않는다. `scripts/check-variant.mjs`가 기본 연락처(YAML은 Astro 설치의 기존 파서 사용)·기본 site에서 금지 값을 읽어 HTML/JS/JSON/XML/txt 전체와 noindex를 검사한다. 실패 시 로그에 금지 값은 남기지 않는다. 변형별 코드나 연락처를 브라우저에서 선택하지 않는다.
 
 Wrangler 4.156.0의 `unstable_readConfig`로 assets와 `workers_dev`·`preview_urls` 상속을 확인했다. `env.assign.name`은 `profile`로 명시한다. 기본 배포 뒤 어사인 빌드·배포가 같은 dist를 순서대로 쓰며 실제 배포는 main CI만 수행한다. 환경별 바인딩은 상속되지 않으므로 향후 T18에서는 별도 검토한다. 근거: https://developers.cloudflare.com/workers/wrangler/environments/
 

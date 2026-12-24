@@ -45,8 +45,13 @@ jobs:
           git diff --exit-code -- tests/e2e/__snapshots__
       - name: Assign variant build and leak check
         run: pnpm build:assign
-      - name: Assign screenshots and empty links
-        run: pnpm test --project=chromium tests/e2e/assign.chromium.spec.ts
+      - name: Assign SEO, screenshots and empty links
+        env:
+          SITE_VARIANT: assign
+        run: >-
+          pnpm test --project=chromium
+          tests/e2e/seo.chromium.spec.ts
+          tests/e2e/assign.chromium.spec.ts
       - name: Upload Playwright report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
