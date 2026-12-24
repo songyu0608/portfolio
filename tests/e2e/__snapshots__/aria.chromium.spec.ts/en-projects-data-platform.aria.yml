@@ -1,7 +1,7 @@
 - link "Skip to main content":
     - /url: '#main'
 - banner:
-    - link "choi":
+    - link "Home":
         - /url: /en/
     - navigation "Main":
         - list:
@@ -26,12 +26,12 @@
     - link "All projects":
         - /url: /en/projects/
     - paragraph: Featured projects
-    - heading "Shared data integration platform (placeholder)" [level=1]
-    - paragraph: A one-sentence summary of consolidating Company B's per-team data integrations into a shared platform. (placeholder)
+    - heading "ETL for Management Reporting" [level=1]
+    - paragraph: I investigated existing ETL jobs for a management reporting platform, updated their aggregation logic, and verified the results with SQL.
     - term: Period
-    - definition: 20XX.XX – 20XX.XX
+    - definition: /\d+\.\d+ – Present/
     - term: Role
-    - definition: Backend development (placeholder)
+    - definition: ETL developer
     - term: Phases
     - definition:
         - list:
@@ -39,39 +39,50 @@
             - listitem: Design (handled)
             - listitem: Development (handled)
             - listitem: Testing (handled)
-            - listitem: Operations (handled)
+            - listitem: Operations (not handled)
     - term: Tech
     - definition:
         - list:
-            - listitem: Python (placeholder)
-            - listitem: AWS (placeholder)
-            - listitem: Terraform (placeholder)
+            - listitem: Python
+            - listitem: PySpark
+            - listitem: SQL
+            - listitem: AWS Glue
+            - listitem: Amazon Aurora
+            - listitem: Amazon Redshift
+            - listitem: GitHub
+    - term: AI coding tools
+    - definition:
+        - list:
+            - listitem: Claude Code
+            - listitem: Codex
+            - listitem: IBM Bob
     - region "Challenge":
         - heading "Challenge" [level=2]
-        - paragraph: Describes how per-team data integrations had multiplied and made incidents and changes slow, along with the number of integrations and data volume. (placeholder)
-        - list:
-            - listitem: XX integration jobs, XX GB of data per day (placeholder)
+        - paragraph: I compared the specifications with the existing code and identified aggregation conditions that needed clarification.
     - region "Design":
         - heading "Design" [level=2]
-        - paragraph: Describes the shared platform's structure, how existing integrations were moved over in stages, and the scope I owned. (placeholder)
+        - paragraph: I updated the aggregation logic based on the confirmed requirements.
         - list:
-            - listitem: Unified integrations under shared job definitions and monitoring (placeholder)
+            - listitem: I reviewed the existing jobs to identify what needed to change.
+            - listitem: When using generative AI, I compared the generated code with existing jobs and checked the required functionality and scope myself. I assessed suggestions outside the request before proceeding and left unnecessary changes out.
     - region "Results":
         - heading "Results" [level=2]
-        - list:
-            - listitem: Daily batch time (placeholder) XX% shorter
-        - paragraph: Notes on what changed in operations, such as incident handling and support requests. (placeholder)
+        - paragraph: I used sample data, SQL, and local unit tests to confirm that the aggregation results matched the expected values. Production rollout was outside my role.
     - region "Tech":
         - heading "Tech" [level=2]
-        - term: Language
-        - definition: Python (placeholder)
-        - term: Infrastructure
-        - definition: AWS (placeholder) / Terraform (placeholder)
+        - term: ETL development and verification
+        - definition: Python / PySpark / SQL
+        - term: Platform
+        - definition: AWS Glue / Amazon Aurora / Amazon Redshift
+        - term: Version control
+        - definition: GitHub
+        - term: AI coding tools
+        - definition: Claude Code / Codex / IBM Bob
     - navigation "More projects":
-        - link "Previous project Order processing API redesign (placeholder)":
-            - /url: /en/projects/order-api/
-        - link "Next project Extracting the auth service with zero downtime (placeholder)":
-            - /url: /en/projects/auth-service/
+        - link "Previous project Japanese Translation Extension for Udemy Quizzes":
+            - /url: /en/projects/udemy-quiz-translator/
+        - link "Next project API Development and SQL Tuning for Legal Search":
+            - /url: /en/projects/legal-search/
 - contentinfo:
     - list "Contact":
         - listitem:

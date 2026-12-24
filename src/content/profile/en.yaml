@@ -1,8 +1,5 @@
-# Placeholder copy (docs/CONTENT.md). Replace the values and set placeholder to false when the real copy arrives.
-placeholder: true
+placeholder: false
 name: choi seonggyu
-role: Backend Engineer (placeholder)
-tagline: I design and run backend systems that keep working, from architecture to operations. (placeholder)
-description: Portfolio of choi, a backend engineer. Career history, projects, and tech stack. (placeholder)
-# Resume links: put the PDF under public/ (e.g. public/files/), then list it in resumes (0-2, first is the primary button).
-# Example: resumes: [{ label: Resume (PDF), file: /files/resume-en.pdf }]. Path rules: docs/ARCHITECTURE.md §2.
+role: Backend Engineer | Data Platforms and AI-assisted Development
+tagline: I work on ETL improvements for an analytics platform. My experience also includes defining screen requirements, building APIs, tuning SQL, and testing.
+description: 'Seonggyu Choi’s portfolio: ETL improvements, AI-assisted development, API development, SQL tuning, and screen requirements.'

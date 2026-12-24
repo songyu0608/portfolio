@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 4 80 80" fill="none">
+  <defs>
+    <linearGradient id="helmet" gradientUnits="userSpaceOnUse" x1="12" x2="88">
+      <stop stop-color="#1a5cf6"/>
+      <stop offset=".12" stop-color="#1a5cf6"/>
+      <stop offset=".31" stop-color="#3255f5"/>
+      <stop offset=".5" stop-color="#494ef5"/>
+      <stop offset=".7" stop-color="#6347f5"/>
+      <stop offset=".91" stop-color="#7542f4"/>
+      <stop offset="1" stop-color="#7542f4"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#000" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="12.2" y="53.1" width="75.6" height="15.2" rx="3" fill="#d6dadf"/>
+    <path fill="#d6dadf" d="M18.5 46.5h63v22.3a11.6 11.6 0 0 1-11.6 11.6H30.1a11.6 11.6 0 0 1-11.6-11.6z"/>
+    <path stroke="none" fill="#eaecf0" d="M23.3 48h53.4v20.5c0 6-4.1 10.7-9.2 10.7h-35c-5.1 0-9.2-4.7-9.2-10.7z"/>
+    <path fill="url(#helmet)" d="M18.5 41.5A31.6 31.6 0 0 1 41 10.7q0-2.9 2.8-2.9h12.4q2.8 0 2.8 2.9a31.6 31.6 0 0 1 22.5 30.8l3.7.8a3 3 0 0 1-.5 5.9H15.3a3 3 0 0 1-.5-5.9z"/>
+    <path d="M41 10.6v19m18-19v19M25.2 39.5q24.8-4.3 49.6 0M42 70.8q8 3.7 16 0"/>
+  </g>
+  <g fill="#000">
+    <circle cx="36.2" cy="59.7" r="6.8"/>
+    <circle cx="63.8" cy="59.7" r="6.8"/>
+  </g>
+  <g fill="#eaecf0">
+    <circle cx="37.9" cy="58.4" r="1.65"/>
+    <circle cx="65.5" cy="58.4" r="1.65"/>
+  </g>
+</svg>

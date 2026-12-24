@@ -39,8 +39,8 @@ export interface SkillCategory {
 
 export interface HomeContent {
   profile: Profile;
-  /** Home 핵심 기술. homeOrder 순서. */
-  skills: LocalizedSkill[];
+  /** 홈에 표시할 사용 기술. AI 도구는 별도 분류다. */
+  skillGroups: { id: string; label: string; names: string[] }[];
   /** Home 대표 프로젝트. featuredOrder 순서. */
   projects: Project[];
 }
@@ -257,6 +257,10 @@ async function loadContent() {
           `프로젝트: ${slug} — ${key}가 언어마다 다르다 (${locales.map((l, i) => `${l}: ${values[i] ?? '없음'}`).join(', ')})`,
         );
       }
+    }
+    const tools = found.map((p) => JSON.stringify(p?.aiTools));
+    if (new Set(tools).size > 1) {
+      errors.push(`프로젝트: ${slug} — aiTools 목록이 언어마다 다르다`);
     }
     // phases는 조회 시 고정 순서로 정렬했으므로 이어 붙인 문자열로 집합을 비교할 수 있다.
     const phaseSets = found.map((p) => p?.phases.join(', '));
@@ -476,7 +480,6 @@ async function loadContent() {
   return {
     profiles: profiles as Map<Locale, Profile>,
     projects,
-    homeSkills,
     career,
     categories,
     certifications,
@@ -506,11 +509,33 @@ function sortProjects(projects: Project[]): ProjectsContent {
 
 export async function getHomeContent(locale: Locale): Promise<HomeContent> {
   const content = await loadContent();
+  // About의 원래 분류와 순서는 유지하고 홈에서만 관련 개발 도구를 한 줄로 묶는다.
+  const groups = [
+    { id: 'languages' },
+    { id: 'databases' },
+    {
+      id: 'development',
+      label: ui[locale].home.skills.development,
+      categories: ['frameworks', 'infrastructure', 'tools'],
+    },
+    { id: 'ai-development', label: ui[locale].skill.aiTools },
+  ];
+  const skillGroups = groups.flatMap(({ id, label, categories = [id] }) => {
+    const sources = content.categories.filter((group) =>
+      categories.includes(group.id),
+    );
+    const names = sources.flatMap((group) =>
+      group.items
+        .filter((item) => !item.placeholder)
+        .map((item) => localize(item.name, locale)),
+    );
+    return names.length
+      ? [{ id, label: label ?? sources[0].name[locale], names }]
+      : [];
+  });
   return {
     profile: getProfile(content.profiles, locale),
-    skills: content.homeSkills
-      .toSorted((a, b) => (a.homeOrder ?? 0) - (b.homeOrder ?? 0))
-      .map((skill) => ({ ...skill, name: localize(skill.name, locale) })),
+    skillGroups,
     projects: sortProjects(content.projects[locale]).featured,
   };
 }

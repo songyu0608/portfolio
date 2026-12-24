@@ -4,7 +4,7 @@
 
 const ja = {
   site: {
-    // 헤더·푸터·<title>에 쓰는 사이트 이름. Home 히어로의 이름은 프로필 콘텐츠
+    // 푸터·<title> 등에 쓰는 사이트 이름. Home 히어로의 이름은 프로필 콘텐츠
     // (src/content/profile/*.yaml의 name)이며 별개 값이다(docs/ARCHITECTURE.md §2).
     name: 'choi',
     // 공유 이미지(public/og/<locale>.png)에 프로필 이름과 함께 쓰는 문구. 이미지는 scripts/brand/가
@@ -14,6 +14,7 @@ const ja = {
   skipLink: '本文へ移動',
   nav: {
     label: 'メイン',
+    home: 'ホーム',
   },
   language: {
     label: '言語',
@@ -46,11 +47,11 @@ const ja = {
   },
   home: {
     actions: {
-      projects: 'プロジェクトを見る',
-      contact: '連絡する',
+      email: 'メールで連絡',
     },
     skills: {
-      title: '主な技術',
+      title: '使用技術',
+      development: '開発ツール・クラウド',
     },
     projects: {
       all: 'すべてのプロジェクト',
@@ -59,7 +60,7 @@ const ja = {
   projects: {
     intro:
       '課題・設計・結果を、担当した工程とあわせてまとめています。カードを選ぶと詳細を表示します。',
-    others: 'その他のプロジェクト',
+    others: '個人開発',
   },
   contact: {
     // 연락 수단 목록의 시각적으로 숨긴 제목
@@ -88,6 +89,10 @@ const ja = {
     career: {
       title: '職歴',
     },
+    selfStudy: {
+      title: '自己学習',
+      body: '現職に就く前、Pythonの独学に生成AIを使いました。AIが書いたコードを読みながら、実装をどこまでAIに任せられるか、どの部分を自分で確認すべきかを学びました。',
+    },
     skills: {
       title: '技術スタック',
     },
@@ -101,6 +106,7 @@ const ja = {
   skill: {
     // 주력 기술 태그 앞에 붙는 시각적으로 숨긴 텍스트. 색만으로 의미를 전하지 않기 위함.
     primary: '主軸：',
+    aiTools: 'AI開発支援ツール',
     // 주력 기술 범례. Home 핵심 기술과 About 기술 스택이 함께 쓴다.
     legend: '塗りつぶしたタグは主軸の技術です。',
   },
@@ -216,6 +222,7 @@ const en: UiText = {
   skipLink: 'Skip to main content',
   nav: {
     label: 'Main',
+    home: 'Home',
   },
   language: {
     label: 'Language',
@@ -246,11 +253,11 @@ const en: UiText = {
   },
   home: {
     actions: {
-      projects: 'View projects',
-      contact: 'Get in touch',
+      email: 'Email me',
     },
     skills: {
-      title: 'Core skills',
+      title: 'Technologies used',
+      development: 'Development & cloud',
     },
     projects: {
       all: 'All projects',
@@ -259,7 +266,7 @@ const en: UiText = {
   projects: {
     intro:
       'Each project covers the challenge, design, and results, along with the phases I handled. Select a card for details.',
-    others: 'Other projects',
+    others: 'Personal projects',
   },
   contact: {
     methods: 'Contact methods',
@@ -283,6 +290,10 @@ const en: UiText = {
     career: {
       title: 'Experience',
     },
+    selfStudy: {
+      title: 'Independent study',
+      body: 'Before joining my current company, I used generative AI while studying Python on my own. Reading the code it wrote helped me judge how much of the implementation I could leave to AI and which parts I needed to check myself.',
+    },
     skills: {
       title: 'Tech stack',
     },
@@ -294,6 +305,7 @@ const en: UiText = {
   },
   skill: {
     primary: 'Core: ',
+    aiTools: 'AI coding tools',
     legend: 'Filled tags mark core technologies.',
   },
   project: {

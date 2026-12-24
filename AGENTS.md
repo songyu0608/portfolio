@@ -7,7 +7,7 @@ Claude 전용 메모는 `CLAUDE.md`에 있지만, 규칙은 여기만 고친다.
 
 백엔드 엔지니어 choi(GitHub: `songyu0608`)의 이직·채용용 포트폴리오 사이트. 백엔드 경력과 함께 AI 활용 개발 경험을 어필한다.
 주 독자는 일본 채용 담당자와 현업 엔지니어다. 경력·프로젝트·기술 스택을 짧은 시간에 파악하고 바로 연락할 수 있게 하는 것이 목표다.
-같은 원고로 연락처(회사 메일만, GitHub·LinkedIn 없음)와 URL만 바꾼 **프로젝트 어사인용 버전**도 함께 배포한다(빌드 변형 `SITE_VARIANT=assign`, `docs/tasks/T17-followup-assign-site.md`). 어사인용 빌드에 이직용 연락처·주소가 들어가면 안 된다.
+같은 원고로 연락처와 URL을 분리하고 개인 저장소 링크를 제외한 **프로젝트 어사인용 버전**도 별도로 빌드한다(빌드 변형 `SITE_VARIANT=assign`, `docs/tasks/T17-followup-assign-site.md`). 어사인용 빌드에 이직용 연락처·주소가 들어가면 안 된다.
 
 - 사이트 콘텐츠: **일본어 기본**, 영어 전환 (`/ja`, `/en`)
 - 저장소 문서·커밋 메시지·PR 설명: **한국어 기본**, 기술 용어는 영어 그대로
@@ -54,7 +54,7 @@ Claude 전용 메모는 `CLAUDE.md`에 있지만, 규칙은 여기만 고친다.
 - 페이지 구성·정적 빌드: Astro(Vite 기반), 정적 출력 기본. 라우팅, 콘텐츠 조회, `<head>`, 페이지 스크립트는 `.astro`(`src/pages/`, `src/layouts/`)가 맡는다
 - 위 두 줄은 2026-10-31 결정(`docs/ARCHITECTURE.md` A11)이며 T12(`docs/tasks/T12-react-components.md`)에서 전환했다. 역할 분담·CSS Modules 규칙은 `docs/ARCHITECTURE.md` §2 "화면 컴포넌트와 스타일"
 - 인터랙션: 기본은 `<script>`(TS 모듈)·CSS. 브라우저에서 실행하는 React는 상태가 많은 명령 팔레트·터미널(T10)뿐이고, 열 때 동적 import한다(island 아님). Motion / GSAP은 현재 쓰지 않는다
-- 호스팅: Cloudflare Workers 정적 자산 (무료 플랜, `wrangler.jsonc`). main에 merge하면 CI 통과 뒤 GitHub Actions `deploy` 작업이 배포한다(T17). 공개 배포 전에는 Cloudflare Access로 잠근다. 동적 기능(연락 폼, 회사별 비공개 페이지)은 T18부터 Workers 함수로 추가
+- 호스팅: Cloudflare Workers 정적 자산 (무료 플랜, `wrangler.jsonc`). main에 merge하면 CI 통과 뒤 GitHub Actions `deploy` 작업이 배포한다(T17). 기본 사이트는 비로그인 열람 대상이다. 어사인용 Worker는 Access 확인과 별도 승인 전까지 배포하지 않는다. 동적 기능(연락 폼, 회사별 비공개 페이지)은 T18부터 Workers 함수로 추가
 - i18n: Astro 내장 i18n 라우팅 (`/ja`, `/en`)
 - 테스트: Playwright(E2E), Lighthouse 13(점수 기준, Playwright Test에서 CLI 실행. T16, `docs/ARCHITECTURE.md` A14)
 
