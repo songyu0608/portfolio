@@ -1,0 +1,77 @@
+- link "本文へ移動":
+    - /url: '#main'
+- banner:
+    - link "ホーム":
+        - /url: /ja/
+    - navigation "メイン":
+        - list:
+            - listitem:
+                - link "経歴":
+                    - /url: /ja/about/
+            - listitem:
+                - link "プロジェクト":
+                    - /url: /ja/projects/
+            - listitem:
+                - link "連絡先":
+                    - /url: /ja/contact/
+    - button "コマンドパレットを開く"
+    - navigation "言語":
+        - list:
+            - listitem: 日本語
+            - listitem:
+                - link "English":
+                    - /url: /en/projects/udemy-quiz-translator/
+    - button "ダークモード"
+- main:
+    - link "プロジェクト一覧":
+        - /url: /ja/projects/
+    - heading "Udemyクイズの日本語翻訳拡張" [level=1]
+    - paragraph: Udemyの英語クイズに日本語訳を表示するChrome拡張機能です。
+    - term: 期間
+    - definition: 個人開発
+    - term: 役割
+    - definition: 個人開発
+    - term: 担当工程
+    - definition:
+        - list:
+            - listitem: 要件定義 （担当外）
+            - listitem: 設計 （担当）
+            - listitem: 開発 （担当）
+            - listitem: テスト （担当）
+            - listitem: 運用 （担当外）
+    - term: 技術
+    - definition:
+        - list:
+            - listitem: JavaScript
+            - listitem: Chrome Extensions
+            - listitem: Chrome Translator API
+    - region "課題":
+        - heading "課題" [level=2]
+        - paragraph: 学習中、英語の問題文や選択肢を確認するたびに画面を切り替える手間を減らしたいと考えました。
+    - region "設計":
+        - heading "設計" [level=2]
+        - paragraph: ChromeのTranslator APIを使い、問題文と選択肢に日本語訳を表示します。辞書用の目印が翻訳中に欠けた場合は、辞書を使用しない翻訳で再試行します。
+    - region "結果":
+        - heading "結果" [level=2]
+        - paragraph: 翻訳の表示と辞書の処理を実装し、辞書の動作をテストしました。
+    - region "技術":
+        - heading "技術" [level=2]
+        - term: 実装
+        - definition: JavaScript / Chrome Extensions / Chrome Translator API
+    - navigation "ほかのプロジェクト":
+        - link "前のプロジェクト 保険代理店向け委託手数料の調査・補正":
+            - /url: /ja/projects/insurance-commission-operations/
+        - link "次のプロジェクト 経営分析基盤のETL改修":
+            - /url: /ja/projects/data-platform/
+- contentinfo:
+    - list "連絡先":
+        - listitem:
+            - link "メール":
+                - /url: mailto:songyu0608@gmail.com
+        - listitem:
+            - link "GitHub":
+                - /url: https://github.com/songyu0608
+        - listitem:
+            - link "LinkedIn":
+                - /url: https://www.linkedin.com/in/songyu0608
+    - paragraph: /© \d+ choi/

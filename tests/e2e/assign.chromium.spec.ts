@@ -1,10 +1,26 @@
-// 어사인 빌드에서만 실행한다. 기본 E2E에는 영향을 주지 않는다.
+// 프로젝트 링크는 두 빌드 모두 확인하고 연락처 캡처는 어사인용에서만 실행한다.
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { locales, ui } from './support/site';
 import { openTerminal, runCommand, terminalLog } from './support/command-ui';
 
 for (const locale of locales) {
+  test(`개인 프로젝트 저장소와 내부 상세 링크 ${locale}`, async ({ page }) => {
+    await page.goto(`/${locale}/projects/`);
+    const section = page.locator(
+      'section[aria-labelledby="projects-personal-title"]',
+    );
+    const repositories = section.locator('a[href^="https://github.com/"]');
+    if (process.env.SITE_VARIANT === 'assign') {
+      await expect(repositories).toHaveCount(0);
+    } else {
+      await expect(repositories.first()).toBeVisible();
+    }
+    await expect(
+      section.locator(`a[href^="/${locale}/projects/"]`).first(),
+    ).toBeVisible();
+  });
+
   const data = JSON.parse(readFileSync(`dist/${locale}/commands.json`, 'utf8'));
   for (const width of [1280, 375]) {
     test(`assign Contact·footer·terminal ${locale} ${width}`, async ({

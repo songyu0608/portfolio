@@ -3,27 +3,22 @@ import react from '@astrojs/react';
 import fontSubset from './scripts/font-subset.mjs';
 
 // 사이트의 절대 주소. canonical·hreflang·OG·sitemap·robots의 절대 URL은 모두 이 값에서 만든다(T13).
-export const sites = {
-  default: 'https://portfolio.songyu0608.workers.dev',
-  assign: 'https://profile.songyu0608.workers.dev',
-};
-const variant = process.env.SITE_VARIANT ?? 'default';
-if (!Object.hasOwn(sites, variant))
-  throw new Error(`Unknown SITE_VARIANT: ${variant}`);
-const site = sites[variant];
+const site = requireOrigin('https://portfolio.songyu0608.workers.dev');
 
-// 배포 작업도 다시 빌드한다. 잘못된 절대 주소는 빌드 시작 전에 거부한다.
-const origin = new URL(site);
-if (
-  origin.protocol !== 'https:' ||
-  origin.origin !== site ||
-  /(^|\.)example\.?$/.test(origin.hostname)
-)
-  throw new Error('Expected a non-placeholder HTTPS origin for SITE_VARIANT');
+function requireOrigin(value) {
+  const url = new URL(value);
+  if (
+    url.protocol !== 'https:' ||
+    url.origin !== value ||
+    /(^|\.)example\.?$/.test(url.hostname)
+  )
+    throw new Error('Expected a non-placeholder HTTPS origin');
+  return value;
+}
 
 export default defineConfig({
   output: 'static',
-  site,
+  site: resolveSite(),
   trailingSlash: 'always',
   integrations: [
     react(),
@@ -44,3 +39,20 @@ export default defineConfig({
     routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false },
   },
 });
+
+// 기본 사이트와 어사인용 사이트는 같은 주소 검사를 거친다.
+function variantSites() {
+  return {
+    default: site,
+    assign: requireOrigin('https://profile.songyu0608.workers.dev'),
+  };
+}
+
+function resolveSite() {
+  const variant = process.env.SITE_VARIANT ?? 'default';
+  const origins = variantSites();
+  if (!Object.hasOwn(origins, variant)) throw new Error('Unknown SITE_VARIANT');
+  return origins[variant];
+}
+
+export const sites = variantSites();

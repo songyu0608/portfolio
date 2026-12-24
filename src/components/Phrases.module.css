@@ -7,3 +7,10 @@
 .phrase:not(:last-child)::after {
   content: '\200B';
 }
+
+/* 복제한 문절만 나눠 디코딩 중 문단 전체가 새 LCP 후보가 되는 것을 막는다.
+   본문은 문절 사이에 접근성 트리 공백이 생기지 않도록 inline으로 둔다. */
+:global(.decode-overlay) .phrase {
+  display: inline-block;
+  max-inline-size: 100%;
+}

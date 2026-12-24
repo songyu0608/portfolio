@@ -118,8 +118,8 @@ Workers 함수는 T18부터 추가한다. T17까지는 정적 자산만 배포�
 
 ### SEO (T13 결정)
 
-- **사이트 주소**는 `astro.config.mjs`의 `sites`에서 `SITE_VARIANT`로 고른다. 기본값은 `default`이며 `https://portfolio.songyu0608.workers.dev`를 쓴다. canonical·hreflang·`og:url`·`og:image`·sitemap·robots는 모두 `src/lib/seo.ts`를 통해 `Astro.site`(엔드포인트는 `site` 인자)를 기준으로 만든다.
-- **주소 검증**은 빌드 전에 한다. HTTPS origin 형식이 아니거나 호스트가 `example` 또는 `.example`으로 끝나는 예약 도메인이면 설정 단계에서 실패한다. `tests/e2e/seo.chromium.spec.ts`에는 배포 대상별 기대 주소를 독립적으로 둔다. 주소를 옮길 때는 배포 대상을 먼저 확인한 뒤 설정·테스트·공개 링크를 함께 갱신한다.
+- **사이트 주소**는 `astro.config.mjs`에서 `SITE_VARIANT`로 고른다. 기본값은 `default`이며 `https://portfolio.songyu0608.workers.dev`를 쓴다. canonical·hreflang·OG·sitemap·robots는 `src/lib/seo.ts`에서 Astro의 site를 기준으로 만든다.
+- **주소 검증**은 설정 단계에서 한다. HTTPS origin 형식이 아니거나 `.example` 예약 도메인이면 실패한다. `tests/e2e/seo.chromium.spec.ts`는 변형마다 설정과 독립된 주소로 확인한다. 주소를 옮길 때는 공개 링크와 테스트의 기대값도 함께 검토한다.
 - **`<head>`** (`BaseLayout.astro`): `charset` → `viewport` → `<title>` → `description` → 글꼴 preload → 테마 첫 적용 인라인 스크립트 → SEO 태그 순서다. 첫 렌더에 필요한 것을 앞에 둔다.
 
   | 태그 | 값 |
@@ -213,8 +213,8 @@ Workers 함수는 T18부터 추가한다. T17까지는 정적 자산만 배포�
 - **CI 배포**: `.github/workflows/ci.yml`의 `deploy` 작업
   - main push에서만 돈다. `check`·`lighthouse`가 모두 통과해야 시작한다(`needs`). PR에서는 건너뛴다.
   - `environment: production`(GitHub 환경, 배포 브랜치 main만)의 비밀 값을 배포 단계의 `env`로만 준다(§4).
-  - `check`에서 기본 빌드와 `assign` 빌드를 차례로 검증한다. 각각 빌드한 직후 해당 변형의 주소로 SEO 테스트를 실행한다. Lighthouse는 기본 빌드를 따로 만든다. `deploy`는 두 변형을 순서대로 다시 빌드해 올린다. 테스트 보고서에는 배포용 `dist/`가 들어 있지 않으며 검증한 파일과 배포한 파일의 바이트 단위 일치까지 보장하지 않는다.
-  - 이전 실행이 취소되거나 두 번째 배포가 실패하면 두 Worker의 활성 버전이 서로 다른 시점일 수 있다. 각 버전을 따로 확인하고 [배포 후 점검과 복구](tasks/T17-public-site-origin.md)를 따른다.
+  - `check`에서 기본 빌드 검사가 끝난 뒤 같은 `dist/`에 어사인용을 다시 빌드해 누출·화면과 SEO를 검사한다. 두 변형의 검증 순서와 배포 후 확인 항목은 [T17 후속 점검](tasks/T17-public-site-origin.md)을 따른다. Lighthouse는 기본 사이트를 따로 빌드한다. `deploy`는 기본 사이트만 다시 빌드해 배포한다. 검증한 파일과 배포 파일의 바이트 단위 일치까지 보장하지 않는다.
+  - 어사인용 Worker의 Access 적용 범위와 권한은 미확인이다. CI에 어사인용 배포 명령을 두지 않는다. 첫 배포에는 접근 제한과 권한 확인, 변형별 임시 항목 0건, 원고 승인과 명시적인 별도 배포 승인이 필요하다.
   - CI의 브라우저 검사는 로컬 미리보기 서버에서 수행한다. 배포 후 기본 사이트의 비로그인 접근 상태는 별도로 확인한다.
 - **접근과 검색 노출**은 따로 결정한다. T17의 Cloudflare Access 잠금은 첫 배포 당시의 준비 절차였다. 기본 사이트의 현재 목표는 비로그인 열람이며 `X-Robots-Tag: noindex`는 유지한다. 저장소만으로 현재 Access 규칙이나 다른 Worker의 공개 범위를 판단할 수 없다.
   - 과거 공개 준비 목록에 있는 계정 전체 Access 해제와 `noindex` 삭제는 배포 절차에 포함하지 않는다. 각각 별도 승인이 필요하다.
@@ -265,11 +265,11 @@ T01 환경: Node 24.19.0, pnpm 11.25.0, Astro 7.4.4, React 19.3.1. TypeScript는
 
 ### 어사인용 빌드 (T17-followup)
 
-`pnpm build:assign`은 Node 스크립트가 빌드 프로세스에 변형을 설정한다. 빌드할 때 `astro.config.mjs`와 `src/lib/content.ts`가 변형을 읽고, 알 수 없는 값은 실패한다. 연락처 `variants.assign`의 intro/email/links를 필드 단위로 덮어쓴 뒤 같은 화면·명령 데이터 생성기를 사용한다. 기본 site와 어사인 site는 Astro 설정의 `sites`가 원본이다.
+`pnpm build:assign`은 Node 스크립트가 빌드 프로세스에 변형을 설정한다. 알 수 없는 변형이면 실패한다. 연락처를 필드별로 덮어쓰고 개인 저장소 버튼을 제외한다. 내부 상세 링크는 유지한다. 소개를 교체했는데 변형의 `placeholder`가 없으면 임시 항목으로 센다. 소개를 상속하면 기본 표시를 따른다.
 
-빌드 뒤 `dist/_headers`의 `/*` 블록에 noindex를 보장하며 기본 빌드는 수정하지 않는다. `scripts/check-variant.mjs`가 기본 연락처(YAML은 Astro 설치의 기존 파서 사용)·기본 site에서 금지 값을 읽어 HTML/JS/JSON/XML/txt 전체와 noindex를 검사한다. 실패 시 로그에 금지 값은 남기지 않는다. 변형별 코드나 연락처를 브라우저에서 선택하지 않는다.
+어사인용은 빌드 뒤 `dist/_headers`의 `/*` 블록에 noindex를 보장한다. `scripts/check-variant.mjs`는 기본 이메일·프로필과 그 하위 저장소 경로·기본 사이트 호스트를 검사한다. SVG·CSS·라이선스 고지도 검사하며 제3자 출처 링크는 허용한다. 로그는 값 대신 위반 종류와 파일을 표시한다.
 
-Wrangler 4.156.0의 `unstable_readConfig`로 assets와 `workers_dev`·`preview_urls` 상속을 확인했다. `env.assign.name`은 `profile`로 명시한다. 기본 배포 뒤 어사인 빌드·배포가 같은 dist를 순서대로 쓰며 실제 배포는 main CI만 수행한다. 환경별 바인딩은 상속되지 않으므로 향후 T18에서는 별도 검토한다. 근거: https://developers.cloudflare.com/workers/wrangler/environments/
+Wrangler 4.156.0의 `unstable_readConfig`로 assets와 `workers_dev`·`preview_urls` 상속을 확인했다. `env.assign.name`은 `profile`로 명시한다. 기본 사이트만 main CI에서 배포한다. 환경별 바인딩은 상속되지 않으므로 향후 T18에서는 별도 검토한다. 근거: https://developers.cloudflare.com/workers/wrangler/environments/
 
 ## 3. 기술 결정 기록 (ADR 요약)
 
@@ -291,8 +291,9 @@ Wrangler 4.156.0의 `unstable_readConfig`로 assets와 `workers_dev`·`preview_u
 | A12 | SEO: 절대 URL은 `astro.config.mjs`의 `site` 한 곳에서 `src/lib/seo.ts`로 만든다(도메인 결정 전에는 임시 값 + 빌드 경고). sitemap·robots는 엔드포인트, 404는 ja·en 안내를 함께 보여주는 `dist/404.html` 하나, 파비콘·공유 이미지는 `scripts/brand/`에서 만들어 커밋 | 도메인을 정할 때(단계 8) 값 하나만 바꾸면 된다. hreflang 묶음을 `<head>`와 sitemap이 같은 함수로 만들어 어긋나지 않는다. 새 의존성·빌드 시간 증가 없음. Astro는 언어 폴더 아래 404를 `ja/404/index.html`로 출력해 언어별 `404.html`을 바로 만들 수 없다 | `@astrojs/sitemap`(새 의존성, 기능 비교 안 함), 언어별 404(빌드 후 파일 이동 필요, 단계 8에 재검토), 빌드 때 공유 이미지 생성(satori 등 새 의존성), 페이지별 공유 이미지(원고 반영 뒤 검토) | accepted (T13, §2 "SEO") |
 | A13 | E2E는 Playwright Test로 Chromium·WebKit·Firefox 3개 브라우저에서 기능·키보드·axe를 돌리고, 화면 회귀는 픽셀 캡처 대신 접근성 트리(`toMatchAriaSnapshot`)·레이아웃 값으로 본다. 페이지 목록은 sitemap, 문구는 `ui.ts`·`commands.json`에서 가져온다 | 지시서마다 손으로 하던 확인을 PR마다 자동으로. 원고 반영 뒤 같은 테스트로 다시 확인(접근성 트리 기준만 갱신). OS에 따라 달라지는 기준 이미지가 없어 Windows에서도 같은 기준을 쓴다. Public 저장소라 CI 시간 비용 없음 | 픽셀 캡처 비교(기준 이미지를 Linux에서만 만들 수 있어 Windows는 Docker 필요), Chromium만(WebKit·Firefox 이월 항목이 남음) | accepted (2026-10-31 사용자 결정, T15, §2 "테스트") |
 | A14 | Lighthouse 점수 기준은 `lighthouse` 13.6.0 CLI를 Playwright Test에서 회차마다 새 프로세스로 실행해 검사한다. sitemap에서 언어·종류마다 1페이지(10페이지) × 모바일·데스크톱 × 3회, 성능·CLS는 중앙값, 접근성·Best Practices·SEO는 3회 모두 100. Chromium은 Playwright 버전으로 고정, CI는 폼팩터별 작업 2개 | 손으로 재던 T11·T13·T14 기준을 PR마다 자동으로. E2E의 페이지 목록·미리보기 서버·보고서 흐름을 그대로 씀. 새 의존성 1개, `pnpm audit` 경고 증가 moderate 1건. 점수 요약을 CI 작업 요약에서 바로 봄 | `@lhci/cli` 0.15.1(Lighthouse 12.6.1 고정, `pnpm audit` 경고 7건(high 5) 증가), 보고서 공개 업로드(`temporary-public-storage`), Playwright로 연 브라우저에 Lighthouse를 붙이기(hover·pointer 실행 옵션이 섞임), runner에 설치된 Chrome(이미지 갱신 때 버전이 바뀜) | accepted (2026-11-01 사용자 결정, T16, §2 "테스트") |
-| A16 | 같은 원고를 기본·어사인 두 변형으로 빌드하며 연락처와 site만 교체한다. 어사인 Worker는 profile, noindex는 빌드에서 강제한다 | 기본 연락처 누출을 빌드 검사로 차단하고 새 의존성 없이 두 URL을 유지한다 | 화면에서 변형 분기, 별도 원고 복제 | accepted (T17-followup) |
 | A15 | 배포: main push에서 CI(`check`·`lighthouse`)가 통과하면 GitHub Actions `deploy` 작업이 lockfile에 고정한 `wrangler`로 `wrangler deploy`한다. 정적 자산만, 루트 301은 `_redirects`, 404는 `not_found_handling`, 응답 헤더는 `_headers`. Cloudflare 동작은 `wrangler dev` 위의 요청 테스트로 PR마다 확인하고, 공개 전에는 첫 배포 전부터 계정 단위 Cloudflare Access로 잠근다 | 배포가 반드시 E2E·Lighthouse를 거친다. 로컬 확인과 배포가 같은 `wrangler` 버전이다. 외부 action·연동 서비스를 늘리지 않는다. Cloudflare 비밀 값은 GitHub 환경에서 main 배포 단계만 받는다. 새 의존성 1개(`wrangler`), `pnpm audit` 변화 없음 | Workers Builds(Cloudflare가 push마다 따로 빌드한다. GitHub CI 통과를 배포 조건으로 거는 방법은 확인하지 않았다. Free 월 3,000분·동시 1개), `cloudflare/wrangler-action@v4`(공식 예시. 외부 action이 늘고 `wrangler` 버전을 따로 맞춰야 한다), 손으로 배포(CI를 건너뛰거나 잊을 수 있다), 첫 배포 뒤 Worker 단위 Access(몇 분 공개되는 틈) | accepted (2026-11-01 사용자 결정(잠금), T17, §2 "배포") |
+| A16 | 같은 원고를 기본·어사인 두 변형으로 빌드하며 연락처와 site만 교체한다. 어사인 Worker는 profile, noindex는 빌드에서 강제한다 | 기본 연락처 누출을 빌드 검사로 차단하고 새 의존성 없이 두 URL을 유지한다 | 화면에서 변형 분기, 별도 원고 복제 | superseded (A17) |
+| A17 | 어사인용은 개인 저장소 버튼도 제외한다. noindex와 경로별 누출 검사를 유지하고 첫 배포는 별도 승인까지 보류한다. | 개인 프로필로 이어지는 링크를 빼면서 제3자 라이선스는 보존한다. 신규 Worker의 접근 범위는 확인 전이다. | 호스트 전체 차단, 두 Worker 동시 배포 | accepted (T17 후속) |
 
 직접 의존성은 정확한 버전으로 통일하고, 간접 의존성은 lockfile로 고정한다. CI는 `pnpm install --frozen-lockfile`을 사용한다. pnpm 버전은 `packageManager`로 고정한다.
 

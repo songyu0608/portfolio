@@ -1,7 +1,7 @@
 // 프로젝트 카드. 카드 전체가 상세 페이지 링크다(docs/DESIGN.md §3 컨셉 2, §5 프로젝트 카드).
 // 마우스를 쓰면 기울고(src/scripts/card-tilt.ts, 카드를 data-tilt로 찾는다), 제목은 상세 h1과 같은
 // view-transition-name으로 이어진다. 틸트 스크립트는 카드를 쓰는 페이지 레이아웃(Home·Projects)이 넣는다.
-// 링크는 제목 안의 <a> 하나이고, ::after를 카드 전체로 늘려 어디를 눌러도 상세로 간다.
+// 제목 링크를 ::after로 늘리되, 표시 전용 기술 배지를 누르면 이동하지 않는다.
 // 카드 전체를 <a>로 감싸면 링크 이름이 카드 전문이 되어 길어지기 때문이다.
 // 정보는 모두 펼쳐 보인다(정보를 숨기는 효과 금지). 정보 순서는 期間 → 担当工程 → 役割 → 成果 → 技術.
 // compact는 Projects의 「その他」 카드로, 成果를 빼고 期間·役割 → 担当工程 → 技術 순서다.
@@ -11,19 +11,21 @@ import { cx } from '../lib/cx';
 import type { Project } from '../lib/content';
 import PhaseList from './PhaseList';
 import Phrases from './Phrases';
-import SkillTag from './SkillTag';
+import ProjectTech from './ProjectTech';
 import styles from './ProjectCard.module.css';
 
 interface Props {
   locale: Locale;
   project: Project;
   variant?: 'full' | 'compact';
+  heading?: 'h3' | 'h4';
 }
 
 export default function ProjectCard({
   locale,
   project,
   variant = 'full',
+  heading: Heading = 'h3',
 }: Props) {
   const text = ui[locale].project;
   const href = localizeProjectPath(locale, project.slug);
@@ -36,11 +38,11 @@ export default function ProjectCard({
       )}
       data-tilt
     >
-      <h3 style={{ viewTransitionName: `project-title-${project.slug}` }}>
+      <Heading style={{ viewTransitionName: `project-title-${project.slug}` }}>
         <a className={styles.link} href={href}>
           <Phrases text={project.title} />
         </a>
-      </h3>
+      </Heading>
       <p className={styles.summary}>{project.summary}</p>
       <dl className={styles.facts}>
         <div>
@@ -77,18 +79,11 @@ export default function ProjectCard({
             </div>
           </>
         )}
-        <div className={styles.wide}>
-          <dt>{text.tech}</dt>
-          <dd>
-            <ul className="tag-list">
-              {project.tech.map((name) => (
-                <li key={name}>
-                  <SkillTag locale={locale} name={name} />
-                </li>
-              ))}
-            </ul>
-          </dd>
-        </div>
+        <ProjectTech
+          locale={locale}
+          project={project}
+          className={styles.wide}
+        />
       </dl>
       <p className={styles.more} aria-hidden="true">
         {text.more} →

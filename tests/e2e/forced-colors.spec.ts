@@ -42,8 +42,8 @@ for (const theme of THEMES) {
   test.describe(`강제 색상 ${theme}`, () => {
     test.use({ forcedColors: 'active', colorScheme: theme });
 
-    for (const { path: pagePath } of pages) {
-      test(`주력 태그가 채워진다 ${pagePath}`, async ({ page }) => {
+    for (const { path: pagePath, kind } of pages) {
+      test(`사용 기술 태그가 구분된다 ${pagePath}`, async ({ page }) => {
         await page.goto(pagePath);
         await page.evaluate(() => document.fonts.ready.then(() => undefined));
         // 에뮬레이션이 켜졌는지 먼저 본다(엔진별 지원 확인, T15 메모).
@@ -53,13 +53,18 @@ for (const theme of THEMES) {
           ),
           'forced-colors 에뮬레이션',
         ).toBe(true);
-        const featured = await paintOf(
-          page,
-          page.locator('main .tag.tag--featured').first(),
-        );
         const normal = await paintOf(
           page,
           page.locator('main .tag:not(.tag--featured)').first(),
+        );
+        expect(normal.other, '일반 태그 글자와 경계').toBeGreaterThan(0.05);
+        if (kind === 'home') {
+          await expect(page.locator('main .tag--featured')).toHaveCount(0);
+          return;
+        }
+        const featured = await paintOf(
+          page,
+          page.locator('main .tag.tag--featured').first(),
         );
         expect(featured.dominant, '주력 태그와 일반 태그의 바탕').not.toBe(
           normal.dominant,

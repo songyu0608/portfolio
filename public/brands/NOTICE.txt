@@ -1,0 +1,78 @@
+Portfolio technology marks
+
+Python
+Source https://www.python.org/community/logos/
+Original https://s3.dualstack.us-east-2.amazonaws.com/pythondotorg-assets/media/files/python-logo-only.svg
+Policy https://www.python.org/psf/trademarks/
+Python and the Python logos are trademarks or registered trademarks of the Python Software Foundation.
+The original two-snake device identifies use of the Python programming language.
+
+Decorative interface icons for Chrome Extensions and HTML
+Google Material Icons 4.0.0, extension and code. These identify functions, not product brands.
+https://github.com/google/material-design-icons/blob/4.0.0/src/action/extension/materialicons/24px.svg
+https://github.com/google/material-design-icons/blob/4.0.0/src/action/code/materialicons/24px.svg
+Copyright Google LLC. Apache License 2.0. See Apache-LICENSE.txt in this directory.
+
+JavaScript
+https://github.com/simple-icons/simple-icons/blob/13.21.0/icons/javascript.svg
+JS community artwork by Christopher Williams. MIT. See JS-LICENSE.txt.
+https://github.com/voodootikigod/logo.js
+
+CSS
+https://github.com/simple-icons/simple-icons/blob/15.0.0/icons/css.svg
+Based on the CSS Next Community Group design, CC0 1.0.
+https://github.com/CSS-Next/logo.css
+
+Linux
+Original https://github.com/garrett/Tux/blob/ecd40de64250ea2b24c849e901c3297ad01e54f6/tux-bw.svg
+Terms https://github.com/garrett/Tux/blob/ecd40de64250ea2b24c849e901c3297ad01e54f6/README.md
+Tux was originally drawn by Larry Ewing using the GIMP, redrawn in vector by Garrett LeSage
+using Inkscape, and refined by IFo Hancroft. The vector is released under CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
+Linux is the registered trademark of Linus Torvalds in the U.S. and other countries.
+
+Profile links and GitHub technology badges
+GitHub and the Invertocat design are trademarks of GitHub, Inc.
+https://brand.github.com/foundations/logo
+The [in] logo is the property of LinkedIn Corporation.
+https://brand.linkedin.com/in-logo
+
+All marks identify the referenced technologies or profiles. No sponsorship or affiliation is implied.
+
+The JavaScript, CSS and PHP single-color files are from Simple Icons, CC0 1.0.
+https://github.com/simple-icons/simple-icons/tree/15.0.0
+
+PySpark decoration
+The generic outline-star.svg is independent artwork. It does not use an Apache project logo.
+
+Local design review only
+
+PHP
+https://github.com/simple-icons/simple-icons/blob/13.21.0/icons/php.svg
+https://www.php.net/download-logos.php
+Use of this single-color variant on a public site has not been verified.
+
+PostgreSQL (Slonik) and Claude (for Claude Code)
+https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/postgresql.svg
+https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/claude.svg
+Simple Icons 13.21.0, CC0 1.0 for the collection
+https://github.com/simple-icons/simple-icons/tree/13.21.0
+https://creativecommons.org/publicdomain/zero/1.0/
+https://www.postgresql.org/about/policies/trademarks/
+https://assets.claude.com/f7874b435aabdaee5f836e888b4439b9b56a934b.pdf
+Slonik is a trademark of the PostgreSQL Community Association of Canada.
+Claude and Claude Code are marks of Anthropic. Public display approval has not been established.
+
+Codex
+https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.90.0/icons/codex.svg
+LobeHub Icons 1.90.0, MIT license. See LobeHub-LICENSE.txt in this directory.
+https://github.com/lobehub/lobe-icons/blob/v1.90.0/LICENSE
+Codex is an OpenAI product. See https://openai.com/brand/
+
+IBM Bob
+The owner supplied a 102 x 87 reference PNG, retained unchanged.
+The transparent bob-color.svg redraw and earlier bob-face.svg silhouette are based on that reference.
+Neither is an official logo or an asset distributed by IBM. No public rights are assumed.
+
+Icon library licenses do not grant permission to use third-party trademarks.
+Confirm applicable brand permissions and image usage rights before publishing.

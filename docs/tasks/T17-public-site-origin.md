@@ -1,7 +1,9 @@
 # T17 후속 · 기본 사이트 주소와 배포 확인
 
 상태는 검토 중이다. 이 변경은 #57의 변형별 설정을 기준으로 한다.
-#57과 최신 main의 차이를 먼저 검토하고 통합한 뒤 이 변경만 다시 대조한다.
+기본 사이트 주소 변경은 #68에서 독립적으로 검토할 수 있다. #56의 결정을 반영한 #57에서도 같은 기본 주소를 쓴다.
+#67은 #57 위에서 검증한다. #57의 이력을 보존해 main에 통합한 뒤 #67의 기준을 main으로 바꾸고,
+그때의 main을 반영한 새 커밋으로 CI를 다시 확인한다. 기준 변경만으로 새 검사가 실행됐다고 판단하지 않는다.
 이 문서의 점검 절차는 배포나 접근 정책 변경을 승인하지 않는다.
 
 ## 기본 사이트의 공개 범위
@@ -18,6 +20,13 @@ HTTP 200과 `noindex`를 반환했다. 리디렉션은 따라가지 않았다.
 과거 공개 준비 목록의 잠금 해제와 검색 허용은 자동으로 실행할 절차가 아니다.
 기본 사이트의 접근 목표를 다른 Worker에 적용하지 않는다.
 
+### 어사인용 첫 배포 보류
+
+CI는 어사인용을 빌드하고 검사하지만 해당 Worker로 배포하지 않는다.
+소유자가 대상 호스트의 실제 Access 적용 범위, 허용 대상, 배포 권한을 확인해야 한다.
+두 변형의 임시 항목을 따로 확인하고 어사인용 소개를 포함해 원고 검토를 마친 뒤
+배포 단계를 추가하는 별도 변경과 명시적인 승인이 필요하다.
+
 ## 배포 전 검증
 
 1. 두 빌드는 같은 `dist/`를 사용한다. 다음 빌드가 이전 파일을 바꾸기 전에 아래 순서로 검사한다.
@@ -25,10 +34,11 @@ HTTP 200과 `noindex`를 반환했다. 리디렉션은 따라가지 않았다.
 3. 주소를 변경하면 설정과 독립 기대값을 각각 검토하고 공개 안내 링크도 확인한다. 접근 정책이나 검색 노출을 이 변경에 묶지 않는다.
 
 ```sh
+node --test scripts/variant.test.mjs
 pnpm build
-pnpm test --project=chromium tests/e2e/seo.chromium.spec.ts
+pnpm test --project=chromium tests/e2e/seo.chromium.spec.ts tests/e2e/assign.chromium.spec.ts
 pnpm build:assign
-SITE_VARIANT=assign pnpm test --project=chromium tests/e2e/seo.chromium.spec.ts
+SITE_VARIANT=assign pnpm test --project=chromium tests/e2e/seo.chromium.spec.ts tests/e2e/assign.chromium.spec.ts
 ```
 
 ## 승인된 배포 후 점검

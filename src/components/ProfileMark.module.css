@@ -1,0 +1,29 @@
+/* 원본 비율과 색을 유지한다. 출처와 사용 범위는 docs/tasks/T04-home-contact-actions.md. */
+.mark {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: var(--mark-light) center / contain no-repeat;
+}
+
+.linkedin {
+  /* 공식 PNG의 등록상표 기호까지 포함해 [in] 사각형이 약 17px이다. */
+  width: 20px;
+  --mark-light: url('/brands/LI-In-Bug.png');
+  --mark-dark: url('/brands/InBug-White.png');
+}
+
+.github {
+  --mark-light: url('/brands/GitHub_Invertocat_Black.svg');
+  --mark-dark: url('/brands/GitHub_Invertocat_White.svg');
+}
+
+:global(:root[data-theme='dark']) .mark {
+  background-image: var(--mark-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme])) .mark {
+    background-image: var(--mark-dark);
+  }
+}

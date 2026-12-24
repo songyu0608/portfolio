@@ -1,15 +1,31 @@
-// 금지 값의 원본은 콘텐츠와 Astro 설정이다. 새 의존성 없이 Astro의 YAML 파서를 사용한다.
+// Astro가 사용하는 YAML 파서를 같은 패키지 경로에서 찾는다(pnpm의 격리된 의존성).
 import { createRequire } from 'node:module';
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { sites } from '../astro.config.mjs';
-const require = createRequire(import.meta.url);
-const { parse } = require(
-  require.resolve('yaml', {
-    paths: [require.resolve('astro/package.json')],
-  }),
-);
+
+function readDefaultContact() {
+  const require = createRequire(import.meta.url);
+  let parse;
+  try {
+    ({ parse } = require(
+      require.resolve('yaml', {
+        paths: [require.resolve('astro/package.json')],
+      }),
+    ));
+  } catch {
+    throw new Error(
+      '[assign] Cannot load Astro’s YAML parser. Check the locked Astro dependency.',
+    );
+  }
+  return parse(
+    readFileSync(
+      new URL('../src/content/contact.yaml', import.meta.url),
+      'utf8',
+    ),
+  );
+}
 
 export function globalHeaders(text) {
   const lines = text.split(/\r?\n/);
@@ -21,33 +37,50 @@ export function globalHeaders(text) {
   return lines.slice(start + 1, end).join('\n');
 }
 
-export async function checkVariant() {
-  const contact = parse(
-    readFileSync(
-      new URL('../src/content/contact.yaml', import.meta.url),
-      'utf8',
-    ),
-  );
-  const forbidden = [
-    ...new Set([
-      contact.email.address,
-      ...contact.links.map((link) =>
-        new URL(link.url).hostname.replace(/^www\./, ''),
-      ),
-      new URL(sites.default).hostname,
-    ]),
+// 호스트가 같은 제3자 출처는 허용하고 프로필과 하위 저장소만 차단한다.
+function leakRules(contact) {
+  const email = contact.email.address.toLowerCase();
+  const host = new URL(sites.default).hostname;
+  const rules = [
+    { kind: 'email', matches: (body) => body.includes(email) },
+    { kind: 'default site', matches: (body) => body.includes(host) },
   ];
-  const root = new URL('../dist/', import.meta.url);
+  for (const link of contact.links ?? []) {
+    const url = new URL(link.url);
+    const path = url.pathname.replace(/\/+$/, '');
+    if (!path) throw new Error('[assign] Missing profile path');
+    const profile = url.hostname.replace(/^www\./, '') + path;
+    const pattern = new RegExp(
+      '(?:^|[^a-z0-9.-])(?:www\\.)?' +
+        RegExp.escape(profile) +
+        '(?![a-z0-9_.-])',
+      'i',
+    );
+    const kind = link.id === 'github' ? 'github link' : 'linkedin link';
+    rules.push({ kind, matches: (body) => pattern.test(body) });
+  }
+  return rules;
+}
+
+export function checkOutput(root, contact) {
+  const rules = leakRules(contact);
   const errors = [];
   function walk(dir) {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      const path = new URL(entry.name + (entry.isDirectory() ? '/' : ''), dir);
+      const path = new URL(
+        encodeURIComponent(entry.name) + (entry.isDirectory() ? '/' : ''),
+        dir,
+      );
       if (entry.isDirectory()) walk(path);
-      else if (/\.(?:html?|m?js|cjs|json|xml|txt)$/i.test(entry.name)) {
-        const body = readFileSync(path, 'utf8').toLowerCase();
-        for (const value of forbidden)
-          if (body.includes(value.toLowerCase()))
-            errors.push(`${fileURLToPath(path)}: forbidden value`);
+      else if (/\.(?:html?|m?js|cjs|json|xml|txt|svg|css)$/i.test(entry.name)) {
+        const body = readFileSync(path, 'utf8')
+          .toLowerCase()
+          .replaceAll('\\/', '/');
+        for (const { kind, matches } of rules)
+          if (matches(body))
+            errors.push(
+              path.href.slice(root.href.length) + ': forbidden ' + kind,
+            );
       }
     }
   }
@@ -59,11 +92,14 @@ export async function checkVariant() {
   )
     errors.push('dist/_headers: /* must contain X-Robots-Tag: noindex');
   if (errors.length)
-    throw new Error(`[assign] leak/header check failed\n${errors.join('\n')}`);
-  console.log(
-    '[assign] leak check passed (HTML/JS/JSON/XML/txt); /* noindex confirmed',
-  );
+    throw new Error('[assign] leak/header check failed\n' + errors.join('\n'));
 }
+
+export async function checkVariant() {
+  checkOutput(new URL('../dist/', import.meta.url), readDefaultContact());
+  console.log('[assign] leak check passed; /* noindex confirmed');
+}
+
 if (
   process.argv[1] &&
   resolve(process.argv[1]) === fileURLToPath(import.meta.url)
