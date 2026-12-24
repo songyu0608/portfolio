@@ -2,6 +2,7 @@
 // 규칙을 어기면 어긴 규칙을 모두 적은 오류를 던져 빌드를 멈춘다(docs/ARCHITECTURE.md §2 "콘텐츠 구조").
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { publicDir } from 'astro:config/server';
+import { contactIntroPlaceholder } from './contact-variant';
 import { CONTACT_LINKS, PHASES } from '../content.config';
 import type { CommandData } from '../components/interactive/commands';
 import {
@@ -423,7 +424,19 @@ async function loadContent() {
   }
 
   // 연락처: 언어 공통 1건. 메일 형식, 링크 URL(https, 서비스별 호스트), 서비스 중복
-  const contact = contactEntries[0]?.data;
+  const rawContact = contactEntries[0]?.data;
+  const variant = process.env.SITE_VARIANT ?? 'default';
+  if (variant !== 'default' && variant !== 'assign')
+    throw new Error(`[content] Unknown SITE_VARIANT: ${variant}`);
+  const override =
+    variant === 'assign' ? rawContact?.variants?.assign : undefined;
+  const contact = rawContact
+    ? {
+        ...rawContact,
+        ...override,
+        placeholder: contactIntroPlaceholder(rawContact.placeholder, override),
+      }
+    : undefined;
   if (contactEntries.length !== 1 || !contact) {
     errors.push(
       `연락처: contact.yaml이 1건이어야 한다: ${contactEntries.length}건`,

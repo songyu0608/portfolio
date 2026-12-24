@@ -16,6 +16,8 @@ interface Props {
 }
 
 export default function PersonalProjects({ locale, extension }: Props) {
+  // 정적 HTML에서만 선택하고 어사인용 카드에도 내부 상세 링크는 남긴다.
+  const showRepositories = process.env.SITE_VARIANT !== 'assign';
   const copy = translationExtension[locale];
   const cards = [
     {
@@ -54,22 +56,26 @@ export default function PersonalProjects({ locale, extension }: Props) {
                 ))}
               </ul>
               {install && <p className={styles.note}>{install}</p>}
-              <div className={styles.actions}>
-                <a
-                  className="button"
-                  href={'https://github.com/songyu0608/' + repo}
-                  aria-label={'GitHub · ' + title}
-                >
-                  <ProfileMark id="github" />
-                  GitHub<span aria-hidden="true">↗</span>
-                </a>
-                {detail && (
-                  <a className="button" href={detail}>
-                    {ui[locale].project.more}
-                    <span aria-hidden="true">→</span>
-                  </a>
-                )}
-              </div>
+              {(showRepositories || detail) && (
+                <div className={styles.actions}>
+                  {showRepositories && (
+                    <a
+                      className="button"
+                      href={'https://github.com/songyu0608/' + repo}
+                      aria-label={'GitHub · ' + title}
+                    >
+                      <ProfileMark id="github" />
+                      GitHub<span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                  {detail && (
+                    <a className="button" href={detail}>
+                      {ui[locale].project.more}
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  )}
+                </div>
+              )}
             </article>
           </li>
         ),
