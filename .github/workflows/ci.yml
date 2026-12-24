@@ -43,10 +43,13 @@ jobs:
         run: node --test scripts/variant.test.mjs
       - name: Assign variant build and leak check
         run: pnpm build:assign
-      - name: Assign screenshots and empty links
+      - name: Assign SEO, repository links and contact checks
         env:
           SITE_VARIANT: assign
-        run: pnpm test --project=chromium tests/e2e/assign.chromium.spec.ts
+        run: >-
+          pnpm test --project=chromium
+          tests/e2e/seo.chromium.spec.ts
+          tests/e2e/assign.chromium.spec.ts
       - name: Upload Playwright report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4

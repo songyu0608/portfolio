@@ -119,7 +119,7 @@ Workers 함수는 T18부터 추가한다. T17까지는 정적 자산만 배포�
 ### SEO (T13 결정)
 
 - **사이트 주소**는 `astro.config.mjs`에서 `SITE_VARIANT`로 고른다. 기본값은 `default`이며 `https://portfolio.songyu0608.workers.dev`를 쓴다. canonical·hreflang·OG·sitemap·robots는 `src/lib/seo.ts`에서 Astro의 site를 기준으로 만든다.
-- **주소 검증**은 설정 단계에서 한다. HTTPS origin 형식이 아니거나 `.example` 예약 도메인이면 실패한다. 주소를 옮길 때는 공개 링크와 테스트의 독립 기대값도 함께 검토한다.
+- **주소 검증**은 설정 단계에서 한다. HTTPS origin 형식이 아니거나 `.example` 예약 도메인이면 실패한다. `tests/e2e/seo.chromium.spec.ts`는 변형마다 설정과 독립된 주소로 확인한다. 주소를 옮길 때는 공개 링크와 테스트의 기대값도 함께 검토한다.
 - **`<head>`** (`BaseLayout.astro`): `charset` → `viewport` → `<title>` → `description` → 글꼴 preload → 테마 첫 적용 인라인 스크립트 → SEO 태그 순서다. 첫 렌더에 필요한 것을 앞에 둔다.
 
   | 태그 | 값 |
@@ -213,7 +213,7 @@ Workers 함수는 T18부터 추가한다. T17까지는 정적 자산만 배포�
 - **CI 배포**: `.github/workflows/ci.yml`의 `deploy` 작업
   - main push에서만 돈다. `check`·`lighthouse`가 모두 통과해야 시작한다(`needs`). PR에서는 건너뛴다.
   - `environment: production`(GitHub 환경, 배포 브랜치 main만)의 비밀 값을 배포 단계의 `env`로만 준다(§4).
-  - `check`에서 기본 빌드 검사가 끝난 뒤 같은 `dist/`에 어사인용을 다시 빌드해 누출과 화면을 검사한다. Lighthouse는 기본 사이트를 따로 빌드한다. `deploy`는 기본 사이트만 다시 빌드해 배포한다. 검증한 파일과 배포 파일의 바이트 단위 일치까지 보장하지 않는다.
+  - `check`에서 기본 빌드 검사가 끝난 뒤 같은 `dist/`에 어사인용을 다시 빌드해 누출·화면과 SEO를 검사한다. 두 변형의 검증 순서와 배포 후 확인 항목은 [T17 후속 점검](tasks/T17-public-site-origin.md)을 따른다. Lighthouse는 기본 사이트를 따로 빌드한다. `deploy`는 기본 사이트만 다시 빌드해 배포한다. 검증한 파일과 배포 파일의 바이트 단위 일치까지 보장하지 않는다.
   - 어사인용 Worker의 Access 적용 범위와 권한은 미확인이다. CI에 어사인용 배포 명령을 두지 않는다. 첫 배포에는 접근 제한과 권한 확인, 변형별 임시 항목 0건, 원고 승인과 명시적인 별도 배포 승인이 필요하다.
   - CI의 브라우저 검사는 로컬 미리보기 서버에서 수행한다. 배포 후 기본 사이트의 비로그인 접근 상태는 별도로 확인한다.
 - **접근과 검색 노출**은 따로 결정한다. T17의 Cloudflare Access 잠금은 첫 배포 당시의 준비 절차였다. 기본 사이트의 현재 목표는 비로그인 열람이며 `X-Robots-Tag: noindex`는 유지한다. 저장소만으로 현재 Access 규칙이나 다른 Worker의 공개 범위를 판단할 수 없다.
