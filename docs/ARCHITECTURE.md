@@ -267,7 +267,7 @@ T01 환경: Node 24.19.0, pnpm 11.25.0, Astro 7.4.4, React 19.3.1. TypeScript는
 
 `pnpm build:assign`은 Node 스크립트가 빌드 프로세스에 변형을 설정한다. 알 수 없는 변형이면 실패한다. 연락처를 필드별로 덮어쓰고 개인 저장소 버튼을 제외한다. 내부 상세 링크는 유지한다. 소개를 교체했는데 변형의 `placeholder`가 없으면 임시 항목으로 센다. 소개를 상속하면 기본 표시를 따른다.
 
-어사인용은 빌드 뒤 `dist/_headers`의 `/*` 블록에 noindex를 보장한다. `scripts/check-variant.mjs`는 기본 이메일·프로필과 그 하위 저장소 경로·기본 사이트 호스트를 검사한다. SVG·CSS·라이선스 고지도 검사하며 제3자 출처 링크는 허용한다. 로그는 값 대신 위반 종류와 파일을 표시한다.
+어사인용은 별도 메일과 빈 연락처 링크 배열을 명시하며, 빌드 뒤 `dist/_headers`의 `/*` 블록에 noindex를 보장한다. `pnpm build`와 `pnpm build:assign` 모두 `scripts/check-variant.mjs`로 다른 변형의 메일과 호스트가 HTML 메타데이터·JSON·sitemap 등 출력에 섞이지 않았는지 검사한다. 어사인용은 기본 프로필과 하위 저장소 경로도 금지하고 명령 데이터의 연락처 링크가 비었는지 검사한다. SVG·CSS·라이선스 고지도 검사하며 제3자 출처 링크는 허용한다. 로그는 값 대신 위반 종류와 파일을 표시한다.
 
 Wrangler 4.156.0의 `unstable_readConfig`로 assets와 `workers_dev`·`preview_urls` 상속을 확인했다. `env.assign.name`은 `profile`로 명시한다. 기본 사이트만 main CI에서 배포한다. 환경별 바인딩은 상속되지 않으므로 향후 T18에서는 별도 검토한다. 근거: https://developers.cloudflare.com/workers/wrangler/environments/
 

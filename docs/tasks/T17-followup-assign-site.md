@@ -35,7 +35,7 @@
 
 ### 연락처 데이터
 
-- `variants.assign`은 `intro`·`placeholder`·`email`·`links`를 선택적으로 덮어쓴다. 소개를 덮어쓰고 표시가 없으면 임시 항목으로 센다. 소개를 상속하면 기본 표시를 유지한다.
+- `variants.assign`에는 별도 `email`과 빈 `links: []`를 명시한다. 기본 연락처를 상속하지 않는다. `intro`·`placeholder`는 선택 사항이다. 소개를 덮어쓰고 표시가 없으면 임시 항목으로 센다. 소개를 상속하면 기본 표시를 유지한다.
 - 어사인용 값:
   - `email.address`: `choi.s@ubicomo-hd.com`, `placeholder: false`
   - `links: []` (GitHub·LinkedIn 모두 없음. 링크가 0개일 때 Contact 페이지·푸터·터미널 `contact` 명령에서 빈 목록·빈 제목이 남지 않아야 한다)
@@ -58,10 +58,8 @@
 
 ### 누출 검사
 
-- `scripts/check-variant.mjs`가 HTML·JS·JSON·XML·텍스트·SVG·CSS에서 아래 값을 찾으면 실패한다. 로그에는 파일과 위반 종류만 남긴다. 라이선스 고지를 건너뛰거나 삭제하지 않는다.
-  - 기본 변형의 메일 주소
-  - 기본 프로필과 하위 저장소 URL. 호스트 전체를 금지하지 않으므로 다른 계정과 제3자 라이선스 출처는 허용한다. 어사인용 프로젝트 카드에서 개인 저장소 버튼만 빼고 상세 페이지 링크는 유지한다.
-  - 기본 변형 `site`의 호스트
+- `pnpm build`와 `pnpm build:assign` 모두 `scripts/check-variant.mjs`로 HTML(메타데이터 포함)·JS·JSON·XML·텍스트·SVG·CSS를 검사한다. 다른 변형의 메일 주소나 사이트 호스트가 있으면 실패한다. 로그에는 파일과 위반 종류만 남긴다.
+- 어사인용은 기본 프로필과 하위 저장소 URL도 차단하고 `commands.json`의 연락처 링크가 비어 있는지 확인한다. 제3자 라이선스 출처는 허용하며 고지를 건너뛰거나 삭제하지 않는다. 프로젝트 카드에서 개인 저장소 버튼만 빼고 상세 페이지 링크는 유지한다.
 - `pnpm build:assign` = `SITE_VARIANT=assign`으로 빌드 + 누출 검사. Windows에서도 돌도록 환경 변수 설정은 셸 문법에 기대지 않는다(예: Node 스크립트에서 설정, 새 의존성 없이).
 
 ### 배포

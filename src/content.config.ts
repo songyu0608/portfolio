@@ -217,18 +217,15 @@ const contact = defineCollection({
   loader: glob({ pattern: 'contact.yaml', base: './src/content' }),
   schema: z.strictObject({
     ...contactFields,
-    variants: z
-      .strictObject({
-        assign: z
-          .strictObject({
-            intro: contactFields.intro.optional(),
-            placeholder: contactFields.placeholder.optional(),
-            email: contactFields.email.optional(),
-            links: contactFields.links.unwrap().optional(),
-          })
-          .optional(),
-      })
-      .optional(),
+    variants: z.strictObject({
+      assign: z.strictObject({
+        intro: contactFields.intro.optional(),
+        placeholder: contactFields.placeholder.optional(),
+        // 기본 연락처를 상속하거나 다른 계정 링크를 추가할 수 없다.
+        email: contactFields.email,
+        links: z.tuple([]),
+      }),
+    }),
   }),
 });
 

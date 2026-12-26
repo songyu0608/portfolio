@@ -21,4 +21,4 @@ if (!/^\s*X-Robots-Tag:\s*noindex\s*$/im.test(globalHeaders(headers))) {
   else headers += '\n/*\n  X-Robots-Tag: noindex\n';
   writeFileSync(path, headers);
 }
-await checkVariant();
+checkVariant('assign');

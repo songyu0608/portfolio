@@ -166,7 +166,7 @@ function contactUrlProblem(id: ContactLinkId, url: string): string | undefined {
   }
   const hosts = CONTACT_HOSTS[id];
   if (!hosts.includes(host)) {
-    return `호스트가 ${hosts.join(' 또는 ')}여야 한다: ${host}`;
+    return `호스트가 ${hosts.join(' 또는 ')}여야 한다`;
   }
   return undefined;
 }
@@ -429,7 +429,7 @@ async function loadContent() {
   if (variant !== 'default' && variant !== 'assign')
     throw new Error(`[content] Unknown SITE_VARIANT: ${variant}`);
   const override =
-    variant === 'assign' ? rawContact?.variants?.assign : undefined;
+    variant === 'assign' ? rawContact?.variants.assign : undefined;
   const contact = rawContact
     ? {
         ...rawContact,
@@ -444,7 +444,7 @@ async function loadContent() {
   } else {
     if (!EMAIL_PATTERN.test(contact.email.address)) {
       errors.push(
-        `연락처: email.address 형식이 잘못됐다(\`@\` 하나, 앞뒤가 비어 있지 않고 도메인에 \`.\`, 공백 없음): ${contact.email.address}`,
+        '연락처: email.address 형식이 잘못됐다(`@` 하나, 앞뒤가 비어 있지 않고 도메인에 `.`, 공백 없음)',
       );
     }
     for (const link of contact.links) {
