@@ -38,6 +38,18 @@
             - paragraph: 経営分析基盤のETL改修
             - paragraph: 経営分析基盤のETL改修で、既存ジョブの調査、集計ロジックの改修、SQLによる結果の検証を担当しました。
             - paragraph: Python / PySpark / SQL / AWS Glue / Amazon Aurora / Amazon Redshift / GitHub
+    - region "仕事の進め方":
+        - heading "仕事の進め方" [level=2]
+        - list:
+            - listitem:
+                - heading "調べてから作る" [level=3]
+                - paragraph: 仕様書と既存コードを照合し、確認が必要な条件と改修対象を整理してから手を動かします。
+            - listitem:
+                - heading "AIの提案は照合する" [level=3]
+                - paragraph: Claude CodeやCodexが生成したコードは既存ジョブの実装例と突き合わせ、必要な機能と変更範囲を自分で確かめます。依頼範囲外の提案は、着手前に必要性を確認します。
+            - listitem:
+                - heading "数字で確かめる" [level=3]
+                - paragraph: サンプルデータで集計結果が期待値と一致するか、修正前と同じ条件で測り直して確認します。
     - region "使用技術":
         - heading "使用技術" [level=2]
         - paragraph: 実務と個人開発で使ってきた技術です。

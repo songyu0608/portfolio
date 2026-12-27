@@ -5,7 +5,7 @@
 | 단계 | 8 |
 | 선행 작업 | T21 |
 | 담당 | codex |
-| 상태 | review |
+| 상태 | done |
 | 브랜치 | `codex/T22-mobile-copy-reflow` |
 
 ## 목표

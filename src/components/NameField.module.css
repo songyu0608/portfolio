@@ -1,0 +1,32 @@
+/* Home 맨 위 점 이름(T23, docs/DESIGN.md §5). 점 색은 스크립트가 이 상자의 color(text)와 --color-accent를
+   읽는다. 이름(「choi seonggyu」 약 6.46em)이 화면 폭(양옆 여백 제외) 안에 한 줄로 들어오게 상한을 둔다.
+   글자 간격을 넓히는 사용자 설정(WCAG 1.4.12)에서는 단어 사이에서 줄을 바꾸고, 점도 바뀐 자리에 그린다. */
+.field {
+  position: relative;
+  color: var(--color-text);
+  font-size: min(
+    clamp(3rem, 1rem + 6.5vw, 7.5rem),
+    (100vw - 2 * var(--space-4)) / 6.6
+  );
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  user-select: none;
+}
+
+.text {
+  display: block;
+}
+
+.field[data-ready] .text {
+  visibility: hidden;
+}
+
+/* 커서로 흩어진 점이 잘리지 않게 글자 상자보다 조금 넓게 그린다(Home 바깥 상자가 가로 넘침을 자름). */
+.canvas {
+  position: absolute;
+  inset: -0.3em;
+  width: calc(100% + 0.6em);
+  height: calc(100% + 0.6em);
+  pointer-events: none;
+}
