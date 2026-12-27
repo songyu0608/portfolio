@@ -82,7 +82,12 @@
 
 .motto {
   margin-top: var(--space-6);
-  font-size: clamp(3.5rem, 1rem + 13vw, 12.5rem);
+  /* 가장 긴 줄(「VERIFY.」 약 3.55em)이 글자를 키워도 화면 폭(양옆 여백 제외) 안에 들어오게 상한을 둔다.
+     기본 글꼴(16px)에서는 앞의 clamp 값이 항상 더 작아 영향이 없다. */
+  font-size: min(
+    clamp(3.5rem, 1rem + 13vw, 12.5rem),
+    (100vw - 2 * var(--space-4)) / 3.7
+  );
   font-weight: 700;
   letter-spacing: -0.065em;
   line-height: 0.86;
@@ -217,8 +222,9 @@
   font-size: var(--font-size-label);
 }
 
-/* 기술 띠: 같은 목록 2개를 이어 왼쪽으로 흘린다. 두 번째는 aria-hidden. reduced-motion에서는 멈추고
-   첫 목록만 여러 줄로 보인다. */
+/* 기술 띠(docs/DESIGN.md §5). 기본(JS 없음·reduced-motion·일시정지)은 첫 목록만 여러 줄로 펼쳐 보이고
+   기술명도 폭에 맞춰 줄을 바꾼다. 일시정지 버튼을 연결한 뒤 src/scripts/marquee.ts가 data-animate="true"를
+   붙였을 때만, 모션을 허용한 환경에서 같은 목록 2개(두 번째는 aria-hidden)를 이어 왼쪽으로 흘린다. */
 
 .stack {
   overflow: hidden;
@@ -229,17 +235,6 @@
 
 .stack .head {
   margin-bottom: var(--space-6);
-}
-
-.marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 48s linear infinite;
-}
-
-.marquee:hover,
-.marquee[data-paused='true'] {
-  animation-play-state: paused;
 }
 
 .pause {
@@ -276,16 +271,27 @@
 
 .track {
   display: flex;
-  gap: var(--space-12);
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-8);
   margin: 0;
-  padding: 0 var(--space-12) 0 0;
+  padding: 0 max(var(--space-4), (100% - var(--content-max)) / 2);
   list-style: none;
+}
+
+.track > li {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.marquee > .track:last-child {
+  display: none;
 }
 
 .track :global(.tag) {
   --mark-width: 1.5rem;
   --mark-height: 1.5rem;
 
+  max-width: 100%;
   gap: var(--space-3);
   min-height: 2.75rem;
   padding: 0;
@@ -295,11 +301,42 @@
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .track :global(.tag) > [aria-hidden='true'] {
   color: var(--color-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee[data-animate='true'] {
+    display: flex;
+    width: max-content;
+    animation: marquee 48s linear infinite;
+  }
+
+  .marquee[data-animate='true']:hover {
+    animation-play-state: paused;
+  }
+
+  .marquee[data-animate='true'] > .track {
+    flex-wrap: nowrap;
+    gap: var(--space-12);
+    padding: 0 var(--space-12) 0 0;
+  }
+
+  .marquee[data-animate='true'] > .track:last-child {
+    display: flex;
+  }
+
+  .marquee[data-animate='true'] > .track > li {
+    max-width: none;
+  }
+
+  .marquee[data-animate='true'] :global(.tag) {
+    max-width: none;
+    white-space: nowrap;
+  }
 }
 
 @keyframes marquee {
@@ -509,6 +546,19 @@
   display: none;
 }
 
+.copyArea {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-3);
+}
+
+/* 복사 결과(보이는 role="status", 2초 뒤 비움). 버튼 문구는 그대로 둔다(WCAG 2.5.3). */
+.copyStatus {
+  color: var(--color-band-muted);
+  font-size: var(--font-size-small);
+}
+
 .copyIcon {
   flex: none;
   fill: none;
@@ -572,27 +622,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cursor,
-  .marquee {
+  .cursor {
     animation: none;
   }
 
   .pause {
     display: none;
-  }
-
-  .marquee {
-    width: auto;
-  }
-
-  .marquee > .track:last-child {
-    display: none;
-  }
-
-  .track {
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-8);
-    padding-inline: max(var(--space-4), (100% - var(--content-max)) / 2);
   }
 
   .arrow {

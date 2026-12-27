@@ -1,4 +1,4 @@
-// 2-8 reduced-motion(T15, docs/DESIGN.md §3 공통 구현 규칙). 장식 효과 5개가 reduce에서 꺼지는지 본다.
+// 2-8 reduced-motion(T15, docs/DESIGN.md §3 공통 구현 규칙). 장식 효과(T21 기술 띠 포함)가 reduce에서 꺼지는지 본다.
 // 같은 검사를 no-preference로도 돌려 그 조건에서는 효과가 실제로 동작함을 확인한다(빈 검사 방지).
 // cross-document View Transitions·scroll-driven animation을 지원하는 Chromium에서만 돌린다.
 import { expect, test, type Page } from '@playwright/test';
@@ -69,6 +69,48 @@ for (const mode of ['reduce', 'no-preference'] as const) {
       await expect(
         page.locator('[data-decode] > span > span').first(),
       ).toHaveCSS('display', 'inline');
+    });
+
+    test(`Home 기술 띠가 ${on ? '흐르고 버튼으로 멈춘다' : '흐르지 않는다'}`, async ({
+      page,
+    }) => {
+      await page.goto(pageOf('home').path, { waitUntil: 'networkidle' });
+      const marquee = page.locator('[data-marquee]');
+      const pause = page.locator('[data-marquee-toggle]');
+      const copies = marquee.locator(':scope > ul');
+      const running = async () =>
+        (await animationNames(page)).some((name) => name.includes('marquee'));
+      // 스크립트가 버튼을 연결한 뒤에만 흐름을 켠다.
+      await expect(marquee).toHaveAttribute('data-animate', 'true');
+      expect(await running()).toBe(on);
+      if (!on) {
+        await expect(pause).toBeHidden();
+        await expect(copies.nth(1)).toBeHidden();
+        return;
+      }
+      await expect(pause).toBeVisible();
+      await expect(copies.nth(1)).toBeVisible();
+      await pause.click();
+      await expect(pause).toHaveAttribute('aria-pressed', 'true');
+      expect(await running()).toBe(false);
+      // 멈추면 전체 목록을 펼친다.
+      await expect(copies.nth(1)).toBeHidden();
+      await pause.click();
+      await expect(pause).toHaveAttribute('aria-pressed', 'false');
+      expect(await running()).toBe(true);
+    });
+
+    test.describe('JS 없음', () => {
+      test.use({ javaScriptEnabled: false });
+
+      test('Home 기술 띠가 흐르지 않는다', async ({ page }) => {
+        await page.goto(pageOf('home').path);
+        const marquee = page.locator('[data-marquee]');
+        await expect(marquee).not.toHaveAttribute('data-animate', /.*/);
+        await expect(marquee).toHaveCSS('animation-name', 'none');
+        await expect(page.locator('[data-marquee-toggle]')).toBeHidden();
+        await expect(marquee.locator(':scope > ul').nth(1)).toBeHidden();
+      });
     });
 
     test(`프로젝트 카드 틸트가 ${on ? '동작한다' : '꺼진다'}`, async ({

@@ -46,7 +46,8 @@ Home을 큰 표어, 번호를 붙인 섹션, 숫자 띠, 어두운 연락 띠로
 - `src/styles/tokens.css`(띠 색 토큰)
 - `public/brands/*`
 - `tests/e2e/**`
-- `docs/PLAN.md`, `docs/DESIGN.md`, 이 파일
+- `src/scripts/copy-button.ts`, `src/components/pages/ContactPage.tsx`, `src/components/pages/ContactPage.module.css`(리뷰 반영: 복사 결과 표시)
+- `docs/PLAN.md`, `docs/DESIGN.md`, `docs/ARCHITECTURE.md`(스크립트 data 속성 목록), 이 파일
 
 ## 완료 조건
 
@@ -69,4 +70,5 @@ pnpm lighthouse
 ## 메모
 
 - 표어 「BUILD. / WITH AI / VERIFY.」(AI와 함께 만들고, 결과를 직접 검증한다)는 2026-12-27 choi가 Claude 후보 5개 중에서 골랐다(처음 안은 「READ. / BUILD / VERIFY.」). AI를 넣은 시스템 개발로 읽히는 말(AI SYSTEMS, LLM 등)은 경력과 맞지 않아 피했다.
-- 기술 띠는 같은 목록 2개를 이어 흘리고, 두 번째 목록은 `aria-hidden`이다. reduced-motion에서는 멈추고 첫 목록만 여러 줄로 보인다. 마우스를 올리면 멈춘다.
+- 기술 띠는 같은 목록 2개를 이어 흘리고, 두 번째 목록은 `aria-hidden`이다. 기본(JS 없음·reduced-motion·일시정지)은 멈춘 채 첫 목록만 여러 줄로 펼치고, 일시정지 버튼을 연결한 뒤에만 흐름을 켠다. 마우스를 올리면 잠시 멈춘다.
+- 리뷰 반영(2026-12-27, PR #70 코멘트): ① 글자 확대 + 모션 감소에서 기술명이 잘리던 것 → 펼친 목록은 폭 안에서 줄바꿈 ② JS가 꺼져도 띠가 흐르던 것 → 위의 기본 정지 ③ 메일 복사 뒤 버튼 문구와 접근 가능한 이름이 어긋나던 것(Contact에도 있던 문제) → 버튼 문구는 그대로 두고 결과를 옆의 보이는 `role="status"`에 쓴다(`copy-button.ts`·`ContactPage.tsx`는 이 지시서 범위 밖이지만 같은 스크립트라 함께 고침).

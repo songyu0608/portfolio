@@ -2,7 +2,7 @@
 // 배치 규칙은 docs/DESIGN.md §5. 콘텐츠 값은 Home 레이아웃(src/layouts/HomeLayout.astro)이 조회해 넘기고,
 // UI 문구는 src/i18n/ui.ts에서 가져온다.
 // 한 줄 소개의 디코딩(src/scripts/hero-decode.ts)은 data-decode로, 메일 복사(src/scripts/copy-button.ts)는
-// data-copy·data-copy-text·data-copy-status로 대상을 찾는다.
+// data-copy·data-copy-status로 대상을 찾는다.
 import type { ReactNode } from 'react';
 import {
   localizePath,
@@ -214,7 +214,7 @@ export default function HomePage({
             title={text.skills.title}
             intro={text.skills.intro}
           />
-          {/* JS가 없으면 hidden 그대로 둔다(src/scripts/marquee.ts가 켬). reduced-motion에서는 CSS로 숨긴다. */}
+          {/* JS가 없으면 hidden 그대로 두고 띠도 흐르지 않는다(src/scripts/marquee.ts가 둘 다 켬). reduced-motion에서는 CSS로 숨긴다. */}
           <button
             type="button"
             className={styles.pause}
@@ -337,31 +337,36 @@ export default function HomePage({
                   </a>
                   {contact.email.placeholder && contactText.placeholder}
                 </p>
-                {/* JS가 없거나 클립보드를 쓸 수 없으면 hidden 그대로 둔다(스크립트가 켬). */}
-                <button
-                  type="button"
-                  className={styles.copy}
-                  hidden
-                  aria-label={contactText.copy.name}
-                  data-copy={contact.email.address}
-                  data-label={contactText.copy.label}
-                  data-done={contactText.copy.done}
-                  data-failed={contactText.copy.failed}
-                >
-                  <svg
-                    className={styles.copyIcon}
-                    viewBox="0 0 24 24"
-                    width="14"
-                    height="14"
-                    aria-hidden="true"
-                    focusable="false"
+                <div className={styles.copyArea}>
+                  {/* JS가 없거나 클립보드를 쓸 수 없으면 hidden 그대로 둔다(스크립트가 켬). */}
+                  <button
+                    type="button"
+                    className={styles.copy}
+                    hidden
+                    aria-label={contactText.copy.name}
+                    data-copy={contact.email.address}
+                    data-done={contactText.copy.done}
+                    data-failed={contactText.copy.failed}
                   >
-                    <rect x="9" y="9" width="12" height="12" rx="2"></rect>
-                    <path d="M5 15V5a2 2 0 0 1 2-2h10"></path>
-                  </svg>
-                  <span data-copy-text>{contactText.copy.label}</span>
-                </button>
-                <span className="sr-only" role="status" data-copy-status></span>
+                    <svg
+                      className={styles.copyIcon}
+                      viewBox="0 0 24 24"
+                      width="14"
+                      height="14"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <rect x="9" y="9" width="12" height="12" rx="2"></rect>
+                      <path d="M5 15V5a2 2 0 0 1 2-2h10"></path>
+                    </svg>
+                    {contactText.copy.label}
+                  </button>
+                  <span
+                    className={styles.copyStatus}
+                    role="status"
+                    data-copy-status
+                  ></span>
+                </div>
               </div>
             </div>
             <div className={styles.contactBlock}>

@@ -74,6 +74,19 @@
   display: none;
 }
 
+.copyArea {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+
+/* 복사 결과(보이는 role="status", 2초 뒤 비움). 버튼 문구는 그대로 둔다(WCAG 2.5.3). */
+.copyStatus {
+  color: var(--color-text);
+  font-size: var(--font-size-small);
+}
+
 .copy:hover {
   background: var(--color-background);
 }
