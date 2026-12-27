@@ -5,7 +5,7 @@
 | 단계 | 8 |
 | 선행 작업 | T21 |
 | 담당 | claude |
-| 상태 | in-progress |
+| 상태 | done |
 | 브랜치 | `claude/project-thread-qllm5m` (실행 환경이 강제한 이름. PR 제목에 T23) |
 
 ## 목표
@@ -49,14 +49,14 @@ Home 첫 화면에 움직임 있는 요소 두 가지(점으로 그린 로마자
 
 ## 완료 조건
 
-- [ ] 표어의 글자 크기·줄 높이·자간이 T21과 같다(효과는 transform만 쓴다)
-- [ ] 점 이름이 라이트·다크 모두 토큰 색으로 그려지고, 테마를 바꾸면 다시 칠해진다
-- [ ] `prefers-reduced-motion: reduce`에서 등장·커서 반응·스크롤 밀기가 모두 꺼진다. JS가 없으면 이름이 글자로 보인다
-- [ ] 320px~1440px에서 가로 스크롤이 생기지 않는다
-- [ ] 375×667px에서 첫 화면에 표어와 이름(h1)이 들어온다(`docs/DESIGN.md` §5)
-- [ ] `pnpm lint`·`pnpm check`·`pnpm build`·`pnpm test`(Chromium)·`pnpm lighthouse` 통과
-- [ ] CI 통과
-- [ ] `docs/PLAN.md`의 진행 상태와 작업 지시서 표 갱신
+- [x] 표어의 글자 크기·줄 높이·자간이 T21과 같다(효과는 transform만 쓴다)
+- [x] 점 이름이 라이트·다크 모두 토큰 색으로 그려지고, 테마를 바꾸면 다시 칠해진다
+- [x] `prefers-reduced-motion: reduce`에서 등장·커서 반응·스크롤 밀기가 모두 꺼진다. JS가 없으면 이름이 글자로 보인다
+- [x] 320px~1440px에서 가로 스크롤이 생기지 않는다
+- [x] 375×667px에서 첫 화면에 표어와 이름(h1)이 들어온다(`docs/DESIGN.md` §5)
+- [x] `pnpm lint`·`pnpm check`·`pnpm build`·`pnpm test`(Chromium)·`pnpm lighthouse` 통과
+- [x] CI 통과
+- [x] `docs/PLAN.md`의 진행 상태와 작업 지시서 표 갱신
 
 ## 확인 방법
 
