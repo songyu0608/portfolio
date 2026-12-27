@@ -1,6 +1,6 @@
 // Contact: 페이지 머리 → 연락 수단 목록. 배치 규칙은 docs/DESIGN.md §8.
 // 연락처 값은 Contact 레이아웃(src/layouts/ContactLayout.astro)이 조회해 넘기고, UI 문구는 src/i18n/ui.ts에서 가져온다.
-// 메일 복사 버튼은 src/scripts/copy-button.ts가 data-copy·data-copy-status로 찾는다.
+// 메일 복사 버튼은 src/scripts/copy-button.ts가 data-copy·data-copy-area·data-copy-status로 찾는다.
 // 연락 폼은 단계 8에서 이 목록 아래에 섹션으로 더한다(docs/PLAN.md §4).
 import { ui, type Locale } from '../../i18n/ui';
 import { cx } from '../../lib/cx';
@@ -36,7 +36,7 @@ export default function ContactPage({ locale, intro, email, links }: Props) {
                 <span className={styles.placeholder}>{text.placeholder}</span>
               )}
             </p>
-            <div className={styles.copyArea}>
+            <div className={styles.copyArea} data-copy-area>
               {/*
                 JS가 없거나 클립보드를 쓸 수 없으면 hidden 그대로 둔다(스크립트가 켬).
                 상태(data-state)에 따라 아이콘이 바뀌고, 결과는 옆의 보이는 role="status" 영역에 쓴다.

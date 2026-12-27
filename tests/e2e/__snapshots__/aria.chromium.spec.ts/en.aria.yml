@@ -222,11 +222,11 @@
         - heading "For job or project inquiries, email me." [level=2]
         - paragraph: For job opportunities or project inquiries, please contact me by email.
         - paragraph: DIRECT
+        - status
         - paragraph:
             - link "songyu0608@gmail.com":
                 - /url: mailto:songyu0608@gmail.com
         - button "Copy email address"
-        - status
         - paragraph: CHANNELS
         - list:
             - listitem:

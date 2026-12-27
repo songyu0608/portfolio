@@ -500,6 +500,18 @@
   border-top: 1px solid var(--color-band-border);
 }
 
+.contactLabelRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.contactLabelRow .contactLabel {
+  margin-bottom: 0;
+}
+
 .contactLabel {
   margin-bottom: var(--space-4);
   color: var(--color-band-muted);
@@ -546,17 +558,12 @@
   display: none;
 }
 
-.copyArea {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 var(--space-3);
-}
-
-/* 복사 결과(보이는 role="status", 2초 뒤 비움). 버튼 문구는 그대로 둔다(WCAG 2.5.3). */
+/* 복사 결과(보이는 role="status", 2초 뒤 비움). 버튼 문구는 그대로 둔다(WCAG 2.5.3). 라벨 줄 오른쪽에 둔다. */
 .copyStatus {
-  color: var(--color-band-muted);
-  font-size: var(--font-size-small);
+  color: var(--color-on-band);
+  font-size: var(--font-size-label);
+  /* 라벨(모노)보다 줄 높이가 크면 문구가 나타날 때 줄이 1px 늘어 버튼이 내려간다. */
+  line-height: 1;
 }
 
 .copyIcon {

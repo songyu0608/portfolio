@@ -222,11 +222,11 @@
         - heading "お仕事のご相談は、メールで。" [level=2]
         - paragraph: 転職やお仕事のご相談は、メールでご連絡ください。
         - paragraph: DIRECT
+        - status
         - paragraph:
             - link "songyu0608@gmail.com":
                 - /url: mailto:songyu0608@gmail.com
         - button "メールアドレスをコピー"
-        - status
         - paragraph: CHANNELS
         - list:
             - listitem:

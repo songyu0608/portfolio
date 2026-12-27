@@ -87,6 +87,13 @@
   font-size: var(--font-size-small);
 }
 
+/* 버튼이 보일 때는 가장 긴 결과 문구(「コピーできませんでした」 11자)만큼 자리를 미리 잡는다. 문구가
+   나타날 때 복사 영역이 넓어져 버튼이 다음 줄로 밀리지 않게 하기 위해서다(T21 재검토). */
+.copy:not([hidden]) + .copyStatus {
+  min-inline-size: 11em;
+  max-inline-size: 100%;
+}
+
 .copy:hover {
   background: var(--color-background);
 }

@@ -2,7 +2,7 @@
 // 배치 규칙은 docs/DESIGN.md §5. 콘텐츠 값은 Home 레이아웃(src/layouts/HomeLayout.astro)이 조회해 넘기고,
 // UI 문구는 src/i18n/ui.ts에서 가져온다.
 // 한 줄 소개의 디코딩(src/scripts/hero-decode.ts)은 data-decode로, 메일 복사(src/scripts/copy-button.ts)는
-// data-copy·data-copy-status로 대상을 찾는다.
+// data-copy·data-copy-area·data-copy-status로 대상을 찾는다.
 import type { ReactNode } from 'react';
 import {
   localizePath,
@@ -326,10 +326,19 @@ export default function HomePage({
             <p className={styles.contactIntro}>{contact.intro}</p>
           </div>
           <div className={styles.contactGrid}>
-            <div className={styles.contactBlock}>
-              <p className={styles.contactLabel} lang="en">
-                {text.contact.direct}
-              </p>
+            <div className={styles.contactBlock} data-copy-area>
+              {/* 복사 결과는 라벨 줄 오른쪽에 쓴다. 버튼 옆이나 아래에 두면 문구가 나타날 때 버튼이
+                  밀리거나 화면 아래 끝에서 문구가 가려진다(T21 재검토). */}
+              <div className={styles.contactLabelRow}>
+                <p className={styles.contactLabel} lang="en">
+                  {text.contact.direct}
+                </p>
+                <span
+                  className={styles.copyStatus}
+                  role="status"
+                  data-copy-status
+                ></span>
+              </div>
               <div className={styles.contactEmailRow}>
                 <p className={styles.contactEmail}>
                   <a href={`mailto:${contact.email.address}`}>
@@ -337,36 +346,29 @@ export default function HomePage({
                   </a>
                   {contact.email.placeholder && contactText.placeholder}
                 </p>
-                <div className={styles.copyArea}>
-                  {/* JS가 없거나 클립보드를 쓸 수 없으면 hidden 그대로 둔다(스크립트가 켬). */}
-                  <button
-                    type="button"
-                    className={styles.copy}
-                    hidden
-                    aria-label={contactText.copy.name}
-                    data-copy={contact.email.address}
-                    data-done={contactText.copy.done}
-                    data-failed={contactText.copy.failed}
+                {/* JS가 없거나 클립보드를 쓸 수 없으면 hidden 그대로 둔다(스크립트가 켬). */}
+                <button
+                  type="button"
+                  className={styles.copy}
+                  hidden
+                  aria-label={contactText.copy.name}
+                  data-copy={contact.email.address}
+                  data-done={contactText.copy.done}
+                  data-failed={contactText.copy.failed}
+                >
+                  <svg
+                    className={styles.copyIcon}
+                    viewBox="0 0 24 24"
+                    width="14"
+                    height="14"
+                    aria-hidden="true"
+                    focusable="false"
                   >
-                    <svg
-                      className={styles.copyIcon}
-                      viewBox="0 0 24 24"
-                      width="14"
-                      height="14"
-                      aria-hidden="true"
-                      focusable="false"
-                    >
-                      <rect x="9" y="9" width="12" height="12" rx="2"></rect>
-                      <path d="M5 15V5a2 2 0 0 1 2-2h10"></path>
-                    </svg>
-                    {contactText.copy.label}
-                  </button>
-                  <span
-                    className={styles.copyStatus}
-                    role="status"
-                    data-copy-status
-                  ></span>
-                </div>
+                    <rect x="9" y="9" width="12" height="12" rx="2"></rect>
+                    <path d="M5 15V5a2 2 0 0 1 2-2h10"></path>
+                  </svg>
+                  {contactText.copy.label}
+                </button>
               </div>
             </div>
             <div className={styles.contactBlock}>
