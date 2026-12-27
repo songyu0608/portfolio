@@ -9,7 +9,7 @@
 | 항목 | 값 |
 | --- | --- |
 | 현재 단계 | 단계 8 배포와 동적 기능 — T17 배포 기반 완료, T18 지시서 작성 전 |
-| 진행 중인 작업 | 없음. T21 Home 에디토리얼 레이아웃 done([PR #70](https://github.com/songyu0608/portfolio/pull/70), 2026-12-27 merge. merge 뒤에 push한 세 번째 리뷰 반영은 후속 PR). T17 완료: main merge 뒤 `https://portfolio.songyu0608.workers.dev`에 자동 배포된다(`docs/tasks/T17-deploy-base.md` "결과"). **2026-12-27 확인: 공개 중이다.** Cloudflare Access 잠금이 꺼져 있어 시크릿 창에서 로그인 없이 열리고(언제 꺼졌는지 미확인), choi가 이직 서류 전형에서 이 주소를 공유했다. 검색 엔진 차단(`noindex`)은 유지한다(choi 확인) |
+| 진행 중인 작업 | 없음. T21 Home 에디토리얼 레이아웃 done([PR #70](https://github.com/songyu0608/portfolio/pull/70), 2026-12-27 merge. merge 뒤에 push한 세 번째 리뷰 반영은 후속 PR). T17 완료: main merge 뒤 `https://portfolio.songyu0608.workers.dev`에 자동 배포된다(`docs/tasks/T17-deploy-base.md` "결과"). **2026-12-27 확인: 공개 중이다.** Cloudflare Access 잠금이 꺼져 있어 시크릿 창에서 로그인 없이 열린다(언제 꺼졌는지 미확인). 외부에서 이 주소를 보고 있으므로 choi 확인 없이 다시 잠그지 않는다. 검색 엔진 차단(`noindex`)은 유지한다(choi 확인) |
 | 다음 작업 | T18 연락 폼 지시서(커스텀 도메인과 메일 발송 방식을 이때 정한다, §7·§8) → T19 회사별 비공개 페이지 → T20 방문 분석(안, T17 지시서 배경). 원고 반영은 맨 마지막(2026-10-31 사용자 결정) |
 | 블로커 | 없음. 원고는 반영됐다: 2026-12-27 main의 `src/content`에 `placeholder: true` 항목이 0건이다. 2026-11-01 결정(원고 반영 전 배포는 Access로 잠금)은 이로써 끝났고, 사이트는 공개 상태로 쓴다 |
 
@@ -208,7 +208,7 @@ IT 엔지니어(백엔드)인 choi의 이직·채용용 포트폴리오 사이�
 ### T17 구현 시 추가한 항목 (공개 배포 때)
 
 - [x] 계정 단위 Cloudflare Access("Protect all Workers")를 끈다. 계정에 잠가 둘 다른 Worker가 있으면 이 Worker만 공개로 바꾼다("Make a Worker public"). → 2026-12-27 확인: 이미 잠금 없이 열린다. 계정 전체를 껐는지 이 Worker만 공개로 바꿨는지는 확인하지 않았다
-- [ ] `public/_headers`의 `X-Robots-Tag: noindex`를 지운다. → 2026-12-27 choi: 당분간 유지한다(서류 전형에서 링크로 보여 주는 용도라 검색 노출은 필요 없음)
+- [ ] `public/_headers`의 `X-Robots-Tag: noindex`를 지운다. → 2026-12-27 choi: 당분간 유지한다
 - [ ] `site` 교체(위 T13 항목), 배포 URL에서 Lighthouse·E2E
 - [ ] `Content-Security-Policy`를 정한다(인라인 스크립트: 테마 첫 적용, Home·Projects·Contact 페이지 스크립트, 동적 import 청크). `Strict-Transport-Security`는 커스텀 도메인과 함께 정한다.
 - [ ] 로컬 `wrangler dev`와 배포 환경의 차이(압축 방식, HTTP/2·3, 캐시)와 응답 상태 코드·헤더(`/` 301, 404, 보안 헤더)를 배포 URL에서 확인한다. T17에서는 클라우드 작업 환경의 네트워크 정책이 `*.workers.dev` 연결을 막아 브라우저 화면만 확인했다.
@@ -293,7 +293,7 @@ IT 엔지니어(백엔드)인 choi의 이직·채용용 포트폴리오 사이�
 | 2026-11-01 | T17 구현: `wrangler` 4.156.0(새 패키지 55개, 기존 패키지 버전 변경 없음, `pnpm audit` 2건 그대로), `wrangler.jsonc`(`compatibility_date` 2026-10-23 = 설치한 `workerd`가 지원하는 가장 늦은 날짜), `public/_redirects`·`_headers`, Cloudflare 동작 테스트 45개(`pnpm test:workers`, 결함 주입 3건 모두 실패 확인), CI `check`에 `pnpm test:workers`, `deploy` 작업(`environment: production`, checkout은 `persist-credentials: false`). 빌드 결과는 main과 `_redirects`·`_headers` 두 파일만 다르다 | T17 구현 (`docs/ARCHITECTURE.md` A15) |
 | 2026-11-01 | T17 구현 PR #52 merge, 첫 배포 성공(main CI `deploy`, 자산 179개). 사용자 준비: 하위 도메인 `songyu0608.workers.dev`, Zero Trust Free(결제 수단 등록 필요), 계정 단위 Access(All traffic, Cloudflare account), API 토큰 1년 만료, GitHub 환경 `production`(main만). 시크릿 창에서 Access 로그인 화면만 보이고, 로그인 뒤 `/ja/`·404 페이지 확인 | 사용자 준비(choi), T17 완료 |
 | 2026-11-01 | 프로젝트 카드 hover: 틸트(T08, 스크립트)를 떠오르기 + 테두리 그리기 + 화살표 밀기·제목 밑줄(CSS만)로 바꾼다. 테두리는 0.4초 동안 그려지고, hover와 키보드 포커스가 모두 풀리면 바로 사라진다. 대체 효과 5가지와 조합 4가지를 시안 페이지에서 비교해 골랐다. 고르지 않은 안: 스포트라이트(스크립트 필요), 제목 디코딩(Home 히어로와 겹침), ① + ④(Claude 추천안, 더 평범함), ③ + ④(카드가 덜 눌러 볼 수 있어 보임) | 사용자 결정, T08-followup 지시서 |
-| 2026-12-27 | 배포 주소(`portfolio.songyu0608.workers.dev`)는 공개 상태로 쓴다. 시크릿 창에서 Access 로그인 없이 열리는 것을 확인했고(언제 잠금이 꺼졌는지 미확인), choi가 이직 서류 전형에서 이 주소를 공유했다. 원고는 `placeholder: true` 0건으로 반영 완료. `noindex`는 당분간 유지한다. 2026-11-01의 「원고 반영 전 Access 잠금」 결정은 끝난 것으로 본다 | 사용자 확인(choi) |
+| 2026-12-27 | 배포 주소(`portfolio.songyu0608.workers.dev`)는 공개 상태로 쓴다. 시크릿 창에서 Access 로그인 없이 열리는 것을 확인했다(언제 잠금이 꺼졌는지 미확인). choi 확인 없이 다시 잠그지 않는다. 원고는 `placeholder: true` 0건으로 반영 완료. `noindex`는 당분간 유지한다. 2026-11-01의 「원고 반영 전 Access 잠금」 결정은 끝난 것으로 본다 | 사용자 확인(choi) |
 
 ### T04 홈 연락 버튼 후속
 
