@@ -1,4 +1,4 @@
-// Home(T21 에디토리얼 레이아웃): 히어로 → 기술 띠 → 숫자 띠 → 대표 프로젝트 → 경력 요약 → 연락 띠.
+// Home(T21 에디토리얼 레이아웃, T23 효과): 히어로(점 이름·표어·이름) → 일하는 방식 3칸 → 기술 띠 → 숫자 띠 → 대표 프로젝트 → 경력 요약 → 연락 띠.
 // 배치 규칙은 docs/DESIGN.md §5. 콘텐츠 값은 Home 레이아웃(src/layouts/HomeLayout.astro)이 조회해 넘기고,
 // UI 문구는 src/i18n/ui.ts에서 가져온다.
 // 한 줄 소개의 디코딩(src/scripts/hero-decode.ts)은 data-decode로, 메일 복사(src/scripts/copy-button.ts)는
@@ -17,6 +17,8 @@ import type {
   ContactLinkId,
   HomeContent,
 } from '../../lib/content';
+import HomeMotto from '../HomeMotto';
+import NameField from '../NameField';
 import Phrases from '../Phrases';
 import ProfileMark from '../ProfileMark';
 import ProjectCard from '../ProjectCard';
@@ -110,6 +112,7 @@ export default function HomePage({
   locale,
   contact,
   profile,
+  latinName,
   skills,
   stats,
   current,
@@ -141,17 +144,15 @@ export default function HomePage({
         className={cx('container', styles.hero)}
         aria-labelledby="home-title"
       >
-        <p className={styles.eyebrow} lang="en" aria-hidden="true">
+        <NameField name={latinName} />
+        <p
+          className={cx(styles.eyebrow, styles.heroEyebrow)}
+          lang="en"
+          aria-hidden="true"
+        >
           {text.hero.eyebrow}
         </p>
-        <p className={styles.motto} lang="en" aria-hidden="true">
-          {text.hero.motto.map((word, index) => (
-            <span key={word} className={styles.mottoLine}>
-              {word}
-              {index === 1 && <span className={styles.cursor}></span>}
-            </span>
-          ))}
-        </p>
+        <HomeMotto lines={text.hero.motto} />
         <div className={styles.heroBody}>
           <div>
             <h1 id="home-title" className={styles.name}>
@@ -205,6 +206,23 @@ export default function HomePage({
             <p className={styles.nowTech}>{current.tech.join(' / ')}</p>
           </aside>
         </div>
+      </section>
+
+      <section
+        className={cx('container', styles.principles)}
+        aria-labelledby="home-principles-title"
+      >
+        <h2 id="home-principles-title" className="sr-only">
+          {text.principles.title}
+        </h2>
+        <ul className={styles.principleList}>
+          {text.principles.items.map((item) => (
+            <li key={item.title}>
+              <h3 className={styles.principleTitle}>{item.title}</h3>
+              <p className={styles.principleBody}>{item.body}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className={styles.stack} aria-labelledby="home-skills-title">

@@ -55,6 +55,8 @@ export interface HomeStats {
 
 export interface HomeContent {
   profile: Profile;
+  /** Home 맨 위 점 이름(T23)에 쓰는 로마자 이름. 두 언어 모두 영어 프로필의 name이다. */
+  latinName: string;
   /** 기술 띠에 흐르는 기술 이름. skills.yaml의 분류·기술 순서(임시 항목 제외). */
   skills: string[];
   stats: HomeStats;
@@ -556,6 +558,7 @@ export async function getHomeContent(locale: Locale): Promise<HomeContent> {
   if (!current) throw new Error(`Unknown project: ${currentProjectSlug}`);
   return {
     profile: getProfile(content.profiles, locale),
+    latinName: getProfile(content.profiles, 'en').name,
     skills,
     stats: {
       projects: history.length,

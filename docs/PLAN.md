@@ -9,7 +9,7 @@
 | 항목 | 값 |
 | --- | --- |
 | 현재 단계 | 단계 8 배포와 동적 기능 — T17 배포 기반 완료, T18 지시서 작성 전 |
-| 진행 중인 작업 | 없음. T21 Home 에디토리얼 레이아웃 done([PR #70](https://github.com/songyu0608/portfolio/pull/70), 2026-12-27 merge. merge 뒤에 push한 세 번째 리뷰 반영은 후속 PR). T17 완료: main merge 뒤 `https://portfolio.songyu0608.workers.dev`에 자동 배포된다(`docs/tasks/T17-deploy-base.md` "결과"). **2026-12-27 확인: 공개 중이다.** Cloudflare Access 잠금이 꺼져 있어 시크릿 창에서 로그인 없이 열린다(언제 꺼졌는지 미확인). 외부에서 이 주소를 보고 있으므로 choi 확인 없이 다시 잠그지 않는다. 검색 엔진 차단(`noindex`)은 유지한다(choi 확인) |
+| 진행 중인 작업 | T23 Home 점 이름·표어 효과·일하는 방식 3칸(`docs/tasks/T23-home-motion-effects.md`, claude, in-progress). T21 Home 에디토리얼 레이아웃 done([PR #70](https://github.com/songyu0608/portfolio/pull/70), 2026-12-27 merge. merge 뒤에 push한 세 번째 리뷰 반영은 후속 PR). T17 완료: main merge 뒤 `https://portfolio.songyu0608.workers.dev`에 자동 배포된다(`docs/tasks/T17-deploy-base.md` "결과"). **2026-12-27 확인: 공개 중이다.** Cloudflare Access 잠금이 꺼져 있어 시크릿 창에서 로그인 없이 열린다(언제 꺼졌는지 미확인). 외부에서 이 주소를 보고 있으므로 choi 확인 없이 다시 잠그지 않는다. 검색 엔진 차단(`noindex`)은 유지한다(choi 확인) |
 | 다음 작업 | T18 연락 폼 지시서(커스텀 도메인과 메일 발송 방식을 이때 정한다, §7·§8) → T19 회사별 비공개 페이지 → T20 방문 분석(안, T17 지시서 배경). 원고 반영은 맨 마지막(2026-10-31 사용자 결정) |
 | 블로커 | 없음. 원고는 반영됐다: 2026-12-27 main의 `src/content`에 `placeholder: true` 항목이 0건이다. 2026-11-01 결정(원고 반영 전 배포는 Access로 잠금)은 이로써 끝났고, 사이트는 공개 상태로 쓴다 |
 
@@ -116,6 +116,7 @@ IT 엔지니어(백엔드)인 choi의 이직·채용용 포트폴리오 사이�
 | T16 | Lighthouse CI (Lighthouse 13, 성능·접근성·Best Practices·SEO 점수 기준, CI) | 7 | T15 | claude | done | `docs/tasks/T16-lighthouse-ci.md` — 지시서 [PR #48](https://github.com/songyu0608/portfolio/pull/48), 구현 [PR #49](https://github.com/songyu0608/portfolio/pull/49) |
 | T17 | 배포 기반 (Cloudflare Workers 정적 자산, `/` 301·404·응답 헤더, GitHub Actions 배포, 공개 전 Access 잠금) | 8 | T16 | claude | done | `docs/tasks/T17-deploy-base.md` — 지시서 [PR #51](https://github.com/songyu0608/portfolio/pull/51), 구현 [PR #52](https://github.com/songyu0608/portfolio/pull/52) |
 | T21 | Home 에디토리얼 레이아웃 (큰 표어·번호 섹션·기술 로고 띠·숫자 띠·경력 요약·연락 띠, 기술 로고 추가) | 8 | T17 | claude | done | `docs/tasks/T21-editorial-home.md` — 지시서·구현 [PR #70](https://github.com/songyu0608/portfolio/pull/70), 리뷰 반영 후속 PR |
+| T23 | Home 점 이름·표어 효과·일하는 방식 3칸 (2026-12-27 별도 목업에서 세 부분만 가져옴) | 8 | T21 | claude | in-progress | `docs/tasks/T23-home-motion-effects.md` |
 
 이후 지시서는 앞 작업이 끝날 때 작성한다. 예정: 단계 8의 T18 연락 폼 → T19 회사별 비공개 페이지 → T20 방문 분석(안, `docs/tasks/T17-deploy-base.md` "단계 8 나누기"). SEO·접근성은 화면 마크업을 점검하므로 React 전환 뒤에 한다(2026-10-31 사용자 결정). 원고 반영(기술 로고 포함)은 개발 작업 중 맨 마지막에 하되, 임시 항목이 남은 채 공개 배포하지 않는다(`docs/CONTENT.md` "임시 문구 규칙").
 

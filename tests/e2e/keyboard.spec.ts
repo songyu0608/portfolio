@@ -50,9 +50,11 @@ function readFocus(page: Page): Promise<Stop | null> {
         : null,
       indicator:
         drawn(getComputedStyle(el)) || drawn(getComputedStyle(el, '::after')),
+      // 스크롤 위치는 정수 px이고 요소 위치는 소수라, 포커스로 화면 끝에 맞춰 스크롤하면 1px 미만이
+      // 넘칠 수 있다(T23에서 확인: bottom 800.1 / innerHeight 800). 1px까지는 화면 안으로 본다.
       visible:
-        rect.top >= 0 &&
-        rect.bottom <= window.innerHeight &&
+        rect.top >= -1 &&
+        rect.bottom <= window.innerHeight + 1 &&
         hit !== null &&
         el.contains(hit),
       documentFocused: document.hasFocus(),
