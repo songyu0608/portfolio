@@ -5,7 +5,7 @@
 | 단계 | 8 |
 | 선행 작업 | T23 |
 | 담당 | claude |
-| 상태 | in-progress |
+| 상태 | done |
 | 브랜치 | `claude/project-thread-9fj6u9` (실행 환경이 강제한 이름. PR 제목에 T24) |
 
 ## 목표
