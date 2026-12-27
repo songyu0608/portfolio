@@ -23,7 +23,7 @@ Home을 큰 표어, 번호를 붙인 섹션, 숫자 띠, 어두운 연락 띠로
 
 포함:
 
-- Home 화면(`HomePage.tsx`·CSS Modules) 재구성: 히어로(영문 라벨·표어·이름·직함·한 줄 소개·연락 버튼 3개·NOW 칸) → 01 기술 띠 → 02 숫자 띠 → 03 대표 프로젝트(기존 카드) → 04 경력 요약 → 05 연락 띠(메일 주소·복사 버튼·링크)
+- Home 화면(`HomePage.tsx`·CSS Modules) 재구성: 히어로(영문 라벨·표어 「BUILD. / WITH AI / VERIFY.」·이름·직함·한 줄 소개·연락 버튼 3개·NOW 칸) → 01 기술 띠 → 02 숫자 띠 → 03 대표 프로젝트(기존 카드) → 04 경력 요약 → 05 연락 띠(메일 주소·복사 버튼·링크)
 - 숫자 띠의 값은 콘텐츠에서 센다(실무 프로젝트 수, 가장 이른 시작 연도, 기술 수, AI 도구 수). 손으로 적은 수치는 넣지 않는다
 - 띠 색 토큰(`--color-band*`) 추가, 라이트·다크 대비 확인
 - 기술 로고 추가: AWS·AWS Glue·Amazon Aurora·Amazon Redshift(AWS 마크), Java, Spring, Oracle(Devicon, MIT), SQL(직접 그린 일반 아이콘). `public/brands/NOTICE.txt`에 출처·상표 고지
@@ -68,5 +68,5 @@ pnpm lighthouse
 
 ## 메모
 
-- 표어 「READ. / BUILD / VERIFY.」는 사양·기존 코드를 읽고, 고치고, 검증한다는 뜻으로 Claude가 정한 임시 표어다. 원고 반영 때 choi가 확정한다.
+- 표어 「BUILD. / WITH AI / VERIFY.」(AI와 함께 만들고, 결과를 직접 검증한다)는 2026-12-27 choi가 Claude 후보 5개 중에서 골랐다(처음 안은 「READ. / BUILD / VERIFY.」). AI를 넣은 시스템 개발로 읽히는 말(AI SYSTEMS, LLM 등)은 경력과 맞지 않아 피했다.
 - 기술 띠는 같은 목록 2개를 이어 흘리고, 두 번째 목록은 `aria-hidden`이다. reduced-motion에서는 멈추고 첫 목록만 여러 줄로 보인다. 마우스를 올리면 멈춘다.

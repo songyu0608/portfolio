@@ -49,8 +49,9 @@ const ja = {
     // 에디토리얼 레이아웃(T21, docs/DESIGN.md §5). 섹션 번호 라벨(eyebrow)은 두 언어가 같은 영문 표기다.
     hero: {
       eyebrow: 'BACKEND ENGINEER / DATA PLATFORM & AI',
-      // 큰 표어. 사양·기존 코드를 읽고(READ) 고치고(BUILD) 검증한다(VERIFY). 가운데 줄만 강조색이다.
-      motto: ['READ.', 'BUILD', 'VERIFY.'],
+      // 큰 표어. AI와 함께 만들고(BUILD WITH AI), 결과를 직접 검증한다(VERIFY). 가운데 줄만 강조색이다.
+      // 2026-12-27 choi 선택(T21).
+      motto: ['BUILD.', 'WITH AI', 'VERIFY.'],
       now: 'NOW',
     },
     actions: {
@@ -286,7 +287,7 @@ const en: UiText = {
   home: {
     hero: {
       eyebrow: 'BACKEND ENGINEER / DATA PLATFORM & AI',
-      motto: ['READ.', 'BUILD', 'VERIFY.'],
+      motto: ['BUILD.', 'WITH AI', 'VERIFY.'],
       now: 'NOW',
     },
     actions: {
