@@ -46,7 +46,7 @@ Home을 큰 표어, 번호를 붙인 섹션, 숫자 띠, 어두운 연락 띠로
 - `src/styles/tokens.css`(띠 색 토큰)
 - `public/brands/*`
 - `tests/e2e/**`
-- `src/scripts/copy-button.ts`, `src/components/pages/ContactPage.tsx`, `src/components/pages/ContactPage.module.css`(리뷰 반영: 복사 결과 표시)
+- `src/scripts/copy-button.ts`, `src/components/pages/ContactPage.tsx`, `src/components/pages/ContactPage.module.css`, `src/components/CopyStatus.tsx`·`CopyStatus.module.css`(새 파일)(리뷰 반영: 복사 결과 표시)
 - `src/styles/global.css`(리뷰 반영: 글자 확대 때 h1~h3·기술 배지 줄바꿈. main에서도 홈·About·상세가 24·32px에서 가로로 넘쳤다)
 - `docs/PLAN.md`, `docs/DESIGN.md`, `docs/ARCHITECTURE.md`(스크립트 data 속성 목록), 이 파일
 
