@@ -96,6 +96,61 @@ for (const { path: pagePath } of sitePages().filter((p) => p.kind === 'home')) {
   }
 }
 
+// 글자를 키운 경우 Home 경력 요약의 제목·역할 글자와 일하는 방식 3칸이 화면 안에서 끝까지 읽혀야 한다(T23 리뷰).
+// 문서의 scrollWidth만 보면 넘친 부분을 자른 상자에서 통과하므로 글자의 실제 경계(Range)를 잰다.
+for (const { path: pagePath } of sitePages().filter((p) => p.kind === 'home')) {
+  for (const width of [640, 768]) {
+    test(`글자 확대 32px에서 경력·일하는 방식 글자가 잘리지 않음 ${pagePath} ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(pagePath);
+      await page.addStyleTag({ content: 'html { font-size: 32px; }' });
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
+      // 문서 전체의 가로 넘침은 보지 않는다. 640px·루트 32px의 영어 대표 프로젝트 카드 넘침은 T23 전(main)부터
+      // 있던 것으로 이 검사 대상이 아니다.
+      const history = page.locator(
+        'section[aria-labelledby="home-history-title"] ol > li',
+      );
+      expect(await history.count()).toBeGreaterThan(0);
+      const outside = await page.evaluate(() => {
+        const found: string[] = [];
+        const viewport = document.documentElement.clientWidth;
+        const items = document.querySelectorAll(
+          'section[aria-labelledby="home-history-title"] ol > li',
+        );
+        for (const item of items) {
+          for (const el of item.querySelectorAll('a, span')) {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            for (const rect of range.getClientRects()) {
+              if (rect.width === 0) continue;
+              if (rect.left < -0.5 || rect.right > viewport + 0.5) {
+                found.push((el.textContent ?? '').trim());
+                break;
+              }
+            }
+            // 넘친 글자를 자르는 상자 안에서 가려진 경우
+            if (el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0) {
+              found.push((el.textContent ?? '').trim());
+            }
+          }
+        }
+        return found;
+      });
+      expect(outside, '화면 밖으로 나간 경력 글자').toEqual([]);
+      // 3칸은 좁으면 한 열로 접힌다(제목이 단어 중간에서 갈라지지 않게).
+      const columns = await page
+        .locator('section[aria-labelledby="home-principles-title"] ul')
+        .evaluate(
+          (list) =>
+            getComputedStyle(list).gridTemplateColumns.split(' ').length,
+        );
+      expect(columns, '일하는 방식 열 수').toBe(1);
+    });
+  }
+}
+
 /** CSS 변수(간격 토큰)를 px로 */
 const tokenPx = (page: Page, name: string) =>
   page.evaluate((token) => {

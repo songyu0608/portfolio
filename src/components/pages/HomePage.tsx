@@ -140,20 +140,22 @@ export default function HomePage({
 
   return (
     <div className={styles.home}>
-      <section
-        className={cx('container', styles.hero)}
-        aria-labelledby="home-title"
-      >
-        <NameField name={latinName} />
-        <p
-          className={cx(styles.eyebrow, styles.heroEyebrow)}
-          lang="en"
-          aria-hidden="true"
-        >
-          {text.hero.eyebrow}
-        </p>
-        <HomeMotto lines={text.hero.motto} />
-        <div className={styles.heroBody}>
+      <section className={styles.hero} aria-labelledby="home-title">
+        {/* 장식(점 이름·표어)만 화면 폭 상자로 감싸 가로 넘침을 자른다. 본문은 자르지 않는다(T23 리뷰). */}
+        <div className={styles.heroDeco}>
+          <div className="container">
+            <NameField name={latinName} />
+            <p
+              className={cx(styles.eyebrow, styles.heroEyebrow)}
+              lang="en"
+              aria-hidden="true"
+            >
+              {text.hero.eyebrow}
+            </p>
+            <HomeMotto lines={text.hero.motto} />
+          </div>
+        </div>
+        <div className={cx('container', styles.heroBody)}>
           <div>
             <h1 id="home-title" className={styles.name}>
               {profile.name}

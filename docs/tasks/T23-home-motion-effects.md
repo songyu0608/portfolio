@@ -43,6 +43,7 @@ Home 첫 화면에 움직임 있는 요소 두 가지(점으로 그린 로마자
 - `src/lib/content.ts` (`HomeContent.latinName`)
 - `src/i18n/ui.ts` (`home.principles`)
 - `tests/e2e/motion.chromium.spec.ts`, `tests/e2e/__snapshots__/**` (Home 접근성 트리)
+- `tests/e2e/layout.chromium.spec.ts` (루트 32px에서 경력 글자·3칸 열 수 검사, 리뷰 반영)
 - `tests/e2e/keyboard.spec.ts` (화면 안 판정에 1px 여유. Home 높이가 바뀌어 포커스된 링크 아래 끝이 화면 끝을 0.1px 넘는 경우가 생김)
 - `docs/DESIGN.md` §5, `docs/PLAN.md`, 이 지시서
 

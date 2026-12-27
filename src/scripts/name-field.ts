@@ -87,18 +87,29 @@ if (field && text && canvas) {
       dot.vy = (dot.vy + (dot.hy - dot.y) * 0.05) * 0.84;
       dot.x += dot.vx;
       dot.y += dot.vy;
-      if (
-        Math.abs(dot.vx) + Math.abs(dot.vy) > 0.02 ||
-        Math.abs(dot.hx - dot.x) + Math.abs(dot.hy - dot.y) > 0.1
-      ) {
+      // 포인터가 멈춰 있으면 밀려난 자리에서 멈춘 것도 안정으로 본다(같은 그림을 계속 그리지 않게).
+      const speed = Math.abs(dot.vx) + Math.abs(dot.vy);
+      const offset = Math.abs(dot.hx - dot.x) + Math.abs(dot.hy - dot.y);
+      if (speed > 0.02 || (!pointer && offset > 0.1)) {
         moving = true;
-      } else {
+      } else if (!pointer) {
         dot.x = dot.hx;
         dot.y = dot.hy;
       }
     }
     draw();
-    if (moving || pointer) schedule();
+    // 안정되면 멈춘다. 포인터가 다시 움직이거나 나가면 schedule()로 다시 시작한다.
+    if (moving) schedule();
+  };
+
+  /** 점을 그릴 수 없으면 캔버스를 비우고 글자를 다시 보인다(JS가 없을 때와 같은 상태). */
+  const fallback = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    dots = [];
+    canvas.width = 0;
+    canvas.height = 0;
+    delete field.dataset.ready;
   };
 
   const schedule = () => {
@@ -107,9 +118,27 @@ if (field && text && canvas) {
     }
   };
 
-  /** 글자를 글자마다 잰 자리에 그려 점 자리를 뽑는다. */
+  /** 글자를 글자마다 잰 자리에 그려 점 자리를 뽑는다. 실패하면 글자로 되돌린다. */
   const build = (intro: boolean) => {
-    if (!ctx) return;
+    try {
+      if (!sampleDots(intro)) {
+        fallback();
+        return;
+      }
+      readColors();
+      draw();
+    } catch {
+      fallback();
+      return;
+    }
+    // 그리기에 성공한 뒤에만 글자를 숨긴다.
+    field.dataset.ready = 'true';
+    schedule();
+  };
+
+  /** 점 자리를 뽑아 dots에 넣는다. 뽑은 점이 없거나 샘플 캔버스를 쓸 수 없으면 false. */
+  const sampleDots = (intro: boolean) => {
+    if (!ctx) return false;
     const box = field.getBoundingClientRect();
     const style = getComputedStyle(text);
     const fontSize = parseFloat(style.fontSize);
@@ -126,7 +155,7 @@ if (field && text && canvas) {
     sample.width = cssWidth;
     sample.height = cssHeight;
     const sctx = sample.getContext('2d', { willReadFrequently: true });
-    if (!sctx) return;
+    if (!sctx) return false;
     sctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
     sctx.textBaseline = 'alphabetic';
     sctx.fillStyle = '#000';
@@ -181,10 +210,7 @@ if (field && text && canvas) {
       }
     }
     dots = next;
-    readColors();
-    field.dataset.ready = 'true';
-    draw();
-    schedule();
+    return next.length > 0;
   };
 
   const start = () => {
@@ -233,6 +259,10 @@ if (field && text && canvas) {
       .addEventListener('change', () => requestAnimationFrame(recolor));
     reduce.addEventListener('change', () => {
       field.dataset.motion = reduce.matches ? 'off' : 'on';
+      // 예약된 프레임과 포인터를 지우고 제자리 점으로 되돌린다.
+      cancelAnimationFrame(frame);
+      frame = 0;
+      pointer = null;
       for (const dot of dots) {
         dot.x = dot.hx;
         dot.y = dot.hy;

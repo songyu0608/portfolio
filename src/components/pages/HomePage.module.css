@@ -75,15 +75,15 @@
 
 /* 히어로 */
 
-.home {
-  /* 표어 줄이 스크롤에 따라 좌우로 밀리거나(T23) 점 이름 캔버스가 글자 상자보다 넓어도 가로 스크롤이 생기지 않게
-     자른다. clip은 스크롤 상자를 만들지 않아 position: sticky 등에 영향이 없다. */
-  overflow-x: clip;
-}
-
 .hero {
   padding-top: var(--space-12);
   padding-bottom: var(--space-12);
+}
+
+/* 표어 줄이 스크롤에 따라 좌우로 밀리거나 점 이름 캔버스가 글자 상자보다 넓어도 가로 스크롤이 생기지 않게
+   장식 영역만 화면 폭에서 자른다(T23). 본문(이름·연락 버튼·NOW)과 다른 섹션은 자르지 않는다. */
+.heroDeco {
+  overflow-x: clip;
 }
 
 .heroEyebrow {
@@ -383,6 +383,7 @@
 }
 
 .historyList {
+  container-type: inline-size;
   margin: 0;
   padding: 0;
   border-top: 2px solid var(--color-text);
@@ -571,9 +572,10 @@
   border-color: var(--color-on-band);
 }
 
-/* 히어로 아래 일하는 방식 3칸(T23). 위 선 하나 아래에 칸을 나란히 두고, 768px 미만은 세로로 쌓는다. */
+/* 히어로 아래 일하는 방식 3칸(T23). 위 선 하나 아래에 칸을 나란히 두고, 좁으면 세로로 쌓는다. */
 .principles {
   padding-bottom: var(--space-16);
+  container-type: inline-size;
 }
 
 .principleList {
@@ -602,7 +604,9 @@
   line-height: 1.85;
 }
 
-@media (min-width: 48rem) {
+/* 3칸은 섹션 폭이 44rem 이상일 때만(글자를 키우면 rem도 커져 한 열로 접힌다. 768px·루트 32px에서
+   영어 제목이 단어 중간에서 갈라지던 문제, T23 리뷰). */
+@container (min-width: 44rem) {
   .principleList {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-12);
@@ -613,7 +617,11 @@
   .hero {
     padding-top: var(--space-16);
   }
+}
 
+/* 경력 항목 3칸(기간 / 제목 / 역할)은 목록 폭이 36rem 이상일 때만. 화면 폭(media) 기준이면 글자를 키웠을 때
+   가운데 칸이 0px이 되어 제목·역할이 잘린다(640px·루트 32px, T23 리뷰). */
+@container (min-width: 36rem) {
   .historyItem {
     grid-template-columns: 11rem minmax(0, 1fr) 12rem;
     align-items: baseline;

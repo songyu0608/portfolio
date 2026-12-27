@@ -191,6 +191,28 @@ for (const mode of ['reduce', 'no-preference'] as const) {
       expect(painted).toBeGreaterThan(0);
     });
 
+    test('Home 점 이름을 그릴 수 없으면 글자로 되돌린다', async ({ page }) => {
+      // 픽셀 읽기가 실패하는 환경(캔버스 지문 차단 등)을 흉내 낸다.
+      await page.addInitScript(() => {
+        CanvasRenderingContext2D.prototype.getImageData = () => {
+          throw new DOMException('blocked', 'SecurityError');
+        };
+      });
+      await page.goto(pageOf('home').path, { waitUntil: 'networkidle' });
+      const field = page.locator('[data-name-field]');
+      await expect(field).toHaveAttribute('data-motion', on ? 'on' : 'off');
+      await expect(field).not.toHaveAttribute('data-ready', /.*/);
+      await expect(field.locator('[data-name-text]')).toHaveCSS(
+        'visibility',
+        'visible',
+      );
+      expect(
+        await field
+          .locator('[data-name-canvas]')
+          .evaluate((canvas: HTMLCanvasElement) => canvas.width),
+      ).toBe(0);
+    });
+
     test.describe('JS 없음', () => {
       test.use({ javaScriptEnabled: false });
 
