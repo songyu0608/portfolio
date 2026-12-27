@@ -23,7 +23,6 @@ export default function PersonalProjects({ locale, extension }: Props) {
       ...copy,
       tech: extension.tech,
       detail: localizeProjectPath(locale, extension.slug),
-      install: copy.install,
     },
     ...personalTools.map((tool) => ({
       ...tool,
