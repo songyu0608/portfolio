@@ -9,9 +9,9 @@
 | 항목 | 값 |
 | --- | --- |
 | 현재 단계 | 단계 8 배포와 동적 기능 — T17 배포 기반 완료, T18 지시서 작성 전 |
-| 진행 중인 작업 | 없음. T21 Home 에디토리얼 레이아웃 done([PR #70](https://github.com/songyu0608/portfolio/pull/70), 2026-12-27 merge. merge 뒤에 push한 세 번째 리뷰 반영은 후속 PR). T17 완료: main merge 뒤 `https://portfolio.songyu0608.workers.dev`에 자동 배포되고, 계정 단위 Cloudflare Access로 choi만 볼 수 있다(`docs/tasks/T17-deploy-base.md` "결과") |
+| 진행 중인 작업 | 없음. T21 Home 에디토리얼 레이아웃 done([PR #70](https://github.com/songyu0608/portfolio/pull/70), 2026-12-27 merge. merge 뒤에 push한 세 번째 리뷰 반영은 후속 PR). T17 완료: main merge 뒤 `https://portfolio.songyu0608.workers.dev`에 자동 배포된다(`docs/tasks/T17-deploy-base.md` "결과"). **2026-12-27 확인: 공개 중이다.** Cloudflare Access 잠금이 꺼져 있어 시크릿 창에서 로그인 없이 열리고(언제 꺼졌는지 미확인), choi가 이직 서류 전형에서 이 주소를 공유했다. 검색 엔진 차단(`noindex`)은 유지한다(choi 확인) |
 | 다음 작업 | T18 연락 폼 지시서(커스텀 도메인과 메일 발송 방식을 이때 정한다, §7·§8) → T19 회사별 비공개 페이지 → T20 방문 분석(안, T17 지시서 배경). 원고 반영은 맨 마지막(2026-10-31 사용자 결정) |
-| 블로커 | 없음. 콘텐츠 원고(`docs/CONTENT.md`)는 미수집이며, 단계 4는 임시 문구로 진행한다. 공개 배포 전에 실제 원고로 교체해야 한다. 그 전의 배포는 Cloudflare Access로 choi만 본다(2026-11-01 사용자 결정) |
+| 블로커 | 없음. 원고는 반영됐다: 2026-12-27 main의 `src/content`에 `placeholder: true` 항목이 0건이다. 2026-11-01 결정(원고 반영 전 배포는 Access로 잠금)은 이로써 끝났고, 사이트는 공개 상태로 쓴다 |
 
 ## 1. 개요
 
@@ -122,8 +122,8 @@ IT 엔지니어(백엔드)인 choi의 이직·채용용 포트폴리오 사이�
 ## 7. 미결 사항
 
 - [ ] 커스텀 도메인 구입 여부와 도메인 이름 (T18 연락 폼 전, 메일 발송 설정에 필요할 가능성 높음. T17은 `*.workers.dev`)
-- [ ] 콘텐츠 원고 (`docs/CONTENT.md` 체크리스트). 단계 4는 임시 문구로 진행하고, 공개 배포 전에 교체한다. 그 전의 배포는 Access로 잠근다(2026-11-01 사용자 결정)
-- [ ] 기술 로고 상표 조건 확인 (공개 배포 전, 원고 반영 때). Oracle·Java·Spring·AWS 로고는 Devicon MIT 고지와 별개로 각 회사의 로고 사용 조건이 있다(T21 PR #70 리뷰 지적: [Oracle](https://www.oracle.com/legal/logos.html) 서면 승인·변형 금지, [Spring](https://spring.io/trademarks) 이름과 로고 구분, [Java](https://www.oracle.com/a/ocom/docs/java-licensing-logo-guidelines-1908204.pdf)·[AWS](https://aws.amazon.com/trademark-guidelines/) 용도·단색 처리 허용 여부, 모두 확인 필요). 근거가 없는 로고는 `src/components/SkillIcon.tsx`에서 빼고 기술명만 남기거나 일반 기호로 바꾼다. 2026-12-27: 사이트가 Access로 잠겨 있어 그때까지 그대로 둔다
+- [x] 콘텐츠 원고 (`docs/CONTENT.md` 체크리스트). 단계 4는 임시 문구로 진행하고, 공개 배포 전에 교체한다. 그 전의 배포는 Access로 잠근다(2026-11-01 사용자 결정) → 2026-12-27 확인: `placeholder: true` 0건, 사이트 공개 중
+- [ ] 기술 로고 상표 조건 확인. Oracle·Java·Spring·AWS 로고는 Devicon MIT 고지와 별개로 각 회사의 로고 사용 조건이 있다(T21 PR #70 리뷰 지적: [Oracle](https://www.oracle.com/legal/logos.html) 서면 승인·변형 금지, [Spring](https://spring.io/trademarks) 이름과 로고 구분, [Java](https://www.oracle.com/a/ocom/docs/java-licensing-logo-guidelines-1908204.pdf)·[AWS](https://aws.amazon.com/trademark-guidelines/) 용도·단색 처리 허용 여부, 모두 확인 필요). 근거가 없는 로고는 `src/components/SkillIcon.tsx`에서 빼고 기술명만 남기거나 일반 기호로 바꾼다. 2026-12-27: 사이트가 Access로 잠겨 있다고 보고 그대로 두었으나, 같은 날 공개 중인 것을 확인했다. 지금 로고는 공개 화면에 보인다(choi는 로고를 빼는 안을 고르지 않음)
 - [x] 패키지 매니저 확정: pnpm 11.25.0 (T01)
 - [x] React 중심 전환(A안, 2026-10-31 사용자 결정): Astro는 라우팅·빌드 틀로 두고, 화면 컴포넌트(`src/components/*.astro` 12개 + `src/components/pages/*.astro` 5개 = 17개. 처음 적은 18개는 오기)를 React(`.tsx`, 빌드 때 HTML로만 렌더하고 브라우저 JS는 늘리지 않음)로 바꾼다. 저장소·사이트의 소개(README, 기술 스택 표기)는 「React + TypeScript」를 중심에 두고 Astro는 정적 빌드 도구로 함께 적는다. 빌드는 Vite 기반이다(Astro가 Vite로 빌드하며, T11 글꼴 통합도 Vite 플러그인). 디코딩·틸트 같은 작은 효과는 지금처럼 가벼운 스크립트로 두는 것이 권고안이다(React로 바꾸면 그 페이지가 React 본체 gzip 약 66KB를 받음). 세부(스타일 방식, 남길 `.astro` 파일)는 `docs/tasks/T12-react-components.md`에서 정했고, `AGENTS.md` §5·§7과 `docs/ARCHITECTURE.md` A1·A2·A11은 T12 지시서 PR에서 갱신했다. 순서: T12 React 전환 → T13 SEO → T14 접근성(사용자 결정). → T12: 화면 컴포넌트 17개를 React(`.tsx`) + CSS Modules로 바꿨다. 콘텐츠 조회·`<head>`·페이지 스크립트는 `BaseLayout`과 페이지 진입점 `src/layouts/*Layout.astro`가 맡는다. main과 비교해 전체 페이지 캡처 45장·18페이지 접근성 트리가 같고, 페이지가 받는 JS는 같으며(헤더 스크립트 +6B), HTML·CSS는 모두 줄었다(`docs/ARCHITECTURE.md` §2 "화면 컴포넌트와 스타일").
   - 고른 이유: 일본 채용 공고에서 React 수요가 크다. 페이지 JS(약 2KB), T11 결과, View Transitions, Cloudflare 배포를 그대로 유지한다. React로 쓴 화면 코드는 나중에 Next.js로 옮길 때 대부분 그대로 쓸 수 있다.
@@ -207,8 +207,8 @@ IT 엔지니어(백엔드)인 choi의 이직·채용용 포트폴리오 사이�
 
 ### T17 구현 시 추가한 항목 (공개 배포 때)
 
-- [ ] 계정 단위 Cloudflare Access("Protect all Workers")를 끈다. 계정에 잠가 둘 다른 Worker가 있으면 이 Worker만 공개로 바꾼다("Make a Worker public").
-- [ ] `public/_headers`의 `X-Robots-Tag: noindex`를 지운다.
+- [x] 계정 단위 Cloudflare Access("Protect all Workers")를 끈다. 계정에 잠가 둘 다른 Worker가 있으면 이 Worker만 공개로 바꾼다("Make a Worker public"). → 2026-12-27 확인: 이미 잠금 없이 열린다. 계정 전체를 껐는지 이 Worker만 공개로 바꿨는지는 확인하지 않았다
+- [ ] `public/_headers`의 `X-Robots-Tag: noindex`를 지운다. → 2026-12-27 choi: 당분간 유지한다(서류 전형에서 링크로 보여 주는 용도라 검색 노출은 필요 없음)
 - [ ] `site` 교체(위 T13 항목), 배포 URL에서 Lighthouse·E2E
 - [ ] `Content-Security-Policy`를 정한다(인라인 스크립트: 테마 첫 적용, Home·Projects·Contact 페이지 스크립트, 동적 import 청크). `Strict-Transport-Security`는 커스텀 도메인과 함께 정한다.
 - [ ] 로컬 `wrangler dev`와 배포 환경의 차이(압축 방식, HTTP/2·3, 캐시)와 응답 상태 코드·헤더(`/` 301, 404, 보안 헤더)를 배포 URL에서 확인한다. T17에서는 클라우드 작업 환경의 네트워크 정책이 `*.workers.dev` 연결을 막아 브라우저 화면만 확인했다.
@@ -293,6 +293,7 @@ IT 엔지니어(백엔드)인 choi의 이직·채용용 포트폴리오 사이�
 | 2026-11-01 | T17 구현: `wrangler` 4.156.0(새 패키지 55개, 기존 패키지 버전 변경 없음, `pnpm audit` 2건 그대로), `wrangler.jsonc`(`compatibility_date` 2026-10-23 = 설치한 `workerd`가 지원하는 가장 늦은 날짜), `public/_redirects`·`_headers`, Cloudflare 동작 테스트 45개(`pnpm test:workers`, 결함 주입 3건 모두 실패 확인), CI `check`에 `pnpm test:workers`, `deploy` 작업(`environment: production`, checkout은 `persist-credentials: false`). 빌드 결과는 main과 `_redirects`·`_headers` 두 파일만 다르다 | T17 구현 (`docs/ARCHITECTURE.md` A15) |
 | 2026-11-01 | T17 구현 PR #52 merge, 첫 배포 성공(main CI `deploy`, 자산 179개). 사용자 준비: 하위 도메인 `songyu0608.workers.dev`, Zero Trust Free(결제 수단 등록 필요), 계정 단위 Access(All traffic, Cloudflare account), API 토큰 1년 만료, GitHub 환경 `production`(main만). 시크릿 창에서 Access 로그인 화면만 보이고, 로그인 뒤 `/ja/`·404 페이지 확인 | 사용자 준비(choi), T17 완료 |
 | 2026-11-01 | 프로젝트 카드 hover: 틸트(T08, 스크립트)를 떠오르기 + 테두리 그리기 + 화살표 밀기·제목 밑줄(CSS만)로 바꾼다. 테두리는 0.4초 동안 그려지고, hover와 키보드 포커스가 모두 풀리면 바로 사라진다. 대체 효과 5가지와 조합 4가지를 시안 페이지에서 비교해 골랐다. 고르지 않은 안: 스포트라이트(스크립트 필요), 제목 디코딩(Home 히어로와 겹침), ① + ④(Claude 추천안, 더 평범함), ③ + ④(카드가 덜 눌러 볼 수 있어 보임) | 사용자 결정, T08-followup 지시서 |
+| 2026-12-27 | 배포 주소(`portfolio.songyu0608.workers.dev`)는 공개 상태로 쓴다. 시크릿 창에서 Access 로그인 없이 열리는 것을 확인했고(언제 잠금이 꺼졌는지 미확인), choi가 이직 서류 전형에서 이 주소를 공유했다. 원고는 `placeholder: true` 0건으로 반영 완료. `noindex`는 당분간 유지한다. 2026-11-01의 「원고 반영 전 Access 잠금」 결정은 끝난 것으로 본다 | 사용자 확인(choi) |
 
 ### T04 홈 연락 버튼 후속
 
