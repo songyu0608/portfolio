@@ -1,9 +1,9 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { decodeHTML } from 'entities';
 import { sites } from '../astro.config.mjs';
-import { readYaml } from './content-yaml.mjs';
+import { contactFixturePath, readYaml } from './content-yaml.mjs';
 
 export function globalHeaders(text) {
   const lines = text.split(/\r?\n/);
@@ -40,7 +40,7 @@ function normalizeLinks(source) {
   return [source, text, ...normalized].join('\n');
 }
 
-function leakRules(contact, variant) {
+function leakRules(contact, variant, fixtures) {
   if (variant !== 'default' && variant !== 'assign')
     throw new Error('Unknown SITE_VARIANT');
   const assign = contact.variants?.assign;
@@ -49,9 +49,21 @@ function leakRules(contact, variant) {
   const other = variant === 'assign' ? 'default' : 'assign';
   const email = (other === 'default' ? contact : assign).email?.address;
   if (!email) throw new Error('[variant] Missing contact email');
+  const emails = [email];
+  if (fixtures !== undefined) {
+    if (!fixtures?.[other])
+      throw new Error('[variant] Missing contact fixture');
+    emails.push(fixtures[other]);
+  }
+  const forbidden = emails.map((address) =>
+    token(address, 'a-z0-9_.%+!#$&*^|~-'),
+  );
   const host = new URL(sites[other]).hostname;
   const rules = [
-    { kind: 'email', matches: token(email, 'a-z0-9_.%+!#$&*^|~-') },
+    {
+      kind: 'email',
+      matches: (text) => forbidden.some((matches) => matches(text)),
+    },
     { kind: other + ' site', matches: token(host, 'a-z0-9_.-') },
   ];
   if (variant === 'default') return rules;
@@ -105,8 +117,8 @@ function inspectFile(file, source, variant, rules, errors) {
     if (matches(body)) errors.push(file + ': forbidden ' + kind);
 }
 
-export function checkOutput(root, contact, variant) {
-  const rules = leakRules(contact, variant);
+export function checkOutput(root, contact, variant, fixtures) {
+  const rules = leakRules(contact, variant, fixtures);
   const errors = [];
   function walk(dir) {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -138,11 +150,13 @@ export function checkOutput(root, contact, variant) {
     );
 }
 
-export function checkVariant(variant) {
+export function checkVariant(variant, root = new URL('../', import.meta.url)) {
+  const fixture = new URL(contactFixturePath, root);
   checkOutput(
-    new URL('../dist/', import.meta.url),
-    readYaml(new URL('../src/content/contact.yaml', import.meta.url)),
+    new URL('dist/', root),
+    readYaml(new URL('src/content/contact.yaml', root)),
     variant,
+    existsSync(fixture) ? readYaml(fixture) : undefined,
   );
   console.log(`[${variant}] leak check passed; /* noindex confirmed`);
 }

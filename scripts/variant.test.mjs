@@ -1,12 +1,23 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { sites } from '../astro.config.mjs';
-import { checkOutput } from './check-variant.mjs';
-import { readYaml } from './content-yaml.mjs';
+import { checkOutput, checkVariant } from './check-variant.mjs';
+import {
+  contactFixturePath,
+  fixtureContact,
+  readYaml,
+} from './content-yaml.mjs';
 import PrivacyReporter from '../tests/e2e/support/privacy-reporter.ts';
 import { contactIntroPlaceholder } from '../src/lib/contact-variant.ts';
 
@@ -275,4 +286,61 @@ test('Playwright 실패 요약에는 테스트 위치와 상태만 남긴다', (
     42,
     'failed',
   ]);
+});
+
+test('CI 치환 후 정적 HTML과 JSON에서 원래 주소와 가상 주소를 모두 검사한다', (t) => {
+  const { root, write } = fixture(t);
+  mkdirSync(new URL('src/content/', root), { recursive: true });
+  mkdirSync(new URL('dist/', root));
+  write('dist/_headers', '/*\n  X-Robots-Tag: noindex\n');
+  write('src/content/contact.yaml', JSON.stringify(contact));
+
+  const script = new URL('./ci-contact-fixture.mjs', import.meta.url);
+  const result = spawnSync(process.execPath, [fileURLToPath(script)], {
+    cwd: root,
+    env: { ...process.env, CI: 'true' },
+    encoding: 'utf8',
+  });
+  assert.equal(result.status, 0);
+  assert.equal((result.stdout + result.stderr).length, 0);
+  assert.deepEqual(
+    readYaml(new URL('src/content/contact.yaml', root)),
+    contact,
+  );
+  const file = new URL(contactFixturePath, root);
+  const aliases = readYaml(file);
+  const rendered = fixtureContact(contact, aliases);
+  const original = {
+    default: contact.email.address,
+    assign: contact.variants.assign.email.address,
+  };
+  assert.equal(rendered.email.address, aliases.default);
+  assert.equal(rendered.variants.assign.email.address, aliases.assign);
+  for (const address of Object.values(original)) {
+    assert.equal(readFileSync(file, 'utf8').includes(address), false);
+    assert.equal(JSON.stringify(rendered).includes(address), false);
+  }
+
+  for (const variant of ['default', 'assign']) {
+    const other = variant === 'default' ? 'assign' : 'default';
+    for (const forbidden of [original[other], aliases[other]]) {
+      write(
+        'dist/probe.html',
+        `<meta name="description" content="${forbidden.replace('@', '&#64;')}">`,
+      );
+      write(
+        'dist/probe.json',
+        JSON.stringify({ value: forbidden }).replace('@', '\\u0040'),
+      );
+      assert.throws(() => checkVariant(variant, root), {
+        message: `[${variant}] leak/header check failed\nprobe.html: forbidden email\nprobe.json: forbidden email`,
+      });
+    }
+    write('dist/probe.html', aliases[variant] + ' other-' + original[other]);
+    write(
+      'dist/probe.json',
+      JSON.stringify({ value: 'other-' + aliases[other] }),
+    );
+    checkVariant(variant, root);
+  }
 });

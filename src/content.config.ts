@@ -2,7 +2,13 @@
 // 항목 하나의 스키마로는 여러 항목에 걸친 규칙(언어 짝, 대표 프로젝트 수, 주력 기술 수 등)을
 // 검사할 수 없으므로, 그 규칙은 src/lib/content.ts가 조회할 때 검사한다.
 // 알 수 없는 필드는 오타일 가능성이 높으므로 strictObject로 막는다.
+import { existsSync } from 'node:fs';
 import { defineCollection } from 'astro:content';
+import {
+  contactFixturePath,
+  fixtureContact,
+  readYaml,
+} from '../scripts/content-yaml.mjs';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -214,7 +220,14 @@ const contactFields = {
     .default([]),
 };
 const contact = defineCollection({
-  loader: glob({ pattern: 'contact.yaml', base: './src/content' }),
+  loader: existsSync(contactFixturePath)
+    ? async () => {
+        const source = readYaml('src/content/contact.yaml');
+        return {
+          contact: fixtureContact(source, readYaml(contactFixturePath)),
+        };
+      }
+    : glob({ pattern: 'contact.yaml', base: './src/content' }),
   schema: z.strictObject({
     ...contactFields,
     variants: z.strictObject({
