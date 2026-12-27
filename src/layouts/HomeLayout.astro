@@ -7,7 +7,6 @@ import { getContactContent, getHomeContent } from '../lib/content';
 // 같은 명시도에서 컴포넌트 CSS Modules 규칙이 전역 클래스(.tag-list 등)를 이긴다.
 import BaseLayout from './BaseLayout.astro';
 import HomePage from '../components/pages/HomePage';
-import CardTiltScript from './scripts/CardTiltScript.astro';
 import '../styles/view-transitions.css';
 
 interface Props {
@@ -23,7 +22,6 @@ const [content, contact] = await Promise.all([
 
 <BaseLayout locale={locale} description={content.profile.description}>
   <HomePage locale={locale} contact={contact} {...content} />
-  <CardTiltScript />
 </BaseLayout>
 
 <script>

@@ -15,6 +15,7 @@ import {
   currentProjectSlug,
   professionalSlugs,
 } from '../content/project-history';
+import { buildTimeline, type Timeline, type TimelineBar } from './timeline';
 
 export type Profile = CollectionEntry<'profile'>['data'];
 export type Skill =
@@ -66,13 +67,17 @@ export interface HomeContent {
   history: Project[];
   /** Home 대표 프로젝트. featuredOrder 순서. */
   projects: Project[];
+  /** 대표 프로젝트 행의 기간 막대(T24). 축은 Projects 목록과 같다. */
+  timeline: Timeline;
 }
 
 export interface ProjectsContent {
-  /** 대표 프로젝트. featuredOrder 순서. */
-  featured: Project[];
-  /** 대표가 아닌 프로젝트. order 순서. */
-  others: Project[];
+  /** 실무 프로젝트(src/content/project-history.ts의 professionalSlugs). 시작이 늦은 순. */
+  work: Project[];
+  /** 그 밖의 프로젝트(개인 개발). featuredOrder·order 순서. */
+  personal: Project[];
+  /** 기간 타임라인(T24)의 축과 막대 */
+  timeline: Timeline;
 }
 
 /** 상세 페이지 하단 이전·다음 링크에 쓰는 프로젝트 요약. */
@@ -81,6 +86,11 @@ export type ProjectLink = Pick<Project, 'slug' | 'title'>;
 /** 프로젝트 상세 페이지 하나. 이전·다음은 목록 표시 순서를 따르고 끝과 처음이 이어진다. */
 export interface ProjectPage {
   project: Project;
+  /** 목록 표시 순서에서 몇 번째인지(1부터)와 전체 수 */
+  position: number;
+  total: number;
+  /** 기간 막대(T24). 축의 연도와, 기간이 연월이 아니면 null인 막대 */
+  timeline: { years: number[]; bar: TimelineBar | null };
   /** 전체가 2건이면 이전과 다음이 같으므로 이전을 두지 않는다. */
   prev?: ProjectLink;
   next: ProjectLink;
@@ -518,17 +528,11 @@ function getProfile(profiles: Map<Locale, Profile>, locale: Locale): Profile {
   return profile;
 }
 
-/** 목록 표시 순서로 나눈 프로젝트: 대표(featuredOrder 순) → 그 밖(order 순). */
-function sortProjects(projects: Project[]): ProjectsContent {
-  return {
-    featured: projects
-      .filter((p) => p.featuredOrder !== undefined)
-      .toSorted((a, b) => (a.featuredOrder ?? 0) - (b.featuredOrder ?? 0)),
-    others: projects
-      .filter((p) => p.featuredOrder === undefined)
-      .toSorted((a, b) => (a.order ?? 0) - (b.order ?? 0)),
-  };
-}
+/** 대표 프로젝트(featuredOrder 순). Home 대표 프로젝트에 쓴다. */
+const featuredProjects = (projects: Project[]) =>
+  projects
+    .filter((p) => p.featuredOrder !== undefined)
+    .toSorted((a, b) => (a.featuredOrder ?? 0) - (b.featuredOrder ?? 0));
 
 /** 「2026.08 – 現在」 형식의 기간에서 시작 연월을 비교용 숫자(202608)로 만든다. */
 const periodStart = (period: string): number => {
@@ -570,7 +574,22 @@ export async function getHomeContent(locale: Locale): Promise<HomeContent> {
     },
     current,
     history,
-    projects: sortProjects(projects).featured,
+    projects: featuredProjects(projects),
+    timeline: buildTimeline(projects),
+  };
+}
+
+/** 목록 표시 순서(T24): 실무 프로젝트는 시작이 늦은 순, 그 밖(개인 개발)은 featuredOrder·order 순. */
+function listProjects(projects: Project[]): ProjectsContent {
+  const rank = (p: Project) => p.featuredOrder ?? p.order ?? 0;
+  return {
+    work: projects
+      .filter((p) => professionalSlugs.has(p.slug))
+      .toSorted((a, b) => periodStart(b.period) - periodStart(a.period)),
+    personal: projects
+      .filter((p) => !professionalSlugs.has(p.slug))
+      .toSorted((a, b) => rank(a) - rank(b)),
+    timeline: buildTimeline(projects),
   };
 }
 
@@ -578,13 +597,13 @@ export async function getProjectsContent(
   locale: Locale,
 ): Promise<ProjectsContent> {
   const content = await loadContent();
-  return sortProjects(content.projects[locale]);
+  return listProjects(content.projects[locale]);
 }
 
 export async function getProjectPages(locale: Locale): Promise<ProjectPage[]> {
   const content = await loadContent();
-  const { featured, others } = sortProjects(content.projects[locale]);
-  const ordered = [...featured, ...others];
+  const { work, personal, timeline } = listProjects(content.projects[locale]);
+  const ordered = [...work, ...personal];
   const link = ({ slug, title }: Project): ProjectLink => ({ slug, title });
   // 대표 프로젝트가 2개 이상이므로(loadContent 검사) ordered는 2건 이상이다.
   return ordered.map((project, index) => {
@@ -592,6 +611,12 @@ export async function getProjectPages(locale: Locale): Promise<ProjectPage[]> {
     const next = ordered[(index + 1) % ordered.length];
     return {
       project,
+      position: index + 1,
+      total: ordered.length,
+      timeline: {
+        years: timeline.years,
+        bar: timeline.bars[project.slug] ?? null,
+      },
       prev: prev === next ? undefined : link(prev),
       next: link(next),
     };

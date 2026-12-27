@@ -11,17 +11,13 @@ import '../styles/view-transitions.css';
 
 type Props = ProjectPage & { locale: Locale };
 
-const { locale, project, prev, next } = Astro.props;
+const { locale, ...page } = Astro.props;
+const { project } = page;
 // <title>은 문절 배열이면 이어 붙인 문자열을 쓴다.
 const title =
   typeof project.title === 'string' ? project.title : project.title.join('');
 ---
 
 <BaseLayout locale={locale} title={title} description={project.summary}>
-  <ProjectDetailPage
-    locale={locale}
-    project={project}
-    prev={prev}
-    next={next}
-  />
+  <ProjectDetailPage locale={locale} {...page} />
 </BaseLayout>

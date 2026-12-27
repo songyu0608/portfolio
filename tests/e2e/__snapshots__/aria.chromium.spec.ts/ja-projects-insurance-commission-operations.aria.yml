@@ -25,6 +25,7 @@
 - main:
     - link "プロジェクト一覧":
         - /url: /ja/projects/
+    - paragraph: 全8件中2件目
     - heading "保険代理店向け委託手数料の調査・補正" [level=1]
     - paragraph: 契約と委託手数料の不整合を調査し、既知の事象の補正データ作成と新規事象の切り分けを担当しました。
     - term: 期間
@@ -61,10 +62,10 @@
         - term: 既存プログラムの改修支援・レビュー
         - definition: COBOL
     - navigation "ほかのプロジェクト":
-        - link "前のプロジェクト 放送向け選挙開票速報の運用":
+        - link "前のプロジェクト 経営分析基盤のETL改修":
+            - /url: /ja/projects/data-platform/
+        - link "次のプロジェクト 放送向け選挙開票速報の運用":
             - /url: /ja/projects/election-results-operations/
-        - link "次のプロジェクト Udemyクイズの日本語翻訳拡張":
-            - /url: /ja/projects/udemy-quiz-translator/
 - contentinfo:
     - list "連絡先":
         - listitem:

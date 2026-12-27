@@ -25,6 +25,7 @@
 - main:
     - link "プロジェクト一覧":
         - /url: /ja/projects/
+    - paragraph: 全8件中1件目
     - paragraph: 代表プロジェクト
     - heading "経営分析基盤のETL改修" [level=1]
     - paragraph: 経営分析基盤のETL改修で、既存ジョブの調査、集計ロジックの改修、SQLによる結果の検証を担当しました。
@@ -81,8 +82,8 @@
     - navigation "ほかのプロジェクト":
         - link "前のプロジェクト Udemyクイズの日本語翻訳拡張":
             - /url: /ja/projects/udemy-quiz-translator/
-        - link "次のプロジェクト 法律情報検索のAPI開発とSQL改善":
-            - /url: /ja/projects/legal-search/
+        - link "次のプロジェクト 保険代理店向け委託手数料の調査・補正":
+            - /url: /ja/projects/insurance-commission-operations/
 - contentinfo:
     - list "連絡先":
         - listitem:

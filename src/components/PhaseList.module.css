@@ -1,64 +1,100 @@
+/* 担当工程(T24, docs/DESIGN.md §7). 원 5개를 선으로 잇는다. 이웃한 두 공정을 모두 맡았을 때만 사이 선이 accent다.
+   좁은 칸(34rem 미만, 컨테이너 쿼리: 부모가 container-type을 준다)에서는 세로로 쌓는다. 영어 공정 이름
+   (Requirements·Development)이 5칸 가로 배치에서 잘리지 않게 하기 위함이다(T15에서 칸 모양으로 겪은 문제). */
 .list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.phase {
-  display: inline-flex;
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: var(--space-1);
-  padding: 0.125rem var(--space-2);
-  border: 1px dashed var(--color-text-muted);
-  border-radius: var(--radius-button);
+  gap: var(--space-2);
   color: var(--color-text-muted);
   font-size: var(--font-size-label);
-  line-height: 1.5;
+  text-align: center;
 }
 
-.handled {
-  border-style: solid;
-  border-color: var(--color-accent);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+.on {
+  color: var(--color-text);
   font-weight: 700;
 }
 
-.check {
+/* 앞 공정과 잇는 선. 첫 공정에는 없다. */
+.step + .step::before {
+  content: '';
+  position: absolute;
+  top: calc(1rem - 1px);
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--color-border);
+}
+
+.on + .on::before {
+  background: var(--color-accent);
+}
+
+.dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
   flex: none;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 2px dashed var(--color-text-muted);
+  border-radius: var(--radius-pill);
+  background: var(--color-background);
+  color: var(--color-on-accent);
+}
+
+.on .dot {
+  border-style: solid;
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+.check {
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
 }
 
-/* size="detail": 프로젝트 상세 개요. card는 기본 모양 그대로다. */
-.detail {
-  gap: var(--space-2);
+.label {
+  overflow-wrap: anywhere;
 }
 
-.detail .phase {
-  padding: var(--space-2) var(--space-3);
-  font-size: var(--font-size-small);
-}
-
-.detail .check {
-  width: 14px;
-  height: 14px;
-}
-
-/* 5칸 같은 폭 그리드는 1024px부터다. 640~1023px에서는 영어 공정 이름(Requirements 등)이 칸에 들어가지 않아
-   잘리고, 텍스트 간격(WCAG 1.4.12)을 넓히면 더 넘친다(T15 E2E에서 발견). 그 폭에서는 375px처럼 내용 폭 칸이 줄바꿈한다. */
-@media (min-width: 64rem) {
-  .detail {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+@container (max-width: 34rem) {
+  .list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
   }
 
-  .detail .phase {
-    padding-inline: var(--space-1);
+  .step {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .step + .step::before {
+    top: auto;
+    right: auto;
+    bottom: calc(100% - 0.125rem);
+    left: calc(1rem - 1px);
+    width: 2px;
+    height: calc(var(--space-3) + 0.25rem);
+  }
+}
+
+@media (forced-colors: active) {
+  .on .dot {
+    background: CanvasText;
+    color: Canvas;
+    forced-color-adjust: none;
   }
 }

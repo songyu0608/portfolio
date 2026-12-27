@@ -24,6 +24,6 @@ const [content, projects] = await Promise.all([
   <AboutPage
     locale={locale}
     {...content}
-    projects={[...projects.featured, ...projects.others]}
+    projects={[...projects.work, ...projects.personal]}
   />
 </BaseLayout>

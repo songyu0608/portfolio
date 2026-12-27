@@ -97,23 +97,12 @@
                     - heading "ETL for Management Reporting" [level=3]:
                         - link "ETL for Management Reporting":
                             - /url: /en/projects/data-platform/
+                    - paragraph: /\d+\.\d+ – Present Featured projects/
                     - paragraph: I investigated existing ETL jobs for a management reporting platform, updated their aggregation logic, and verified the results with SQL.
-                    - term: Period
-                    - definition: /\d+\.\d+ – Present/
-                    - term: Phases
-                    - definition:
-                        - list:
-                            - listitem: Requirements (not handled)
-                            - listitem: Design (handled)
-                            - listitem: Development (handled)
-                            - listitem: Testing (handled)
-                            - listitem: Operations (not handled)
                     - term: Role
                     - definition: ETL developer
-                    - term: Results
-                    - definition:
-                        - list:
-                            - listitem: I used sample data to verify that the aggregation results matched the expected values.
+                    - term: Phases
+                    - definition: Design · Development · Testing
                     - term: Tech
                     - definition:
                         - list:
@@ -135,23 +124,12 @@
                     - heading "API Development and SQL Tuning for Legal Search" [level=3]:
                         - link "API Development and SQL Tuning for Legal Search":
                             - /url: /en/projects/legal-search/
+                    - paragraph: /\d+\.\d+ – \d+\.\d+ Featured projects/
                     - paragraph: I designed, implemented and tested a web API for external systems and investigated slow searches.
-                    - term: Period
-                    - definition: /\d+\.\d+ – \d+\.\d+/
-                    - term: Phases
-                    - definition:
-                        - list:
-                            - listitem: Requirements (not handled)
-                            - listitem: Design (handled)
-                            - listitem: Development (handled)
-                            - listitem: Testing (handled)
-                            - listitem: Operations (not handled)
                     - term: Role
                     - definition: Developer
-                    - term: Results
-                    - definition:
-                        - list:
-                            - listitem: I repeated the affected searches to check response times, result counts and ordering.
+                    - term: Phases
+                    - definition: Design · Development · Testing
                     - term: Tech
                     - definition:
                         - list:
@@ -167,23 +145,12 @@
                     - heading "Screen and Report Design for a Newspaper Archive" [level=3]:
                         - link "Screen and Report Design for a Newspaper Archive":
                             - /url: /en/projects/newspaper-archive/
+                    - paragraph: /\d+\.\d+ – \d+\.\d+ Featured projects/
                     - paragraph: I gathered requirements and designed screens and reports for a shared archive of articles, photos and videos.
-                    - term: Period
-                    - definition: /\d+\.\d+ – \d+\.\d+/
-                    - term: Phases
-                    - definition:
-                        - list:
-                            - listitem: Requirements (handled)
-                            - listitem: Design (handled)
-                            - listitem: Development (not handled)
-                            - listitem: Testing (not handled)
-                            - listitem: Operations (not handled)
                     - term: Role
                     - definition: Deputy team lead
-                    - term: Results
-                    - definition:
-                        - list:
-                            - listitem: I revised mockups in meetings to compare the publishers’ requests and recorded the agreed fields and layouts in the designs.
+                    - term: Phases
+                    - definition: Requirements · Design
                     - term: Tech
                     - definition:
                         - list:

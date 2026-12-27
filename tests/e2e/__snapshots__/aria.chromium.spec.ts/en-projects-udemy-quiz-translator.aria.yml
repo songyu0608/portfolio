@@ -25,6 +25,7 @@
 - main:
     - link "All projects":
         - /url: /en/projects/
+    - paragraph: Project 8 of 8
     - heading "Japanese Translation Extension for Udemy Quizzes" [level=1]
     - paragraph: A Chrome extension that displays Japanese translations for English Udemy quizzes.
     - term: Period
@@ -59,8 +60,8 @@
         - term: Implementation
         - definition: JavaScript / Chrome Extensions / Chrome Translator API
     - navigation "More projects":
-        - link "Previous project Investigating Insurance Agency Commission Discrepancies":
-            - /url: /en/projects/insurance-commission-operations/
+        - link "Previous project Approver Lookup for School Staff Leave":
+            - /url: /en/projects/staff-leave-approval/
         - link "Next project ETL for Management Reporting":
             - /url: /en/projects/data-platform/
 - contentinfo:

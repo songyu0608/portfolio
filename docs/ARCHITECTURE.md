@@ -46,12 +46,11 @@ Cloudflare Workers (정적 자산)
 │  ├─ lib/seo.ts                 ← 절대 URL·hreflang 묶음·OG 값(T13, <head>와 sitemap·robots가 함께 씀, 아래 "SEO")
 │  ├─ layouts/                   ← .astro: 콘텐츠 조회·<head>·페이지 스크립트(아래 "화면 컴포넌트와 스타일")
 │  │  ├─ BaseLayout.astro        ← 문서 골격, 전역 CSS·글꼴 로드·글꼴 preload, 테마 첫 적용 인라인 스크립트, SEO 태그(canonical·hreflang·OG·파비콘, `noindex` prop), 헤더·푸터, 헤더 스크립트
-│  │  ├─ HomeLayout.astro / AboutLayout.astro / ProjectsLayout.astro / ProjectDetailLayout.astro / ContactLayout.astro / NotFoundLayout.astro ← 페이지 진입점
-│  │  └─ scripts/CardTiltScript.astro ← 카드 틸트 <script>를 Home·Projects가 함께 쓰는 한 곳(인라인 유지)
+│  │  └─ HomeLayout.astro / AboutLayout.astro / ProjectsLayout.astro / ProjectDetailLayout.astro / ContactLayout.astro / NotFoundLayout.astro ← 페이지 진입점
 │  ├─ components/                ← React 화면 컴포넌트(.tsx) + CSS Modules(.module.css). 빌드 때 HTML로만 렌더
 │  │  ├─ SiteHeader / SiteFooter / LanguageSwitch / ThemeToggle / CommandButton
-│  │  ├─ SkillTag / ProjectCard  ← 여러 페이지가 쓰는 기술 태그·프로젝트 카드
-│  │  ├─ PhaseList               ← 担当工程 표시(카드·프로젝트 상세)
+│  │  ├─ SkillTag / ProjectTimeline ← 여러 페이지가 쓰는 기술 태그·프로젝트 기간 타임라인(T24)
+│  │  ├─ PhaseList               ← 担当工程 단계(프로젝트 상세)
 │  │  ├─ CareerTimeline / SkillStack / CertificationList ← About 화면 부품
 │  │  ├─ Phrases                 ← 일본어 문절 단위 줄바꿈 출력(docs/DESIGN.md §2)
 │  │  ├─ pages/                  ← 페이지 본문(HomePage·AboutPage·ProjectsPage·ProjectDetailPage·ContactPage·NotFoundPage). 언어와 콘텐츠를 props로 받음
@@ -60,7 +59,7 @@ Cloudflare Workers (정적 자산)
 │  ├─ scripts/site-header.ts    ← 헤더 스크립트: 테마 버튼 처리 + 팔레트 런처 import(모든 페이지, T12에서 SiteHeader의 <script>를 옮김)
 │  ├─ scripts/command-launcher.ts ← ⌘K / Ctrl+K·헤더 버튼 → 처음 열 때 팔레트 UI 동적 import(T10)
 │  ├─ scripts/hero-decode.ts    ← Home 한 줄 소개 디코딩(컨셉 1, T08)
-│  ├─ scripts/card-tilt.ts      ← 프로젝트 카드 틸트(컨셉 2, T08)
+│  ├─ scripts/project-filter.ts ← Projects 기간 타임라인의 기술 칩(T24. T08 카드 틸트를 대체)
 │  ├─ scripts/copy-button.ts    ← Contact 메일 복사(T07, T12에서 ContactPage의 <script>를 옮김)
 │  ├─ styles/                   ← tokens.css(디자인 토큰), global.css(전역 스타일), view-transitions.css(카드 → 상세 전환, Home·Projects·상세만)
 │  └─ pages/
@@ -109,10 +108,10 @@ Workers 함수는 T18부터 추가한다. T17까지는 정적 자산만 배포�
 - 화면은 React 함수 컴포넌트(`src/components/**/*.tsx`)다. `client:*` 지시어 없이 `.astro`에서 렌더하므로 `@astrojs/react`가 빌드 때 HTML로만 만들고 브라우저 JS는 없다(A11). 브라우저에서 실행하는 React는 `src/components/interactive/`(T10)뿐이다.
 - 역할 분담: `.astro`(`src/pages/`, `src/layouts/`)는 라우팅, 콘텐츠 조회(`src/lib/content.ts`의 `get*Content`, async), `<head>`, 페이지 스크립트를 맡는다. React 컴포넌트는 props만 받아 그리는 동기 함수이고, `src/lib/content.ts`에서는 타입만 가져온다. 문구는 `src/i18n/ui.ts`, 경로는 `src/i18n/paths.ts`(내부에서 `astro:i18n`), 担当工程 순서는 `src/content.config.ts`의 `PHASES` 상수를 그대로 쓴다. 지금 페이지 경로는 `BaseLayout`이 `Astro.url.pathname`을 `pathname` prop으로 넘긴다.
 - React 안에는 React만 넣는다. Astro 마크업을 children으로 넘기면 `@astrojs/react`가 `<astro-static-slot>` 요소로 감싸 DOM이 바뀐다. React 컴포넌트는 `<title>`·`<meta>`·`<link>`를 렌더하지 않는다(React 19가 `<head>`로 옮기고, Astro 렌더러가 React 출력의 `<link rel="preload|stylesheet…">`를 지움).
-- 스타일은 컴포넌트와 같은 이름의 CSS Modules(`*.module.css`)다. 클래스 이름은 짧은 camelCase이고 Vite가 파일마다 `_name_hash_n` 형태로 바꾼다. 전역 클래스(`global.css`의 `container`·`card`·`button`·`tag`·`tag-list`·`project-grid`·`sr-only` 등)는 문자열 그대로 쓰고, 여러 클래스는 `src/lib/cx.ts`로 합친다. 스크립트가 붙이는 상태 클래스(`is-tilting`, `is-decoding`)와 만드는 요소(`decode-overlay`), 문서 상태(`html.js`, `:root[data-theme]`)는 `:global(...)`로 쓴다. `@keyframes` 이름도 바뀌므로 쓰는 파일 안에 둔다.
+- 스타일은 컴포넌트와 같은 이름의 CSS Modules(`*.module.css`)다. 클래스 이름은 짧은 camelCase이고 Vite가 파일마다 `_name_hash_n` 형태로 바꾼다. 전역 클래스(`global.css`의 `container`·`card`·`button`·`tag`·`tag-list`·`project-grid`·`sr-only` 등)는 문자열 그대로 쓰고, 여러 클래스는 `src/lib/cx.ts`로 합친다. 스크립트가 붙이는 상태 클래스(`is-decoding`)와 만드는 요소(`decode-overlay`), 문서 상태(`html.js`, `:root[data-theme]`)는 `:global(...)`로 쓴다. `@keyframes` 이름도 바뀌므로 쓰는 파일 안에 둔다.
 - 스크립트는 클래스가 아니라 `data-*` 속성으로 요소를 찾는다: `[data-tilt]`(카드 틸트), `[data-decode]`(디코딩), `[data-theme-toggle]`(테마 버튼), `[data-command-palette]`(팔레트 버튼), `[data-copy]`·`[data-copy-area]`·`[data-copy-status]`(메일 복사).
 - CSS 순서: CSS Modules 클래스는 선택자 하나라서 Astro scoped style(`.x[data-astro-cid-…]`, 클래스 + 속성)보다 명시도가 낮다. 같은 요소에 전역 클래스와 함께 쓰는 곳(예: `project-grid` + 페이지의 `.body`의 `margin-top`)은 CSS 순서로 결과가 정해지므로, 페이지 진입점은 `BaseLayout`을 화면 컴포넌트보다 먼저 import해 전역 CSS가 앞에 오게 한다(T12 구현 중 Projects·About에서 순서가 바뀌어 `margin-top`이 사라진 것을 캡처 비교로 찾음).
-  - T15 확인(2026-10-31, Astro 7.4.4): 지금 빌드는 레이아웃 6개 모두 import 순서를 바꿔도 `dist/`가 같다. 전역 CSS(`BaseLayout.*.css`)가 항상 먼저 오고 페이지 CSS는 인라인 `<style>`(또는 `inlineStylesheets: 'never'`에서도 뒤의 `<link>`)로 붙는다. 그래도 규칙은 유지하고, 결과(About 첫 `.tag-list` 위 여백 12px, Projects `.project-grid` 24px)는 E2E(`tests/e2e/layout.chromium.spec.ts`)가 지킨다.
+  - T15 확인(2026-10-31, Astro 7.4.4): 지금 빌드는 레이아웃 6개 모두 import 순서를 바꿔도 `dist/`가 같다. 전역 CSS(`BaseLayout.*.css`)가 항상 먼저 오고 페이지 CSS는 인라인 `<style>`(또는 `inlineStylesheets: 'never'`에서도 뒤의 `<link>`)로 붙는다. 그래도 규칙은 유지하고, 결과(About 첫 `.tag-list` 위 여백 12px, Projects 개인 개발 `.project-grid` 24px)는 E2E(`tests/e2e/layout.chromium.spec.ts`)가 지킨다.
 - 페이지 스크립트: 디코딩은 `HomeLayout`, 카드 틸트는 `scripts/CardTiltScript.astro`(Home·Projects가 함께 씀), 메일 복사는 `ContactLayout`이 `<script>`로 넣는다. 같은 모듈을 두 레이아웃의 `<script>`에서 각각 import하면 Vite가 공유 청크(외부 파일)로 떼어 내 페이지가 받는 JS 파일이 늘어나므로, 여러 페이지가 쓰는 스크립트는 `<script>` 하나를 가진 작은 `.astro`에 둔다.
 - 검증 방법(T12): main과 같은 Playwright 조건으로 전체 페이지 캡처 45장과 18페이지 `ariaSnapshot()`을 비교해 모두 같았다(`docs/tasks/T12-react-components.md` "확인 방법").
 

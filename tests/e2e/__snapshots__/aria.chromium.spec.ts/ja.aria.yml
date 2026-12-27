@@ -97,23 +97,12 @@
                     - heading "経営分析基盤のETL改修" [level=3]:
                         - link "経営分析基盤のETL改修":
                             - /url: /ja/projects/data-platform/
+                    - paragraph: /\d+\.\d+ – 現在 代表プロジェクト/
                     - paragraph: 経営分析基盤のETL改修で、既存ジョブの調査、集計ロジックの改修、SQLによる結果の検証を担当しました。
-                    - term: 期間
-                    - definition: /\d+\.\d+ – 現在/
-                    - term: 担当工程
-                    - definition:
-                        - list:
-                            - listitem: 要件定義 （担当外）
-                            - listitem: 設計 （担当）
-                            - listitem: 開発 （担当）
-                            - listitem: テスト （担当）
-                            - listitem: 運用 （担当外）
                     - term: 役割
                     - definition: ETL開発メンバー
-                    - term: 成果
-                    - definition:
-                        - list:
-                            - listitem: サンプルデータを使い、集計結果が期待値と一致することを確認しました。
+                    - term: 担当工程
+                    - definition: 設計 · 開発 · テスト
                     - term: 技術
                     - definition:
                         - list:
@@ -135,23 +124,12 @@
                     - heading "法律情報検索のAPI開発とSQL改善" [level=3]:
                         - link "法律情報検索のAPI開発とSQL改善":
                             - /url: /ja/projects/legal-search/
+                    - paragraph: /\d+\.\d+ – \d+\.\d+ 代表プロジェクト/
                     - paragraph: 外部連携用Web APIの詳細設計・実装・テストを担当し、検索の遅延を調査しました。
-                    - term: 期間
-                    - definition: /\d+\.\d+ – \d+\.\d+/
-                    - term: 担当工程
-                    - definition:
-                        - list:
-                            - listitem: 要件定義 （担当外）
-                            - listitem: 設計 （担当）
-                            - listitem: 開発 （担当）
-                            - listitem: テスト （担当）
-                            - listitem: 運用 （担当外）
                     - term: 役割
                     - definition: 開発メンバー
-                    - term: 成果
-                    - definition:
-                        - list:
-                            - listitem: テストで遅延した条件を再測定し、応答時間と、検索結果の件数・並び順を確認しました。
+                    - term: 担当工程
+                    - definition: 設計 · 開発 · テスト
                     - term: 技術
                     - definition:
                         - list:
@@ -167,23 +145,12 @@
                     - heading "新聞統合アーカイブの画面・帳票設計" [level=3]:
                         - link "新聞統合アーカイブの画面・帳票設計":
                             - /url: /ja/projects/newspaper-archive/
+                    - paragraph: /\d+\.\d+ – \d+\.\d+ 代表プロジェクト/
                     - paragraph: 記事・写真・動画を扱う統合アーカイブの要件定義と基本設計を担当しました。
-                    - term: 期間
-                    - definition: /\d+\.\d+ – \d+\.\d+/
-                    - term: 担当工程
-                    - definition:
-                        - list:
-                            - listitem: 要件定義 （担当）
-                            - listitem: 設計 （担当）
-                            - listitem: 開発 （担当外）
-                            - listitem: テスト （担当外）
-                            - listitem: 運用 （担当外）
                     - term: 役割
                     - definition: サブリーダー
-                    - term: 成果
-                    - definition:
-                        - list:
-                            - listitem: 会議中に画面案を変更して各社の要望を照合し、合意した項目と配置を設計書に反映しました。
+                    - term: 担当工程
+                    - definition: 要件定義 · 設計
                     - term: 技術
                     - definition:
                         - list:

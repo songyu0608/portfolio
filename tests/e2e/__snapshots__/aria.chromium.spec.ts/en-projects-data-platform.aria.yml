@@ -25,6 +25,7 @@
 - main:
     - link "All projects":
         - /url: /en/projects/
+    - paragraph: Project 1 of 8
     - paragraph: Featured projects
     - heading "ETL for Management Reporting" [level=1]
     - paragraph: I investigated existing ETL jobs for a management reporting platform, updated their aggregation logic, and verified the results with SQL.
@@ -81,8 +82,8 @@
     - navigation "More projects":
         - link "Previous project Japanese Translation Extension for Udemy Quizzes":
             - /url: /en/projects/udemy-quiz-translator/
-        - link "Next project API Development and SQL Tuning for Legal Search":
-            - /url: /en/projects/legal-search/
+        - link "Next project Investigating Insurance Agency Commission Discrepancies":
+            - /url: /en/projects/insurance-commission-operations/
 - contentinfo:
     - list "Contact":
         - listitem:

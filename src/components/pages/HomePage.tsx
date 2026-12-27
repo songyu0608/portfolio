@@ -21,7 +21,7 @@ import HomeMotto from '../HomeMotto';
 import NameField from '../NameField';
 import Phrases from '../Phrases';
 import ProfileMark from '../ProfileMark';
-import ProjectCard from '../ProjectCard';
+import ProjectTimeline from '../ProjectTimeline';
 import SkillTag from '../SkillTag';
 import styles from './HomePage.module.css';
 
@@ -118,6 +118,7 @@ export default function HomePage({
   current,
   history,
   projects,
+  timeline,
 }: Props) {
   const text = ui[locale].home;
   const contactText = ui[locale].contact;
@@ -297,13 +298,12 @@ export default function HomePage({
           intro={text.projects.intro}
           link={{ href: href('projects'), label: text.projects.all }}
         />
-        <ul className="project-grid" data-count={projects.length}>
-          {projects.map((project) => (
-            <li key={project.slug}>
-              <ProjectCard locale={locale} project={project} />
-            </li>
-          ))}
-        </ul>
+        <ProjectTimeline
+          locale={locale}
+          projects={projects}
+          timeline={timeline}
+          heading="h3"
+        />
       </section>
 
       <section className={styles.history} aria-labelledby="home-history-title">

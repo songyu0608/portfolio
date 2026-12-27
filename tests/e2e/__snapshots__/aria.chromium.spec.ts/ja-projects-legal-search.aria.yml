@@ -25,6 +25,7 @@
 - main:
     - link "プロジェクト一覧":
         - /url: /ja/projects/
+    - paragraph: 全8件中6件目
     - paragraph: 代表プロジェクト
     - heading "法律情報検索のAPI開発とSQL改善" [level=1]
     - paragraph: 外部連携用Web APIの詳細設計・実装・テストを担当し、検索の遅延を調査しました。
@@ -66,10 +67,10 @@
         - term: 開発環境
         - definition: Java / PHP / Spring Framework / PostgreSQL / Apache Tomcat
     - navigation "ほかのプロジェクト":
-        - link "前のプロジェクト 経営分析基盤のETL改修":
-            - /url: /ja/projects/data-platform/
-        - link "次のプロジェクト 新聞統合アーカイブの画面・帳票設計":
+        - link "前のプロジェクト 新聞統合アーカイブの画面・帳票設計":
             - /url: /ja/projects/newspaper-archive/
+        - link "次のプロジェクト 教職員給与・休暇管理の承認者検索":
+            - /url: /ja/projects/staff-leave-approval/
 - contentinfo:
     - list "連絡先":
         - listitem:

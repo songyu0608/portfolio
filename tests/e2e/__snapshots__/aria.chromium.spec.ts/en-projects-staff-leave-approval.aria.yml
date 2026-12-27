@@ -25,6 +25,7 @@
 - main:
     - link "All projects":
         - /url: /en/projects/
+    - paragraph: Project 7 of 8
     - heading "Approver Lookup for School Staff Leave" [level=1]
     - paragraph: I implemented and tested leave request and approval screens and APIs in a school staff payroll and leave system.
     - term: Period
@@ -64,10 +65,10 @@
         - term: Test data preparation
         - definition: Oracle SQL
     - navigation "More projects":
-        - link "Previous project Screen and Report Design for a Newspaper Archive":
-            - /url: /en/projects/newspaper-archive/
-        - link "Next project Customer ID Integration for Automotive Services":
-            - /url: /en/projects/customer-id-integration/
+        - link "Previous project API Development and SQL Tuning for Legal Search":
+            - /url: /en/projects/legal-search/
+        - link "Next project Japanese Translation Extension for Udemy Quizzes":
+            - /url: /en/projects/udemy-quiz-translator/
 - contentinfo:
     - list "Contact":
         - listitem:

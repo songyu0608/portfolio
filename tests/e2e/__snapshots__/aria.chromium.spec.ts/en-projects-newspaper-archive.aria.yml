@@ -25,6 +25,7 @@
 - main:
     - link "All projects":
         - /url: /en/projects/
+    - paragraph: Project 5 of 8
     - paragraph: Featured projects
     - heading "Screen and Report Design for a Newspaper Archive" [level=1]
     - paragraph: I gathered requirements and designed screens and reports for a shared archive of articles, photos and videos.
@@ -62,10 +63,10 @@
         - term: Screen and report specifications
         - definition: Excel
     - navigation "More projects":
-        - link "Previous project API Development and SQL Tuning for Legal Search":
+        - link "Previous project Customer ID Integration for Automotive Services":
+            - /url: /en/projects/customer-id-integration/
+        - link "Next project API Development and SQL Tuning for Legal Search":
             - /url: /en/projects/legal-search/
-        - link "Next project Approver Lookup for School Staff Leave":
-            - /url: /en/projects/staff-leave-approval/
 - contentinfo:
     - list "Contact":
         - listitem:

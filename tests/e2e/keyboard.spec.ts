@@ -26,7 +26,7 @@ function readFocus(page: Page): Promise<Stop | null> {
     if (!(el instanceof HTMLElement) || el === document.body) return null;
     const all = document.getElementsByTagName('*');
     const rect = el.getBoundingClientRect();
-    const card = el.closest('.project-grid article');
+    const card = el.closest('article[data-project]');
     const documentRect = (box: DOMRect) => ({
       top: box.top + window.scrollY,
       bottom: box.bottom + window.scrollY,
