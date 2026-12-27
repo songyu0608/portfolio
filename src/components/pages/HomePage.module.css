@@ -97,14 +97,15 @@
   color: var(--color-accent);
 }
 
-/* BUILD 뒤 커서 블록(장식). reduced-motion에서는 깜빡이지 않는다. */
+/* BUILD 뒤 커서 블록(장식). 4번(약 4.4초) 깜빡이고 멈춘다(WCAG 2.2.2, 5초 이내). reduced-motion에서는
+   깜빡이지 않는다. */
 .cursor {
   display: inline-block;
   width: 0.42em;
   height: 0.72em;
   margin-left: 0.06em;
   background: var(--color-accent);
-  animation: blink 1.1s steps(1) infinite;
+  animation: blink 1.1s steps(1) 4;
 }
 
 @keyframes blink {
