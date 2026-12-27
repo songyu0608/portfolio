@@ -5,7 +5,7 @@
 | 단계 | 8 |
 | 선행 작업 | T17 |
 | 담당 | claude |
-| 상태 | in-progress |
+| 상태 | done |
 | 브랜치 | `claude/project-thread-laz9tw` (실행 환경이 강제한 이름. PR 제목에 T21) |
 
 ## 목표
@@ -52,12 +52,12 @@ Home을 큰 표어, 번호를 붙인 섹션, 숫자 띠, 어두운 연락 띠로
 
 ## 완료 조건
 
-- [ ] `pnpm format:check`, `pnpm lint`, `pnpm check`, `pnpm build` 통과
-- [ ] `pnpm test`(CI 3개 브라우저) 통과, 접근성 트리 기준 갱신 diff를 PR에 올림
-- [ ] 320·375·1280px에서 가로 넘침 0, 라이트·다크·reduced-motion 캡처 확인
-- [ ] 히어로 연락 버튼 3개·한 줄 소개 디코딩·카드 틸트가 그대로 동작
-- [ ] Lighthouse CI 기준 통과
-- [ ] `docs/PLAN.md`의 진행 상태와 작업 지시서 표 갱신
+- [x] `pnpm format:check`, `pnpm lint`, `pnpm check`, `pnpm build` 통과
+- [x] `pnpm test`(CI 3개 브라우저) 통과, 접근성 트리 기준 갱신 diff를 PR에 올림
+- [x] 320·375·1280px에서 가로 넘침 0, 라이트·다크·reduced-motion 캡처 확인
+- [x] 히어로 연락 버튼 3개·한 줄 소개 디코딩·카드 틸트가 그대로 동작
+- [x] Lighthouse CI 기준 통과
+- [x] `docs/PLAN.md`의 진행 상태와 작업 지시서 표 갱신
 
 ## 확인 방법
 
