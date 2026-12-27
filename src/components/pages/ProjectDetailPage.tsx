@@ -1,8 +1,9 @@
-// 프로젝트 상세: 목록으로 돌아가는 링크 → 머리 → 개요 상자 → 課題・設計・結果・技術 → 이전·다음 프로젝트.
-// 배치 규칙은 docs/DESIGN.md §7. 콘텐츠 값은 상세 레이아웃(src/layouts/ProjectDetailLayout.astro)이
+// 프로젝트 상세(T24 패널형): 위 줄(목록으로 돌아가는 링크·순번) → 머리 → 개요(期間·役割·チーム, 기간 막대,
+// 担当工程, 技術) → 課題・設計・結果・技術 단계 → 이전·다음 프로젝트. 배치 규칙은 docs/DESIGN.md §7. 콘텐츠 값은 상세 레이아웃(src/layouts/ProjectDetailLayout.astro)이
 // getStaticPaths의 props(src/lib/content.ts의 getProjectPages)를 넘기고, UI 문구는 src/i18n/ui.ts에서 가져온다.
 import { localizePath, localizeProjectPath } from '../../i18n/paths';
 import { ui, type Locale } from '../../i18n/ui';
+import type { CSSProperties } from 'react';
 import { cx } from '../../lib/cx';
 import type { ProjectPage } from '../../lib/content';
 import PhaseList from '../PhaseList';
@@ -15,9 +16,14 @@ type Props = ProjectPage & { locale: Locale };
 export default function ProjectDetailPage({
   locale,
   project,
+  position,
+  total,
+  timeline,
   prev,
   next,
 }: Props) {
+  const pad = (value: number) => String(value).padStart(2, '0');
+  const bar = timeline.bar;
   const text = ui[locale].project;
   const detail = text.detail;
   const sections = [
@@ -33,10 +39,15 @@ export default function ProjectDetailPage({
 
   return (
     <div className={cx(styles.root, 'container')}>
-      <a className={styles.back} href={localizePath(locale, 'projects')}>
-        <span aria-hidden="true">←</span>
-        {detail.back}
-      </a>
+      <div className={styles.topBar}>
+        <a className={styles.back} href={localizePath(locale, 'projects')}>
+          <span aria-hidden="true">←</span>
+          {detail.back}
+        </a>
+        <p className={styles.position} aria-hidden="true">
+          <span>{pad(position)}</span> / {pad(total)}
+        </p>
+      </div>
 
       <header className={styles.head}>
         {project.featuredOrder !== undefined && (
@@ -55,7 +66,7 @@ export default function ProjectDetailPage({
         </div>
         <div>
           <dt>{text.role}</dt>
-          <dd>{project.role}</dd>
+          <dd className={styles.role}>{project.role}</dd>
         </div>
         {project.team && (
           <div>
@@ -63,10 +74,40 @@ export default function ProjectDetailPage({
             <dd>{project.team}</dd>
           </div>
         )}
-        <div className={styles.wide}>
+      </dl>
+
+      {bar && (
+        <div className={styles.timeline} aria-hidden="true">
+          <span
+            className={styles.axis}
+            style={{ '--years': timeline.years.length } as CSSProperties}
+          >
+            <span
+              className={cx(styles.bar, bar.ongoing && styles.now)}
+              style={
+                {
+                  '--left': `${bar.left}%`,
+                  '--width': `${bar.width}%`,
+                } as CSSProperties
+              }
+            />
+          </span>
+          <span
+            className={styles.axisYears}
+            style={{ '--years': timeline.years.length } as CSSProperties}
+          >
+            {timeline.years.map((year) => (
+              <span key={year}>{year}</span>
+            ))}
+          </span>
+        </div>
+      )}
+
+      <dl className={styles.overview}>
+        <div className={styles.phases}>
           <dt>{text.phases}</dt>
           <dd>
-            <PhaseList locale={locale} phases={project.phases} size="detail" />
+            <PhaseList locale={locale} phases={project.phases} />
           </dd>
         </div>
         <ProjectTech
@@ -84,7 +125,7 @@ export default function ProjectDetailPage({
             aria-labelledby={`project-${section.id}-title`}
           >
             <span className={styles.number} aria-hidden="true">
-              {String(index + 1).padStart(2, '0')}
+              {pad(index + 1)}
             </span>
             <div className={styles.content}>
               <h2 id={`project-${section.id}-title`}>{section.title}</h2>

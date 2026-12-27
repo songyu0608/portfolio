@@ -62,10 +62,10 @@
         - term: 画面・帳票の設計資料
         - definition: Excel
     - navigation "ほかのプロジェクト":
-        - link "前のプロジェクト 法律情報検索のAPI開発とSQL改善":
+        - link "前のプロジェクト 自動車関連サービスの顧客ID統合":
+            - /url: /ja/projects/customer-id-integration/
+        - link "次のプロジェクト 法律情報検索のAPI開発とSQL改善":
             - /url: /ja/projects/legal-search/
-        - link "次のプロジェクト 教職員給与・休暇管理の承認者検索":
-            - /url: /ja/projects/staff-leave-approval/
 - contentinfo:
     - list "連絡先":
         - listitem:

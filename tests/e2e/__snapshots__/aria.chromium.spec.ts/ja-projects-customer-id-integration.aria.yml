@@ -66,10 +66,10 @@
         - term: 認証連携
         - definition: Amazon Cognito
     - navigation "ほかのプロジェクト":
-        - link "前のプロジェクト 教職員給与・休暇管理の承認者検索":
-            - /url: /ja/projects/staff-leave-approval/
-        - link "次のプロジェクト 放送向け選挙開票速報の運用":
+        - link "前のプロジェクト 放送向け選挙開票速報の運用":
             - /url: /ja/projects/election-results-operations/
+        - link "次のプロジェクト 新聞統合アーカイブの画面・帳票設計":
+            - /url: /ja/projects/newspaper-archive/
 - contentinfo:
     - list "連絡先":
         - listitem:

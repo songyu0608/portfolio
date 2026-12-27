@@ -1,5 +1,28 @@
 .root {
+  /* 상세는 목록에서 연 패널처럼 가운데 한 열에 둔다(T24). 担当工程은 이 열 폭으로 가로·세로를 고른다. */
+  max-width: 46rem;
+  container-type: inline-size;
   padding-top: var(--space-6);
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-text);
+}
+
+.position {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+}
+
+.position span {
+  color: var(--color-accent);
 }
 
 .back {
@@ -18,10 +41,9 @@
 
 .head {
   display: flex;
-  max-width: 46em;
   flex-direction: column;
   gap: var(--space-3);
-  margin-top: var(--space-3);
+  margin-top: var(--space-8);
 }
 
 .badge {
@@ -40,25 +62,23 @@
   font-size: 0.9375rem;
 }
 
+/* 期間·役割·チーム: 위아래 선 사이의 칸. 좁으면 期間이 한 줄 전체, 役割·チーム이 2칸이다. */
 .facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
   margin: var(--space-8) 0 0;
-  padding: var(--space-6);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
+  padding-block: var(--space-4);
+  border-block: 1px solid var(--color-border);
   font-size: var(--font-size-small);
 }
 
-/* 640px 미만: 期間은 한 줄 전체, 役割·チーム은 2칸. */
-.facts > div:first-child,
-.wide {
+.facts > div:first-child {
   grid-column: 1 / -1;
 }
 
-.facts dt {
+.facts dt,
+.overview dt {
   color: var(--color-text-muted);
   font-size: var(--font-size-label);
   font-weight: 700;
@@ -68,17 +88,90 @@
   margin: var(--space-1) 0 0;
 }
 
-.wide dd {
-  margin-top: var(--space-2);
-}
-
 .period {
   font-family: var(--font-mono);
 }
 
+/* 기간 막대(장식, aria-hidden). 期間 글자가 같은 정보를 준다. 눈금은 목록의 축과 같은 규칙이다. */
+.timeline {
+  display: block;
+  margin-top: var(--space-4);
+}
+
+.axis {
+  position: relative;
+  display: block;
+  height: 0.75rem;
+  background-image: linear-gradient(
+    to right,
+    var(--color-border) 1px,
+    transparent 1px
+  );
+  background-size: calc(100% / var(--years)) 100%;
+  box-shadow: inset -1px 0 0 var(--color-border);
+}
+
+.bar {
+  position: absolute;
+  top: 0.125rem;
+  bottom: 0.125rem;
+  left: var(--left);
+  width: max(var(--width), 6px);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+}
+
+.now::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -0.25rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  transform: translateY(-50%);
+  animation: detail-now 2.4s var(--ease-standard) infinite;
+}
+
+@keyframes detail-now {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 45%, transparent);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 0.5rem transparent;
+  }
+}
+
+/* 연도 칸은 축 눈금과 같은 폭이다. 좁은 화면에서는 짝수 해 글자를 감춘다(장식이므로 정보 손실 없음). */
+.axisYears {
+  display: grid;
+  grid-template-columns: repeat(var(--years), minmax(0, 1fr));
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+}
+
+/* 担当工程·技術 */
+.overview {
+  display: grid;
+  gap: var(--space-6);
+  margin: var(--space-8) 0 0;
+}
+
+.overview dd {
+  margin: var(--space-3) 0 0;
+}
+
+.wide dd {
+  margin-top: var(--space-2);
+}
+
 .body {
   display: flex;
-  max-width: 46em;
   flex-direction: column;
   gap: var(--space-12);
   margin-top: var(--space-12);
@@ -113,12 +206,14 @@
   margin-top: var(--space-4);
 }
 
+/* 결과 지표(KEY RESULT): 왼쪽 accent 띠로 본문과 구분한다(T24). */
 .metric {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
   padding: var(--space-4);
   border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-accent);
   border-radius: var(--radius-card);
   background: var(--color-surface);
 }
@@ -192,6 +287,12 @@
   font-weight: 700;
 }
 
+@container (max-width: 30rem) {
+  .axisYears span:nth-child(even) {
+    visibility: hidden;
+  }
+}
+
 @media (min-width: 40rem) {
   .root {
     padding-top: var(--space-8);
@@ -208,10 +309,6 @@
 
   .facts > div:first-child {
     grid-column: auto;
-  }
-
-  .wide {
-    grid-column: 1 / -1;
   }
 
   .section {
@@ -261,5 +358,17 @@
 @media (prefers-reduced-motion: reduce) {
   .pagerLink {
     transition: none;
+  }
+
+  .now::after {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .bar,
+  .now::after {
+    background: CanvasText;
+    forced-color-adjust: none;
   }
 }

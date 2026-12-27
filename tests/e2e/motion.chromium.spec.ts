@@ -260,38 +260,18 @@ for (const mode of ['reduce', 'no-preference'] as const) {
       });
     });
 
-    test(`프로젝트 카드 틸트가 ${on ? '동작한다' : '꺼진다'}`, async ({
+    test(`진행 중 프로젝트의 기간 막대 점이 ${on ? '퍼진다' : '멈춘다'}`, async ({
       page,
     }) => {
+      // T24: 끝이 없는 기간(現在)의 막대 끝 점은 장식 애니메이션이다. 카드 틸트(T08)를 대체했다.
       await page.goto(pageOf('projects').path, { waitUntil: 'networkidle' });
-      const card = page.locator('[data-tilt]').first();
-      const box = await card.boundingBox();
-      if (!box) throw new Error('카드가 보이지 않습니다.');
-      await page.mouse.move(
-        box.x + box.width * 0.25,
-        box.y + box.height * 0.25,
+      const ongoing = page.locator('[data-project-timeline] [data-ongoing]');
+      test.skip(
+        (await ongoing.count()) === 0,
+        '진행 중(끝이 없는 기간) 프로젝트가 없다.',
       );
-      await page.mouse.move(box.x + box.width * 0.2, box.y + box.height * 0.2, {
-        steps: 4,
-      });
-      if (on) {
-        await expect(card).toHaveClass(/\bis-tilting\b/);
-        await expect
-          .poll(() => card.evaluate((el) => getComputedStyle(el).transform))
-          .not.toBe('none');
-      } else {
-        // 틸트 스크립트가 등록되지 않으므로 다음 프레임 뒤에도 클래스가 붙지 않는다.
-        await page.evaluate(
-          () =>
-            new Promise((resolve) =>
-              requestAnimationFrame(() => requestAnimationFrame(resolve)),
-            ),
-        );
-        await expect(card).not.toHaveClass(/\bis-tilting\b/);
-        expect(
-          await card.evaluate((el) => getComputedStyle(el).transform),
-        ).toBe('none');
-      }
+      const names = await animationNames(page);
+      expect(names.some((name) => name.includes('timeline-now'))).toBe(on);
     });
 
     test(`카드 → 상세 전환이 ${on ? '동작한다' : '꺼진다'}`, async ({
@@ -309,7 +289,7 @@ for (const mode of ['reduce', 'no-preference'] as const) {
         });
       });
       await page.goto(pageOf('projects').path, { waitUntil: 'networkidle' });
-      const link = page.locator('[data-tilt] a').first();
+      const link = page.locator('article[data-project] h3 a').first();
       const href = await link.getAttribute('href');
       await link.click();
       await expect(page).toHaveURL(href ?? '');

@@ -81,8 +81,8 @@
     - navigation "More projects":
         - link "Previous project Japanese Translation Extension for Udemy Quizzes":
             - /url: /en/projects/udemy-quiz-translator/
-        - link "Next project API Development and SQL Tuning for Legal Search":
-            - /url: /en/projects/legal-search/
+        - link "Next project Investigating Insurance Agency Commission Discrepancies":
+            - /url: /en/projects/insurance-commission-operations/
 - contentinfo:
     - list "Contact":
         - listitem:

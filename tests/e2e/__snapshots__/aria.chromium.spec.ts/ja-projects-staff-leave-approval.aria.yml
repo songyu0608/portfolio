@@ -64,10 +64,10 @@
         - term: 検証データの抽出・作成
         - definition: Oracle SQL
     - navigation "ほかのプロジェクト":
-        - link "前のプロジェクト 新聞統合アーカイブの画面・帳票設計":
-            - /url: /ja/projects/newspaper-archive/
-        - link "次のプロジェクト 自動車関連サービスの顧客ID統合":
-            - /url: /ja/projects/customer-id-integration/
+        - link "前のプロジェクト 法律情報検索のAPI開発とSQL改善":
+            - /url: /ja/projects/legal-search/
+        - link "次のプロジェクト Udemyクイズの日本語翻訳拡張":
+            - /url: /ja/projects/udemy-quiz-translator/
 - contentinfo:
     - list "連絡先":
         - listitem:

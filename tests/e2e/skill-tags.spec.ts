@@ -72,7 +72,7 @@ for (const { path, locale, kind } of sitePages()) {
     await expect(badges.locator('svg, use')).toHaveCount(0);
     // 카드 전체를 덮는 제목 링크가 배지 위까지 클릭을 가로채면 실패한다.
     for (const chip of await page
-      .locator('article[data-tilt] .tag')
+      .locator('article[data-project] .tag')
       .filter({ hasText: /^(PySpark|JavaScript)$/ })
       .all()) {
       const initial = page.url();
@@ -135,7 +135,9 @@ for (const { path, kind } of sitePages()) {
       expected + Number(kind === 'home' || kind === 'about'),
     );
     if (kind === 'projects' || kind === 'home') {
-      for (const card of await page.locator('main article[data-tilt]').all()) {
+      for (const card of await page
+        .locator('main article[data-project]')
+        .all()) {
         const href = await card
           .getByRole('heading')
           .getByRole('link')

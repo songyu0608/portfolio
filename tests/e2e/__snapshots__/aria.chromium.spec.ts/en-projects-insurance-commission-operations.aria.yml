@@ -61,10 +61,10 @@
         - term: Maintenance support and code review
         - definition: COBOL
     - navigation "More projects":
-        - link "Previous project Election Results Operations for Local Broadcasting":
+        - link "Previous project ETL for Management Reporting":
+            - /url: /en/projects/data-platform/
+        - link "Next project Election Results Operations for Local Broadcasting":
             - /url: /en/projects/election-results-operations/
-        - link "Next project Japanese Translation Extension for Udemy Quizzes":
-            - /url: /en/projects/udemy-quiz-translator/
 - contentinfo:
     - list "Contact":
         - listitem:

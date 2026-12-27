@@ -58,10 +58,10 @@
         - term: Operating environment
         - definition: Windows / Linux
     - navigation "More projects":
-        - link "Previous project Customer ID Integration for Automotive Services":
-            - /url: /en/projects/customer-id-integration/
-        - link "Next project Investigating Insurance Agency Commission Discrepancies":
+        - link "Previous project Investigating Insurance Agency Commission Discrepancies":
             - /url: /en/projects/insurance-commission-operations/
+        - link "Next project Customer ID Integration for Automotive Services":
+            - /url: /en/projects/customer-id-integration/
 - contentinfo:
     - list "Contact":
         - listitem:

@@ -81,8 +81,8 @@
     - navigation "ほかのプロジェクト":
         - link "前のプロジェクト Udemyクイズの日本語翻訳拡張":
             - /url: /ja/projects/udemy-quiz-translator/
-        - link "次のプロジェクト 法律情報検索のAPI開発とSQL改善":
-            - /url: /ja/projects/legal-search/
+        - link "次のプロジェクト 保険代理店向け委託手数料の調査・補正":
+            - /url: /ja/projects/insurance-commission-operations/
 - contentinfo:
     - list "連絡先":
         - listitem:

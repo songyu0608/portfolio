@@ -180,6 +180,7 @@ test.describe('CSS 순서 회귀', () => {
     expect(value).toBe(12);
   });
 
+  // T24부터 Projects의 .project-grid는 개인 개발 카드 목록(PersonalProjects)이다.
   test('Projects 카드 목록의 위 여백', async ({ page }) => {
     const projects = representativePages().find((p) => p.kind === 'projects');
     if (!projects) throw new Error('Projects 페이지가 없습니다.');

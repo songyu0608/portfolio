@@ -112,6 +112,14 @@ const ja = {
     intro:
       '課題・設計・結果を、担当した工程とあわせてまとめています。カードを選ぶと詳細を表示します。',
     others: '個人開発',
+    // 기간 타임라인(T24, docs/DESIGN.md §7). {name}·{count}는 src/scripts/project-filter.ts가 채운다.
+    timeline: {
+      filter: '技術で探す',
+      all: 'すべて',
+      idle: '新しい順です。横の帯は参加期間を表します。',
+      result: '{name}を使ったプロジェクト：{count}件（帯を青で表示）',
+      noPeriod: '期間の表示なし',
+    },
   },
   contact: {
     // 연락 수단 목록의 시각적으로 숨긴 제목
@@ -364,6 +372,13 @@ const en: UiText = {
     intro:
       'Each project covers the challenge, design, and results, along with the phases I handled. Select a card for details.',
     others: 'Personal projects',
+    timeline: {
+      filter: 'Filter by technology',
+      all: 'All',
+      idle: 'Newest first. Each bar shows when I worked on the project.',
+      result: 'Projects using {name}: {count} (bars in blue)',
+      noPeriod: 'No period shown',
+    },
   },
   contact: {
     methods: 'Contact methods',
