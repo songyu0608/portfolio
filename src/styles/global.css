@@ -52,6 +52,12 @@ html[lang='ja'] :is(h1, h2, h3) {
   word-break: auto-phrase;
 }
 
+/* 글자를 크게 키워 문절(또는 단어) 하나가 줄보다 길어지면 그 안에서라도 줄을 바꿔 가로 넘침을 막는다
+   (WCAG 1.4.4·1.4.10, T21 리뷰). 넘칠 때만 작동하므로 평소 줄바꿈은 그대로다. */
+:is(h1, h2, h3) {
+  overflow-wrap: anywhere;
+}
+
 a {
   color: var(--color-accent);
   text-decoration-thickness: 1px;
@@ -121,6 +127,9 @@ main:focus {
   color: var(--color-text);
   font-size: var(--font-size-small);
   line-height: 1.4;
+  /* 글자를 크게 키워도 목록 폭 안에서 기술명 안 줄바꿈으로 맞춘다(T21 리뷰, WCAG 1.4.4). */
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 /* 확장된 제목 링크가 기술 배지 입력을 가로채지 않게 한다. */
@@ -157,6 +166,11 @@ main:focus {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.tag-list > li {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .card {

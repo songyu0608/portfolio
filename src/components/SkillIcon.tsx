@@ -18,6 +18,15 @@ export const skillMarks = new Map<string, Mark>([
   ['HTML', { src: '/brands/code.svg', style: styles.symbol }],
   ['Chrome Extensions', { src: '/brands/extension.svg', style: styles.symbol }],
   ['PostgreSQL', { src: '/brands/postgresql.svg' }],
+  ['SQL', { src: '/brands/database.svg', style: styles.symbol }],
+  ['Java', { src: '/brands/java.svg', style: styles.java }],
+  ['Spring', { src: '/brands/spring.svg' }],
+  ['Oracle', { src: '/brands/oracle.svg', style: styles.oracle }],
+  // AWS 서비스는 개별 아이콘 대신 AWS 마크를 함께 쓴다(T21).
+  ['AWS', { src: '/brands/aws.svg', style: styles.aws }],
+  ['AWS Glue', { src: '/brands/aws.svg', style: styles.aws }],
+  ['Amazon Aurora', { src: '/brands/aws.svg', style: styles.aws }],
+  ['Amazon Redshift', { src: '/brands/aws.svg', style: styles.aws }],
   ['Claude Code', { src: '/brands/claude.svg' }],
   ['Codex', { src: '/brands/codex.svg' }],
   [

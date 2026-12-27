@@ -2,14 +2,14 @@
 
 이 파일은 계획·결정·진행 상태의 **원본**이다. 결정이 바뀌면 이 파일을 먼저 고친다.
 
-마지막 갱신: 2026-11-01 (T17 완료)
+마지막 갱신: 2026-12-27 (T21 Home 에디토리얼 레이아웃 시작)
 
 ## 현재 진행 상태
 
 | 항목 | 값 |
 | --- | --- |
 | 현재 단계 | 단계 8 배포와 동적 기능 — T17 배포 기반 완료, T18 지시서 작성 전 |
-| 진행 중인 작업 | 없음. T17 완료: main merge 뒤 `https://portfolio.songyu0608.workers.dev`에 자동 배포되고, 계정 단위 Cloudflare Access로 choi만 볼 수 있다(`docs/tasks/T17-deploy-base.md` "결과") |
+| 진행 중인 작업 | T21 Home 에디토리얼 레이아웃(`docs/tasks/T21-editorial-home.md`, 2026-12-27 사용자 요청). T17 완료: main merge 뒤 `https://portfolio.songyu0608.workers.dev`에 자동 배포되고, 계정 단위 Cloudflare Access로 choi만 볼 수 있다(`docs/tasks/T17-deploy-base.md` "결과") |
 | 다음 작업 | T18 연락 폼 지시서(커스텀 도메인과 메일 발송 방식을 이때 정한다, §7·§8) → T19 회사별 비공개 페이지 → T20 방문 분석(안, T17 지시서 배경). 원고 반영은 맨 마지막(2026-10-31 사용자 결정) |
 | 블로커 | 없음. 콘텐츠 원고(`docs/CONTENT.md`)는 미수집이며, 단계 4는 임시 문구로 진행한다. 공개 배포 전에 실제 원고로 교체해야 한다. 그 전의 배포는 Cloudflare Access로 choi만 본다(2026-11-01 사용자 결정) |
 
@@ -42,7 +42,8 @@ IT 엔지니어(백엔드)인 choi의 이직·채용용 포트폴리오 사이�
 | 접근성·성능 | reduced-motion 존중, Lighthouse 기준 유지 | 모바일 열람 대비 |
 | 자격증 표기 | 취득 자격증(이름·연월) + 「〇〇 取得に向けて学習中」 최대 1개. 시안 A「シンプルリスト」 | 사용자 결정. 세부는 `docs/CONTENT.md` "자격증 표기 규칙" |
 | 기술 스택 표기 | 분류별 태그 목록, 주력 기술만 채운 태그로 구분. 시안 B「分類別タグ」 | 사용자 결정. 세부는 `docs/CONTENT.md` "기술 스택 표기 규칙" |
-| 기술 로고 | 아이콘 패키지(새 의존성) 도입 승인. 단색 로고 + 기술 이름 텍스트, 로고는 장식. 경력·기술 스택 원고 반영 때 한꺼번에 적용 | 사용자 결정(2026-10-30). 패키지 선택·크기·로고 없는 기술 처리는 적용 작업에서 정한다. 시안 B의 태그에 로고를 더하는 변경 |
+| 기술 로고 | 아이콘 패키지(새 의존성) 도입 승인. 단색 로고 + 기술 이름 텍스트, 로고는 장식. 경력·기술 스택 원고 반영 때 한꺼번에 적용 | 사용자 결정(2026-10-30). 패키지 선택·크기·로고 없는 기술 처리는 적용 작업에서 정한다. 시안 B의 태그에 로고를 더하는 변경. 2026-12-27 사용자 요청으로 로고를 최대한 넣는다: AWS 계열(AWS·Glue·Aurora·Redshift)은 AWS 마크, Java·Spring·Oracle은 Devicon(MIT) 파일을 `public/brands/`에 복사(의존성 추가 없음), SQL은 일반 데이터베이스 아이콘(T21) |
+| Home 레이아웃 | 에디토리얼 레이아웃: 큰 영문 표어, 번호 라벨 섹션, 기술 로고 띠, 숫자 띠, 경력 요약, 어두운 연락 띠. 색·글꼴은 그대로 | 사용자 요청(2026-12-27, 목업 확인 후 「적용해서 PR로」). 세부는 `docs/DESIGN.md` §5, `docs/tasks/T21-editorial-home.md`. 표어는 「BUILD. / WITH AI / VERIFY.」(2026-12-27 choi 선택) |
 | 디자인 색상·글꼴 | 색상 시안 E「Blue」(accent `#0F62FE` / 다크 `#78A9FF`), 글꼴 IBM Plex Sans JP + IBM Plex Mono. 색은 토큰 값 교체로 사이트 전체 변경, 회사별 강조색 구조는 만들지 않음 | 사용자 결정. 값은 `docs/tasks/T02-design-system.md` "사용자 선택 결과", 확정 기록은 T02 구현에서 `docs/DESIGN.md` §2 |
 
 ## 3. 페이지 구성
@@ -114,6 +115,7 @@ IT 엔지니어(백엔드)인 choi의 이직·채용용 포트폴리오 사이�
 | T15 | E2E 테스트 (Playwright Test, 3개 브라우저, 기능·키보드·axe·접근성 트리, CI) | 7 | T14 | claude | done | `docs/tasks/T15-e2e-tests.md` — 지시서 [PR #45](https://github.com/songyu0608/portfolio/pull/45), 구현 [PR #46](https://github.com/songyu0608/portfolio/pull/46) |
 | T16 | Lighthouse CI (Lighthouse 13, 성능·접근성·Best Practices·SEO 점수 기준, CI) | 7 | T15 | claude | done | `docs/tasks/T16-lighthouse-ci.md` — 지시서 [PR #48](https://github.com/songyu0608/portfolio/pull/48), 구현 [PR #49](https://github.com/songyu0608/portfolio/pull/49) |
 | T17 | 배포 기반 (Cloudflare Workers 정적 자산, `/` 301·404·응답 헤더, GitHub Actions 배포, 공개 전 Access 잠금) | 8 | T16 | claude | done | `docs/tasks/T17-deploy-base.md` — 지시서 [PR #51](https://github.com/songyu0608/portfolio/pull/51), 구현 [PR #52](https://github.com/songyu0608/portfolio/pull/52) |
+| T21 | Home 에디토리얼 레이아웃 (큰 표어·번호 섹션·기술 로고 띠·숫자 띠·경력 요약·연락 띠, 기술 로고 추가) | 8 | T17 | claude | in-progress | `docs/tasks/T21-editorial-home.md` — 지시서·구현 같은 PR |
 
 이후 지시서는 앞 작업이 끝날 때 작성한다. 예정: 단계 8의 T18 연락 폼 → T19 회사별 비공개 페이지 → T20 방문 분석(안, `docs/tasks/T17-deploy-base.md` "단계 8 나누기"). SEO·접근성은 화면 마크업을 점검하므로 React 전환 뒤에 한다(2026-10-31 사용자 결정). 원고 반영(기술 로고 포함)은 개발 작업 중 맨 마지막에 하되, 임시 항목이 남은 채 공개 배포하지 않는다(`docs/CONTENT.md` "임시 문구 규칙").
 
@@ -121,6 +123,7 @@ IT 엔지니어(백엔드)인 choi의 이직·채용용 포트폴리오 사이�
 
 - [ ] 커스텀 도메인 구입 여부와 도메인 이름 (T18 연락 폼 전, 메일 발송 설정에 필요할 가능성 높음. T17은 `*.workers.dev`)
 - [ ] 콘텐츠 원고 (`docs/CONTENT.md` 체크리스트). 단계 4는 임시 문구로 진행하고, 공개 배포 전에 교체한다. 그 전의 배포는 Access로 잠근다(2026-11-01 사용자 결정)
+- [ ] 기술 로고 상표 조건 확인 (공개 배포 전, 원고 반영 때). Oracle·Java·Spring·AWS 로고는 Devicon MIT 고지와 별개로 각 회사의 로고 사용 조건이 있다(T21 PR #70 리뷰 지적: [Oracle](https://www.oracle.com/legal/logos.html) 서면 승인·변형 금지, [Spring](https://spring.io/trademarks) 이름과 로고 구분, [Java](https://www.oracle.com/a/ocom/docs/java-licensing-logo-guidelines-1908204.pdf)·[AWS](https://aws.amazon.com/trademark-guidelines/) 용도·단색 처리 허용 여부, 모두 확인 필요). 근거가 없는 로고는 `src/components/SkillIcon.tsx`에서 빼고 기술명만 남기거나 일반 기호로 바꾼다. 2026-12-27: 사이트가 Access로 잠겨 있어 그때까지 그대로 둔다
 - [x] 패키지 매니저 확정: pnpm 11.25.0 (T01)
 - [x] React 중심 전환(A안, 2026-10-31 사용자 결정): Astro는 라우팅·빌드 틀로 두고, 화면 컴포넌트(`src/components/*.astro` 12개 + `src/components/pages/*.astro` 5개 = 17개. 처음 적은 18개는 오기)를 React(`.tsx`, 빌드 때 HTML로만 렌더하고 브라우저 JS는 늘리지 않음)로 바꾼다. 저장소·사이트의 소개(README, 기술 스택 표기)는 「React + TypeScript」를 중심에 두고 Astro는 정적 빌드 도구로 함께 적는다. 빌드는 Vite 기반이다(Astro가 Vite로 빌드하며, T11 글꼴 통합도 Vite 플러그인). 디코딩·틸트 같은 작은 효과는 지금처럼 가벼운 스크립트로 두는 것이 권고안이다(React로 바꾸면 그 페이지가 React 본체 gzip 약 66KB를 받음). 세부(스타일 방식, 남길 `.astro` 파일)는 `docs/tasks/T12-react-components.md`에서 정했고, `AGENTS.md` §5·§7과 `docs/ARCHITECTURE.md` A1·A2·A11은 T12 지시서 PR에서 갱신했다. 순서: T12 React 전환 → T13 SEO → T14 접근성(사용자 결정). → T12: 화면 컴포넌트 17개를 React(`.tsx`) + CSS Modules로 바꿨다. 콘텐츠 조회·`<head>`·페이지 스크립트는 `BaseLayout`과 페이지 진입점 `src/layouts/*Layout.astro`가 맡는다. main과 비교해 전체 페이지 캡처 45장·18페이지 접근성 트리가 같고, 페이지가 받는 JS는 같으며(헤더 스크립트 +6B), HTML·CSS는 모두 줄었다(`docs/ARCHITECTURE.md` §2 "화면 컴포넌트와 스타일").
   - 고른 이유: 일본 채용 공고에서 React 수요가 크다. 페이지 JS(약 2KB), T11 결과, View Transitions, Cloudflare 배포를 그대로 유지한다. React로 쓴 화면 코드는 나중에 Next.js로 옮길 때 대부분 그대로 쓸 수 있다.

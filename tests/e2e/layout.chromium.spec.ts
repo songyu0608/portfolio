@@ -60,6 +60,42 @@ for (const { path: pagePath } of sitePages()) {
   });
 }
 
+// 브라우저 기본 글꼴을 키운 경우(Firefox 설정 24px·32px 등, WCAG 1.4.4). 기술 띠가 멈춘 상태(reduced-motion,
+// 이 설정의 기본)에서 모든 기술명이 섹션 안에 끝까지 보여야 한다(T21 리뷰 지적).
+for (const { path: pagePath } of sitePages().filter((p) => p.kind === 'home')) {
+  for (const [width, fontSize] of [
+    [320, 24],
+    [375, 32],
+  ] as const) {
+    test(`글자 확대 ${fontSize}px에서 기술명이 잘리지 않음 ${pagePath} ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(pagePath);
+      await page.addStyleTag({ content: `html { font-size: ${fontSize}px; }` });
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
+      expect(await horizontalOverflow(page), '가로 넘침').toBe(0);
+      const outside = await page
+        .locator('[data-marquee] > ul:not([aria-hidden="true"]) .tag')
+        .evaluateAll((tags) =>
+          tags
+            .map((tag) => {
+              const section = tag.closest('section')!.getBoundingClientRect();
+              const box = tag.getBoundingClientRect();
+              const inside =
+                box.width > 0 &&
+                box.left >= section.left - 0.5 &&
+                box.right <= section.right + 0.5 &&
+                tag.scrollWidth <= tag.clientWidth + 1;
+              return inside ? '' : (tag.textContent ?? '').trim();
+            })
+            .filter(Boolean),
+        );
+      expect(outside, '섹션 밖으로 나간 기술명').toEqual([]);
+    });
+  }
+}
+
 /** CSS 변수(간격 토큰)를 px로 */
 const tokenPx = (page: Page, name: string) =>
   page.evaluate((token) => {

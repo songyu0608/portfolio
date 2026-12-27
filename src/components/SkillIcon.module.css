@@ -72,6 +72,19 @@
   --mark-height: 1.125rem;
 }
 
+/* Devicon 원본의 viewBox를 그림 범위로 잘랐다(T21). 가로로 긴 마크는 높이를 기준으로 너비를 늘린다. */
+.aws {
+  --mark-width: calc(var(--mark-height, 1rem) * 1.6);
+}
+
+.oracle {
+  --mark-width: calc(var(--mark-height, 1rem) * 3.5);
+}
+
+.java {
+  --mark-height: 1.125rem;
+}
+
 @media (forced-colors: active) {
   .mark {
     color: inherit;
