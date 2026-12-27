@@ -40,7 +40,7 @@ Home을 큰 표어, 번호를 붙인 섹션, 숫자 띠, 어두운 연락 띠로
 
 - `src/components/pages/HomePage.tsx`, `src/components/pages/HomePage.module.css`, `src/components/pages/HomeDetails.module.css`(삭제)
 - `src/components/SkillIcon.tsx`, `src/components/SkillIcon.module.css`
-- `src/layouts/HomeLayout.astro`
+- `src/layouts/HomeLayout.astro`, `src/scripts/marquee.ts`(새 파일, 기술 띠 일시정지)
 - `src/lib/content.ts`(`getHomeContent`, `HomeContent`)
 - `src/i18n/ui.ts`(`home.*`)
 - `src/styles/tokens.css`(띠 색 토큰)
