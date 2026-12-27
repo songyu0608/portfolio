@@ -37,6 +37,11 @@ if (motto) {
 
   const stretch = () => {
     stretchFrame = 0;
+    // 설정 변경 이벤트보다 먼저 돌아간 프레임이면 아무것도 바꾸지 않고 초기화한다.
+    if (!motion.matches || !fine.matches) {
+      apply();
+      return;
+    }
     if (stale) measure();
     const fontSize = parseFloat(getComputedStyle(motto).fontSize);
     const reach = Math.max(120, fontSize * 1.3);
@@ -80,6 +85,10 @@ if (motto) {
   let driftFrame = 0;
   const drift = () => {
     driftFrame = 0;
+    if (!motion.matches) {
+      apply();
+      return;
+    }
     const progress = Math.min(
       1,
       Math.max(0, window.scrollY / window.innerHeight),
@@ -105,6 +114,10 @@ if (motto) {
   });
 
   const reset = () => {
+    cancelAnimationFrame(stretchFrame);
+    cancelAnimationFrame(driftFrame);
+    stretchFrame = 0;
+    driftFrame = 0;
     pointer = null;
     for (const letter of letters) letter.style.transform = '';
     for (const line of lines) line.style.transform = '';

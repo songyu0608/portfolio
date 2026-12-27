@@ -64,8 +64,39 @@ if (field && text && canvas) {
     }
   };
 
+  /** draw()가 실패하면(캔버스 오류) 글자로 되돌린다. */
+  const paint = () => {
+    try {
+      draw();
+    } catch {
+      fallback();
+    }
+  };
+
+  /** 모션 설정을 반영한다. reduce면 예약된 프레임과 포인터를 지우고 제자리 점으로 되돌린다.
+   *  변경 이벤트와, 이벤트보다 먼저 돌아간 프레임(step) 양쪽에서 부른다. */
+  const syncMotion = () => {
+    field.dataset.motion = reduce.matches ? 'off' : 'on';
+    if (!reduce.matches) return;
+    cancelAnimationFrame(frame);
+    frame = 0;
+    pointer = null;
+    for (const dot of dots) {
+      dot.x = dot.hx;
+      dot.y = dot.hy;
+      dot.vx = 0;
+      dot.vy = 0;
+      dot.wait = 0;
+    }
+    paint();
+  };
+
   const step = () => {
     frame = 0;
+    if (reduce.matches) {
+      syncMotion();
+      return;
+    }
     let moving = false;
     for (const dot of dots) {
       if (dot.wait > 0) {
@@ -97,7 +128,7 @@ if (field && text && canvas) {
         dot.y = dot.hy;
       }
     }
-    draw();
+    paint();
     // 안정되면 멈춘다. 포인터가 다시 움직이거나 나가면 schedule()로 다시 시작한다.
     if (moving) schedule();
   };
@@ -215,7 +246,7 @@ if (field && text && canvas) {
 
   const start = () => {
     build(!reduce.matches);
-    field.dataset.motion = reduce.matches ? 'off' : 'on';
+    syncMotion();
 
     field.addEventListener('pointermove', (event) => {
       if (reduce.matches || event.pointerType === 'touch') return;
@@ -246,10 +277,15 @@ if (field && text && canvas) {
       schedule();
     }).observe(field);
 
-    // 테마 버튼(themechange)과 시스템 색 설정 변경 모두 다시 칠한다.
+    // 테마 버튼(themechange)과 시스템 색 설정 변경 모두 다시 칠한다. 이전 그리기가 실패해 글자로
+    // 돌아가 있으면 점 자리부터 다시 뽑는다.
     const recolor = () => {
+      if (!field.dataset.ready) {
+        build(false);
+        return;
+      }
       readColors();
-      draw();
+      paint();
     };
     document.addEventListener('themechange', () =>
       requestAnimationFrame(recolor),
@@ -257,21 +293,7 @@ if (field && text && canvas) {
     window
       .matchMedia('(prefers-color-scheme: dark)')
       .addEventListener('change', () => requestAnimationFrame(recolor));
-    reduce.addEventListener('change', () => {
-      field.dataset.motion = reduce.matches ? 'off' : 'on';
-      // 예약된 프레임과 포인터를 지우고 제자리 점으로 되돌린다.
-      cancelAnimationFrame(frame);
-      frame = 0;
-      pointer = null;
-      for (const dot of dots) {
-        dot.x = dot.hx;
-        dot.y = dot.hy;
-        dot.vx = 0;
-        dot.vy = 0;
-        dot.wait = 0;
-      }
-      draw();
-    });
+    reduce.addEventListener('change', syncMotion);
   };
 
   if (ctx) {

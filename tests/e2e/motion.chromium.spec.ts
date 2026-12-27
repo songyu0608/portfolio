@@ -191,6 +191,30 @@ for (const mode of ['reduce', 'no-preference'] as const) {
       expect(painted).toBeGreaterThan(0);
     });
 
+    test('Home 실행 중 reduce로 바꾸면 점 이름·표어가 제자리로 돌아온다', async ({
+      page,
+    }) => {
+      // 이 검사는 no-preference에서 시작해 도중에 reduce로 바꾼다(두 조건 모두 같은 내용).
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.goto(pageOf('home').path, { waitUntil: 'networkidle' });
+      const field = page.locator('[data-name-field]');
+      await expect(field).toHaveAttribute('data-motion', 'on');
+      const box = await field.boundingBox();
+      if (!box) throw new Error('점 이름이 보이지 않습니다.');
+      await page.mouse.move(box.x + box.width * 0.3, box.y + box.height / 2, {
+        steps: 4,
+      });
+      await page.evaluate(() => window.scrollTo(0, 300));
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.mouse.move(0, 0);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await expect(field).toHaveAttribute('data-motion', 'off');
+      const line = page.locator('[data-motto-line]').first();
+      await expect
+        .poll(() => line.evaluate((el) => el.style.transform))
+        .toBe('');
+    });
+
     test('Home 점 이름을 그릴 수 없으면 글자로 되돌린다', async ({ page }) => {
       // 픽셀 읽기가 실패하는 환경(캔버스 지문 차단 등)을 흉내 낸다.
       await page.addInitScript(() => {
