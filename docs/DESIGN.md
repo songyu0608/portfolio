@@ -441,7 +441,7 @@
 ### 복사 버튼
 
 - 테두리 버튼(accent 1px, accent 글자 14px 700, 모서리 8px, 높이 44px) + 복사 아이콘(인라인 SVG, `aria-hidden`). 보이는 문구 「コピー」/`Copy`, 접근 가능한 이름 「メールアドレスをコピー」/`Copy email address`(보이는 문구를 포함).
-- 누르면 `navigator.clipboard.writeText`로 주소를 복사하고 아이콘을 체크로 2초 바꾼 뒤 되돌린다. 결과 문구 「コピーしました」/`Copied`(실패하면 「コピーできませんでした」/`Couldn't copy`)는 보이는 `role="status"` 영역에 2초 쓴 뒤 비운다. Contact는 버튼 오른쪽(14px)이고, 가장 긴 문구(11자)만큼 자리를 처음부터 잡아 문구가 나타나도 버튼이 움직이지 않는다. Home 연락 띠는 `DIRECT` 라벨 줄 오른쪽(12px)이다(버튼 옆에 자리를 잡으면 복사 버튼이 메일 주소 아래 줄로 내려가 Tab 순서가 화면 순서와 어긋나고, 버튼 아래에 두면 화면 아래 끝에서 문구가 가려진다). 버튼 문구는 바꾸지 않는다: 바꾸면 보이는 문구와 접근 가능한 이름이 어긋난다(WCAG 2.5.3, axe `label-content-name-mismatch`). 2026-12-27 T21 리뷰 지적으로 바꿨다(그전에는 버튼 문구를 바꾸고 결과는 시각적으로 숨긴 영역으로만 알렸다). Home 연락 띠도 같은 스크립트를 쓴다.
+- 누르면 `navigator.clipboard.writeText`로 주소를 복사하고 아이콘을 체크로 2초 바꾼 뒤 되돌린다. 결과 문구 「コピーしました」/`Copied`(실패하면 「コピーできませんでした」/`Couldn't copy`)는 보이는 `role="status"` 영역에 2초 쓴 뒤 비운다. Contact는 버튼 위(14px), Home 연락 띠는 `DIRECT` 라벨 줄(12px)이다. 버튼 아래에 두면 버튼이 화면 아래 끝에 있을 때 문구가 가려지고, Home에서 버튼 옆에 두면 복사 버튼이 메일 주소 아래 줄로 내려가 Tab 순서가 화면 순서와 어긋난다. 결과 칸(`src/components/CopyStatus.tsx`)은 성공·실패 문구를 보이지 않게(`visibility: hidden`, `aria-hidden`) 겹쳐 두어, 그 폭·글자 크기에서 가장 긴 문구가 차지하는 크기만큼 처음부터 자리를 잡는다. 그래서 문구가 나타나도 버튼이 움직이지 않고, 글자를 키워도 칸 안에서 줄을 바꿔 카드 밖으로 나가지 않는다. 칸은 복사 버튼이 보일 때만 그린다. 버튼 문구는 바꾸지 않는다: 바꾸면 보이는 문구와 접근 가능한 이름이 어긋난다(WCAG 2.5.3, axe `label-content-name-mismatch`). 2026-12-27 T21 리뷰 지적으로 바꿨다(그전에는 버튼 문구를 바꾸고 결과는 시각적으로 숨긴 영역으로만 알렸다). Home 연락 띠도 같은 스크립트를 쓴다.
 - 점진적 향상: HTML에는 `hidden`으로 두고, 클립보드 API를 쓸 수 있을 때(`navigator.clipboard`, 보안 컨텍스트)만 스크립트가 보인다. JS가 없으면 주소와 `mailto:` 링크만으로 연락할 수 있다. 스크립트는 `src/scripts/copy-button.ts`(Contact 레이아웃이 `<script>`로 넣음)이며 React island를 쓰지 않는다.
 
 ### 대비 (Contact)

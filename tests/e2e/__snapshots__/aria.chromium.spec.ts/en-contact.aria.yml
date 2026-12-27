@@ -34,8 +34,8 @@
                 - paragraph:
                     - link "songyu0608@gmail.com":
                         - /url: mailto:songyu0608@gmail.com
-                - button "Copy email address"
                 - status
+                - button "Copy email address"
             - listitem:
                 - text: GitHub
                 - paragraph:

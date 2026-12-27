@@ -34,8 +34,8 @@
                 - paragraph:
                     - link "songyu0608@gmail.com":
                         - /url: mailto:songyu0608@gmail.com
-                - button "メールアドレスをコピー"
                 - status
+                - button "メールアドレスをコピー"
             - listitem:
                 - text: GitHub
                 - paragraph:
