@@ -11,6 +11,7 @@ import {
 } from '../../i18n/paths';
 import { ui, type Locale } from '../../i18n/ui';
 import { cx } from '../../lib/cx';
+import CopyStatus from '../CopyStatus';
 import type {
   ContactContent,
   ContactLinkId,
@@ -327,17 +328,17 @@ export default function HomePage({
           </div>
           <div className={styles.contactGrid}>
             <div className={styles.contactBlock} data-copy-area>
-              {/* 복사 결과는 라벨 줄 오른쪽에 쓴다. 버튼 옆이나 아래에 두면 문구가 나타날 때 버튼이
-                  밀리거나 화면 아래 끝에서 문구가 가려진다(T21 재검토). */}
+              {/* 복사 결과는 라벨 줄에 쓴다(버튼 아래에 두면 화면 아래 끝에서 가려진다). 가장 긴 문구만큼
+                  자리를 미리 잡아 문구가 나타나도 버튼이 움직이지 않는다(CopyStatus, T21 재검토). */}
               <div className={styles.contactLabelRow}>
                 <p className={styles.contactLabel} lang="en">
                   {text.contact.direct}
                 </p>
-                <span
+                <CopyStatus
                   className={styles.copyStatus}
-                  role="status"
-                  data-copy-status
-                ></span>
+                  done={contactText.copy.done}
+                  failed={contactText.copy.failed}
+                />
               </div>
               <div className={styles.contactEmailRow}>
                 <p className={styles.contactEmail}>

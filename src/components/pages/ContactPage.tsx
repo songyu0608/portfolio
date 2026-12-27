@@ -4,6 +4,7 @@
 // 연락 폼은 단계 8에서 이 목록 아래에 섹션으로 더한다(docs/PLAN.md §4).
 import { ui, type Locale } from '../../i18n/ui';
 import { cx } from '../../lib/cx';
+import CopyStatus from '../CopyStatus';
 import type { ContactContent } from '../../lib/content';
 import styles from './ContactPage.module.css';
 
@@ -37,9 +38,15 @@ export default function ContactPage({ locale, intro, email, links }: Props) {
               )}
             </p>
             <div className={styles.copyArea} data-copy-area>
+              {/* 결과 문구는 버튼 위에 둔다. 버튼이 화면 아래 끝에 있어도 문구가 보인다. */}
+              <CopyStatus
+                className={styles.copyStatus}
+                done={text.copy.done}
+                failed={text.copy.failed}
+              />
               {/*
                 JS가 없거나 클립보드를 쓸 수 없으면 hidden 그대로 둔다(스크립트가 켬).
-                상태(data-state)에 따라 아이콘이 바뀌고, 결과는 옆의 보이는 role="status" 영역에 쓴다.
+                상태(data-state)에 따라 아이콘이 바뀌고, 결과는 위의 보이는 role="status" 칸(CopyStatus)에 쓴다.
                 버튼 문구는 바뀌지 않는다(접근 가능한 이름과 맞추기 위해, WCAG 2.5.3).
               */}
               <button
@@ -74,11 +81,6 @@ export default function ContactPage({ locale, intro, email, links }: Props) {
                 </svg>
                 {text.copy.label}
               </button>
-              <span
-                className={styles.copyStatus}
-                role="status"
-                data-copy-status
-              ></span>
             </div>
           </li>
           {links.map((link) => (

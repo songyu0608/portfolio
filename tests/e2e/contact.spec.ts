@@ -58,8 +58,15 @@ for (const pagePath of sitemapPaths().filter((p) =>
 )) {
   const text = ui[localeOf(pagePath)].contact.copy;
   for (const result of ['done', 'failed'] as const) {
-    for (const width of [375, 1024, 1280]) {
-      test(`복사 ${result} 뒤 버튼 위치 유지 ${pagePath} ${width}px`, async ({
+    // [폭, 기본 글꼴 px]. 16은 기본, 24·32는 브라우저 글꼴 설정을 키운 경우(WCAG 1.4.4).
+    for (const [width, fontSize] of [
+      [375, 16],
+      [1024, 16],
+      [1280, 16],
+      [320, 24],
+      [375, 32],
+    ] as const) {
+      test(`복사 ${result} 뒤 버튼 위치 유지 ${pagePath} ${width}px 글꼴 ${fontSize}px`, async ({
         page,
       }) => {
         await page.addInitScript((ok) => {
@@ -70,7 +77,31 @@ for (const pagePath of sitemapPaths().filter((p) =>
         }, result === 'done');
         await page.setViewportSize({ width, height: 800 });
         await page.goto(pagePath);
+        if (fontSize !== 16) {
+          await page.addStyleTag({
+            content: `html { font-size: ${fontSize}px; }`,
+          });
+        }
         const button = page.getByRole('button', { name: text.name });
+        const area = page.locator('[data-copy-area]').filter({ has: button });
+        // 주소·결과 문구·버튼이 연락 칸(Contact 카드 항목, Home DIRECT 칸) 밖으로 나가지 않는다.
+        const outside = () =>
+          area.evaluate((el) => {
+            const box = (el.closest('li') ?? el).getBoundingClientRect();
+            const parts = [
+              ...el.querySelectorAll('[data-copy], [data-copy-status]'),
+              ...(el.closest('li') ?? el).querySelectorAll(
+                'a[href^="mailto:"]',
+              ),
+            ];
+            return parts
+              .map((part) => part.getBoundingClientRect())
+              .filter(
+                (rect) =>
+                  rect.width > 0 &&
+                  (rect.left < box.left - 0.5 || rect.right > box.right + 0.5),
+              ).length;
+          });
         const status = page
           .locator('[data-copy-area]')
           .filter({ has: button })
@@ -81,6 +112,7 @@ for (const pagePath of sitemapPaths().filter((p) =>
           const rect = el.getBoundingClientRect();
           window.scrollBy(0, rect.bottom - (window.innerHeight - 10));
         });
+        expect(await outside(), '칸 밖으로 나간 요소').toBe(0);
         const before = await button.boundingBox();
         await button.click();
         await expect(status).toHaveText(text[result]);
@@ -89,6 +121,7 @@ for (const pagePath of sitemapPaths().filter((p) =>
         const after = await button.boundingBox();
         expect(after!.y).toBeCloseTo(before!.y, 0);
         expect(after!.x).toBeCloseTo(before!.x, 0);
+        expect(await outside(), '결과 뒤 칸 밖으로 나간 요소').toBe(0);
       });
     }
   }

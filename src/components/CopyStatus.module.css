@@ -1,0 +1,23 @@
+/* 복사 결과 칸(src/components/CopyStatus.tsx). 세 span을 같은 칸에 겹친다. */
+
+.slot {
+  display: none;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* 복사 버튼이 보일 때만 자리를 잡는다. */
+:global([data-copy-area]):has([data-copy]:not([hidden])) .slot {
+  display: inline-grid;
+}
+
+.reserve,
+.status {
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.reserve {
+  visibility: hidden;
+}
