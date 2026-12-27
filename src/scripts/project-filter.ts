@@ -1,5 +1,5 @@
-// Projects 기간 타임라인의 기술 칩(T24, docs/DESIGN.md §7 "기간 타임라인"). 칩은 hidden으로 나가고,
-// 이 스크립트가 연결한 뒤에만 보인다(JS가 없으면 칩이 없다). 칩을 누르면 그 기술을 쓰지 않은 행에
+// Projects 기간 타임라인의 기술 칩(T24, docs/DESIGN.md §7 "기간 타임라인"). 칩은 html.js일 때만 CSS로 보인다
+// (JS가 없으면 칩이 없다. 스크립트가 연결한 뒤 보이게 하면 목록이 밀려 CLS가 생긴다). 칩을 누르면 그 기술을 쓰지 않은 행에
 // data-dim을 붙여 막대를 회색으로 바꾸고, 해당 건수를 알림 문구(aria-live)로 알린다. 행은 숨기지 않는다.
 for (const filter of document.querySelectorAll<HTMLElement>(
   '[data-project-filter]',
@@ -35,5 +35,4 @@ for (const filter of document.querySelectorAll<HTMLElement>(
   for (const button of buttons) {
     button.addEventListener('click', () => apply(button));
   }
-  filter.hidden = false;
 }

@@ -375,7 +375,7 @@ Projects 実務 목록과 Home 03이 쓴다. 기간 계산은 `src/lib/timeline.
 - 배치(컨테이너 쿼리, 목록 폭 기준): 52rem 미만은 번호 / 정보 / 화살표 3칸이고 막대는 정보 아래(축 양 끝 연도 표시). 52rem 이상은 번호 2.75rem / 정보 최대 24rem / 축 / 화살표 4칸이고 목록 위에 연도 머리줄이 칸에 맞춰 보인다. 글자를 키우면 rem이 커져 좁은 배치로 접힌다.
 - 목록 위 선은 1px text, 행 사이 선은 1px border다.
 
-**기술 칩** (`src/content/project-filters.ts`, `src/scripts/project-filter.ts`): Projects 実務 목록 위. 「技術で探す」 + すべて·SQL·Java·AWS·Python·生成AI·COBOL(각 건수, 모노). 높이 44px 알약, 1px text-muted 테두리, 누른 칩은 text 면 + background 글자(`aria-pressed`). 칩을 누르면 그 기술을 쓰지 않은 행의 막대를 border 색, 번호를 text-muted로 바꾼다. **행은 숨기지 않는다**(AGENTS.md §7). 아래 알림 문구(`aria-live="polite"`)가 「SQLを使ったプロジェクト：5件（帯を青で表示）」처럼 알린다. 칩은 `hidden`으로 나가고 스크립트가 연결한 뒤에 보인다(JS가 없으면 칩이 없다). 어떤 기술이 어떤 칩에 드는지는 `project-filters.ts`의 규칙(기술 이름 매칭, 生成AI는 AI 도구가 있으면)이다.
+**기술 칩** (`src/content/project-filters.ts`, `src/scripts/project-filter.ts`): Projects 実務 목록 위. 「技術で探す」 + すべて·SQL·Java·AWS·Python·生成AI·COBOL(각 건수, 모노). 높이 44px 알약, 1px text-muted 테두리, 누른 칩은 text 면 + background 글자(`aria-pressed`). 칩을 누르면 그 기술을 쓰지 않은 행의 막대를 border 색, 번호를 text-muted로 바꾼다. **행은 숨기지 않는다**(AGENTS.md §7). 아래 알림 문구(`aria-live="polite"`)가 「SQLを使ったプロジェクト：5件（帯を青で表示）」처럼 알린다. 칩은 JS가 켜진 문서(`html.js`, `BaseLayout`이 첫 페인트 전에 붙임)에서만 CSS로 보인다(JS가 없으면 칩이 없다). 처음에는 스크립트가 연결한 뒤 `hidden`을 풀었으나, 목록이 칩 높이만큼 밀려 모바일 CLS가 약 0.2가 되었다(T24 CI). 어떤 기술이 어떤 칩에 드는지는 `project-filters.ts`의 규칙(기술 이름 매칭, 生成AI는 AI 도구가 있으면)이다.
 
 ### 상세 구성
 

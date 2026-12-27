@@ -6,11 +6,13 @@
 }
 
 .filters {
+  display: none;
   margin-bottom: var(--space-6);
 }
 
-.filters[hidden] {
-  display: none;
+/* JS가 없으면 칩이 동작하지 않으므로 보이지 않는다. html.js는 첫 페인트 전에 붙어 자리가 밀리지 않는다. */
+:global(html.js) .filters {
+  display: block;
 }
 
 .chips {

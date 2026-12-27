@@ -24,7 +24,7 @@ Projects 목록, 프로젝트 상세, Home 03 대표 프로젝트를 카드 그�
 
 - 기간 계산(`src/lib/timeline.ts`): `period` 문자열(`YYYY.MM – YYYY.MM`, 끝이 없으면 진행 중)에서 축(가장 이른 시작 연도 ~ 가장 늦은 끝 연도)과 막대 위치(%)를 만든다. 진행 중이면 끝을 빌드한 달로 본다
 - 타임라인 행(`src/components/ProjectTimeline.tsx`): 번호 → 제목(상세 링크, 행 전체로 늘림) → 기간·대표 표시 → 요약 → 役割·担当工程(맡은 공정 이름) → 成果(대표 프로젝트만) → 技術 → 기간 막대(장식, `aria-hidden`) → 화살표
-- 기술 칩(`src/content/project-filters.ts`, `src/scripts/project-filter.ts`): Projects 実務 목록에만. 고른 기술을 쓰지 않은 행의 막대·번호를 회색으로 바꾸고 건수를 알림 문구로 알린다. **행은 숨기지 않는다**(AGENTS.md §7). JS가 없으면 칩을 출력만 하고 감춘다
+- 기술 칩(`src/content/project-filters.ts`, `src/scripts/project-filter.ts`): Projects 実務 목록에만. 고른 기술을 쓰지 않은 행의 막대·번호를 회색으로 바꾸고 건수를 알림 문구로 알린다. **행은 숨기지 않는다**(AGENTS.md §7). JS가 없으면 칩을 출력만 하고 감춘다(`html.js` CSS. 스크립트가 연결한 뒤 보이게 하면 CLS가 생긴다)
 - 목록 순서: 実務 프로젝트는 시작이 늦은 순(대표 표시는 행 안의 「代表プロジェクト」). 상세의 이전·다음과 순번(「06 / 08」)도 이 순서(実務 → 개인 개발)
 - 상세(`src/components/pages/ProjectDetailPage.tsx`): 가운데 46rem 한 열. 위 줄(목록 링크 + 순번), 期間·役割·チーム, 기간 막대(장식), 担当工程 단계(`PhaseList` 원 5개 + 선), 技術, 4절, 이전·다음. 結果 지표 칸은 왼쪽 accent 띠(지표가 있을 때만)
 - Home 03: 대표 3건을 같은 행 컴포넌트로(칩 없음)

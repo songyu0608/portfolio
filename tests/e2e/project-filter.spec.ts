@@ -15,7 +15,7 @@ for (const { path: pagePath, locale, kind } of representativePages()) {
       has: page.locator('[data-project-filter]'),
     });
     const filter = root.locator('[data-project-filter]');
-    // 스크립트가 연결한 뒤에만 칩을 보인다(JS가 없으면 감춘 채 둔다).
+    // JS가 켜진 문서(html.js)에서만 칩을 보인다. JS가 없을 때는 아래 테스트.
     await expect(filter).toBeVisible();
     const rows = root.locator('article[data-project]');
     const total = await rows.count();
@@ -71,5 +71,19 @@ for (const { path: pagePath, locale, kind } of representativePages()) {
     await expect(all).toHaveAttribute('aria-pressed', 'true');
     await expect(status).toHaveText(text.idle);
     await expect(root.locator('[data-dim]')).toHaveCount(0);
+  });
+
+  test.describe('JS 없음', () => {
+    test.use({ javaScriptEnabled: false });
+
+    test(`JS가 없으면 기술 칩이 보이지 않고 행은 모두 보인다 ${pagePath}`, async ({
+      page,
+    }) => {
+      await page.goto(pagePath);
+      await expect(page.locator('[data-project-filter]')).toBeHidden();
+      const rows = page.locator('article[data-project]');
+      expect(await rows.count()).toBeGreaterThan(0);
+      for (const row of await rows.all()) await expect(row).toBeVisible();
+    });
   });
 }

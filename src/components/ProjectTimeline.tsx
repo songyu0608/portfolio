@@ -3,7 +3,8 @@
 // 행 전체가 상세 링크다. 링크는 제목 안의 <a> 하나이고 ::after를 행 크기로 늘린다(카드와 같은 방식:
 // 행 전체를 <a>로 감싸면 링크 이름이 행 전문이 되어 길어지기 때문이다). 기술 배지는 링크 위에 놓여 눌러도 이동하지 않는다.
 // 정보는 모두 펼쳐 보인다. 막대는 장식이라 aria-hidden이고, 기간은 글자로도 있다.
-// filters를 켜면 기술 칩을 내보낸다. 칩은 hidden으로 나가고 src/scripts/project-filter.ts가 연결한 뒤 보인다.
+// filters를 켜면 기술 칩을 내보낸다. 칩은 JS가 켜진 문서(html.js, BaseLayout이 첫 페인트 전에 붙임)에서만 보이고
+// src/scripts/project-filter.ts가 연결한다. 스크립트가 연결한 뒤에 보이게 하면 목록이 밀려 CLS가 생긴다(T24 CI).
 import type { CSSProperties } from 'react';
 import { projectFilters } from '../content/project-filters';
 import { PHASES } from '../content.config';
@@ -54,7 +55,7 @@ export default function ProjectTimeline({
   return (
     <div className={styles.root} style={rootStyle} data-project-timeline>
       {chips.length > 0 && (
-        <div className={styles.filters} data-project-filter hidden>
+        <div className={styles.filters} data-project-filter>
           <div className={styles.chips} role="group" aria-label={copy.filter}>
             <span className={styles.filterLabel} aria-hidden="true">
               {copy.filter}
