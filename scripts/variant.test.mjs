@@ -6,6 +6,8 @@ import { test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { sites } from '../astro.config.mjs';
 import { checkOutput } from './check-variant.mjs';
+import { readYaml } from './content-yaml.mjs';
+import PrivacyReporter from '../tests/e2e/support/privacy-reporter.ts';
 import { contactIntroPlaceholder } from '../src/lib/contact-variant.ts';
 
 const contact = {
@@ -127,7 +129,7 @@ test('라이선스 출처는 유지하고 개인 프로필·저장소와 기본 
     ['card.html', 'https://GitHub.com/Synthetic-Account/repo', 'github link'],
     [
       'data.json',
-      'https:\\/\\/github.com\\/synthetic-account\\/repo',
+      '"https:\\/\\/github.com\\/synthetic-account\\/repo"',
       'github link',
     ],
     ['link.svg', 'https://linkedin.com/in/example-test?x=1', 'linkedin link'],
@@ -148,4 +150,129 @@ test('라이선스 출처는 유지하고 개인 프로필·저장소와 기본 
   }
   write('_headers', '/*\n  Other: value\n/assets/*\n  X-Robots-Tag: noindex\n');
   assert.throws(() => checkOutput(root, contact, 'assign'), /noindex/);
+});
+
+for (const variant of ['default', 'assign']) {
+  test(
+    variant +
+      ' HTML 엔티티와 중첩 JSON의 금지값은 차단하고 다른 주소는 허용한다',
+    (t) => {
+      const { root, write } = fixture(t);
+      const other = variant === 'default' ? 'assign' : 'default';
+      const host = new URL(sites[other]).hostname;
+      const email = (variant === 'default' ? contact.variants.assign : contact)
+        .email.address;
+      const check = () => checkOutput(root, contact, variant);
+      write(
+        'probe.html',
+        [
+          'other-' + email,
+          'other+' + email,
+          email + '.extra',
+          email + '-other',
+          'https://other-' + host,
+          'https://other.' + host,
+          'https://' + host + '.example.test',
+          'https://github.com:443/synthetic-account-other/repo',
+        ].join(' '),
+      );
+      check();
+
+      for (const [source, kind] of [
+        [
+          '<meta name="description" content="' +
+            email.replace('@', '&#64;') +
+            '">',
+          'email',
+        ],
+        [
+          '<meta property="og:description" content="' +
+            email.replace('@', '&amp;#x40;') +
+            '">',
+          'email',
+        ],
+        ['<a href="mailto:' + email.replace('@', '%40') + '">', 'email'],
+        [
+          '<meta property="og:url" content="https://' +
+            host.replaceAll('.', '&#46;') +
+            '/">',
+          other + ' site',
+        ],
+        [
+          'https://' + host.replaceAll('.', '&amp;#46;') + ':443/',
+          other + ' site',
+        ],
+      ]) {
+        write('probe.html', source);
+        assert.throws(check, {
+          message:
+            '[' +
+            variant +
+            '] leak/header check failed\nprobe.html: forbidden ' +
+            kind,
+        });
+      }
+      write('probe.html', '');
+      write(
+        'probe.json',
+        JSON.stringify({ values: [{ email }] }).replace('@', '\\u0040'),
+      );
+      assert.throws(check, {
+        message:
+          '[' +
+          variant +
+          '] leak/header check failed\nprobe.json: forbidden email',
+      });
+      write('probe.json', '{"email":"' + email);
+      assert.throws(check, {
+        message:
+          '[' +
+          variant +
+          '] leak/header check failed\nprobe.json: invalid JSON',
+      });
+    },
+  );
+}
+
+test('어사인용 개인 프로필은 포트·경로 표기와 무관하게 차단한다', (t) => {
+  const { root, write } = fixture(t);
+  for (const url of [
+    'https://github.com:443/synthetic-account',
+    'https://GitHub.COM.:443/other/../synthetic-account/repo',
+    '//www.github.com:443/%73ynthetic-account?tab=repositories',
+  ]) {
+    write('probe.html', '<a href="' + url + '">profile</a>');
+    assert.throws(() => checkOutput(root, contact, 'assign'), {
+      message:
+        '[assign] leak/header check failed\nprobe.html: forbidden github link',
+    });
+  }
+});
+
+test('잘못된 연락처 YAML 오류는 원문을 포함하지 않는다', (t) => {
+  const { root, write } = fixture(t);
+  write('contact.yaml', 'address: [' + contact.variants.assign.email.address);
+  assert.throws(() => readYaml(new URL('contact.yaml', root)), {
+    message: '[variant] Invalid content YAML',
+  });
+});
+
+test('Playwright 실패 요약에는 테스트 위치와 상태만 남긴다', (t) => {
+  const errors = t.mock.method(console, 'error', () => {});
+  const reporter = new PrivacyReporter();
+  const secret = contact.variants.assign.email.address;
+  reporter.onTestEnd(
+    {
+      location: { file: 'tests/e2e/assign.chromium.spec.ts', line: 42 },
+      parent: { project: () => ({ name: 'chromium' }) },
+      title: secret,
+    },
+    { status: 'failed', errors: [{ message: secret }] },
+  );
+  assert.deepEqual(errors.mock.calls[0].arguments, [
+    'chromium',
+    'assign.chromium.spec.ts',
+    42,
+    'failed',
+  ]);
 });

@@ -27,6 +27,8 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Prepare synthetic contact addresses
+        run: node scripts/ci-contact-fixture.mjs
       - run: pnpm format:check
       - run: pnpm lint
       - run: pnpm check
@@ -50,13 +52,7 @@ jobs:
           pnpm test --project=chromium
           tests/e2e/seo.chromium.spec.ts
           tests/e2e/assign.chromium.spec.ts
-      - name: Upload Playwright report
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: playwright-report
-          path: playwright-report/
-          retention-days: 7
+      # 연락처가 담길 수 있는 추적 파일과 HTML 보고서는 업로드하지 않는다.
 
   # Lighthouse 점수 기준(T16, docs/ARCHITECTURE.md "테스트"). check와 동시에, 폼팩터마다 작업 하나.
   # 포맷·lint·타입 체크는 check 작업이 하므로 여기서 반복하지 않는다.
@@ -76,6 +72,8 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Prepare synthetic contact addresses
+        run: node scripts/ci-contact-fixture.mjs
       - run: pnpm build
       # Lighthouse가 띄울 Chromium. 버전은 lockfile의 Playwright 버전으로 고정된다(캐시하지 않음).
       - name: Install Chromium
@@ -84,7 +82,7 @@ jobs:
       - name: Lighthouse
         run: pnpm lighthouse --project=${{ matrix.form-factor }}
       - name: Upload Lighthouse report
-        if: ${{ !cancelled() }}
+        if: ${{ success() }}
         uses: actions/upload-artifact@v4
         with:
           name: lighthouse-report-${{ matrix.form-factor }}

@@ -1,35 +1,9 @@
-// Astro가 사용하는 YAML 파서를 같은 패키지 경로에서 찾는다(pnpm의 격리된 의존성).
-import { createRequire } from 'node:module';
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
+import { decodeHTML } from 'entities';
 import { sites } from '../astro.config.mjs';
-
-function readContact() {
-  const require = createRequire(import.meta.url);
-  let parse;
-  try {
-    ({ parse } = require(
-      require.resolve('yaml', {
-        paths: [require.resolve('astro/package.json')],
-      }),
-    ));
-  } catch {
-    throw new Error(
-      '[variant] Cannot load Astro’s YAML parser. Check the locked Astro dependency.',
-    );
-  }
-  const source = readFileSync(
-    new URL('../src/content/contact.yaml', import.meta.url),
-    'utf8',
-  );
-  try {
-    return parse(source);
-  } catch {
-    // YAML 파서의 오류에는 원문 일부가 포함된다.
-    throw new Error('[variant] Invalid contact.yaml');
-  }
-}
+import { readYaml } from './content-yaml.mjs';
 
 export function globalHeaders(text) {
   const lines = text.split(/\r?\n/);
@@ -39,6 +13,31 @@ export function globalHeaders(text) {
   while (end < lines.length && !/^\S/.test(lines[end].replace(/^#.*$/, '')))
     end++;
   return lines.slice(start + 1, end).join('\n');
+}
+
+// 접두사가 더 붙은 계정이나 다른 도메인은 별개다. 문장 끝 마침표는 허용한다.
+function token(value, before) {
+  const pattern = new RegExp(
+    String.raw`(?<![${before}])${RegExp.escape(value)}(?![a-z0-9_-]|\.[a-z0-9_-])`,
+    'i',
+  );
+  return (text) => pattern.test(text);
+}
+
+// 프로필 링크는 URL 파서가 정규화한 호스트와 경로로도 검사한다.
+// 예를 들어 기본 포트, 대소문자, 경로의 ../ 등은 브라우저에서 사라질 수 있다.
+function normalizeLinks(source) {
+  const text = source
+    .replaceAll('\\/', '/')
+    .replace(/%([\da-f]{2})/gi, (_, hex) =>
+      String.fromCharCode(parseInt(hex, 16)),
+    );
+  const normalized = [];
+  for (const [link] of text.matchAll(/(?:https?:)?\/\/[^\s"'<>]+/gi)) {
+    const url = URL.parse(link, 'https://example.test');
+    if (url) normalized.push(url.hostname.replace(/\.$/, '') + url.pathname);
+  }
+  return [source, text, ...normalized].join('\n');
 }
 
 function leakRules(contact, variant) {
@@ -51,10 +50,9 @@ function leakRules(contact, variant) {
   const email = (other === 'default' ? contact : assign).email?.address;
   if (!email) throw new Error('[variant] Missing contact email');
   const host = new URL(sites[other]).hostname;
-  const address = email.toLowerCase();
   const rules = [
-    { kind: 'email', matches: (body) => body.includes(address) },
-    { kind: other + ' site', matches: (body) => body.includes(host) },
+    { kind: 'email', matches: token(email, 'a-z0-9_.%+!#$&*^|~-') },
+    { kind: other + ' site', matches: token(host, 'a-z0-9_.-') },
   ];
   if (variant === 'default') return rules;
 
@@ -65,10 +63,12 @@ function leakRules(contact, variant) {
     const url = new URL(link.url);
     const path = url.pathname.replace(/\/+$/, '');
     if (!path) throw new Error('[assign] Missing profile path');
-    const profile = url.hostname.replace(/^www\./, '') + path;
+    const domain = url.hostname.replace(/^www\./, '');
     const pattern = new RegExp(
       '(?:^|[^a-z0-9.-])(?:www\\.)?' +
-        RegExp.escape(profile) +
+        RegExp.escape(domain) +
+        '\\.?(?::\\d+)?' +
+        RegExp.escape(path) +
         '(?![a-z0-9_.-])',
       'i',
     );
@@ -78,13 +78,31 @@ function leakRules(contact, variant) {
   return rules;
 }
 
-function hasEmptyContactLinks(json) {
-  try {
-    const links = JSON.parse(json)?.contact?.links;
-    return Array.isArray(links) && links.length === 0;
-  } catch {
-    return false;
+function inspectFile(file, source, variant, rules, errors) {
+  let text = source;
+  if (/\.json$/i.test(file)) {
+    let data;
+    try {
+      data = JSON.parse(source);
+    } catch {
+      errors.push(file + ': invalid JSON');
+      return;
+    }
+    if (variant === 'assign' && /(?:^|\/)commands\.json$/i.test(file)) {
+      const links = data?.contact?.links;
+      if (!Array.isArray(links) || links.length !== 0)
+        errors.push(file + ': expected empty contact links');
+    }
+    // 키와 중첩된 문자열의 유니코드 이스케이프도 확인한다.
+    text += '\n' + JSON.stringify(data);
+  } else if (/\.(?:html?|xml|svg)$/i.test(file)) {
+    // HTML에 다시 이스케이프된 숫자 참조까지 검사한다.
+    const decoded = decodeHTML(source);
+    text += '\n' + decoded + '\n' + decodeHTML(decoded);
   }
+  const body = normalizeLinks(text);
+  for (const { kind, matches } of rules)
+    if (matches(body)) errors.push(file + ': forbidden ' + kind);
 }
 
 export function checkOutput(root, contact, variant) {
@@ -103,16 +121,7 @@ export function checkOutput(root, contact, variant) {
         )
       ) {
         const file = path.href.slice(root.href.length);
-        const source = readFileSync(path, 'utf8');
-        if (
-          variant === 'assign' &&
-          entry.name === 'commands.json' &&
-          !hasEmptyContactLinks(source)
-        )
-          errors.push(file + ': expected empty contact links');
-        const body = source.toLowerCase().replaceAll('\\/', '/');
-        for (const { kind, matches } of rules)
-          if (matches(body)) errors.push(file + ': forbidden ' + kind);
+        inspectFile(file, readFileSync(path, 'utf8'), variant, rules, errors);
       }
     }
   }
@@ -130,7 +139,11 @@ export function checkOutput(root, contact, variant) {
 }
 
 export function checkVariant(variant) {
-  checkOutput(new URL('../dist/', import.meta.url), readContact(), variant);
+  checkOutput(
+    new URL('../dist/', import.meta.url),
+    readYaml(new URL('../src/content/contact.yaml', import.meta.url)),
+    variant,
+  );
   console.log(`[${variant}] leak check passed; /* noindex confirmed`);
 }
 

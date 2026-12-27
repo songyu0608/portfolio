@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
+import { checkContentYaml } from './scripts/content-yaml.mjs';
 import fontSubset from './scripts/font-subset.mjs';
 
 // 사이트의 절대 주소. canonical·hreflang·OG·sitemap·robots의 절대 URL은 모두 이 값에서 만든다(T13).
@@ -21,6 +22,11 @@ export default defineConfig({
   site: resolveSite(),
   trailingSlash: 'always',
   integrations: [
+    // 콘텐츠 로더가 파싱 오류에 연락처 원문을 포함하기 전에 검사한다.
+    {
+      name: 'portfolio:content-yaml',
+      hooks: { 'astro:config:setup': checkContentYaml },
+    },
     react(),
     // 일본어 페이지에서 가나·문장부호가 든 범위(400·700)만 preload한다. 대체 글꼴과 폭이 달라 첫 화면
     // 줄바꿈을 바꾸는 글자들이다. 라틴 범위까지 넣으면 파일 4개가 대역을 나눠 늦게 도착해 CLS가 오히려

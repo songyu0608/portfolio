@@ -7,6 +7,8 @@ const PORT = 4329;
 const isCI = !!process.env.CI;
 // 브라우저를 내려받을 수 없는 환경(예: 미리 설치된 Chromium만 있는 실행 환경)에서 쓸 Chromium 실행 파일.
 const chromiumExecutable = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
+// 실패 시 자동으로 저장되는 접근성 트리에도 연락처가 포함된다.
+process.env.PLAYWRIGHT_NO_COPY_PROMPT = '1';
 const chromiumOnly = /\.chromium\.spec\.ts$/;
 
 export default defineConfig({
@@ -17,10 +19,11 @@ export default defineConfig({
   retries: 0,
   // 공식 문서 권장(안정성·재현성): https://playwright.dev/docs/ci
   workers: isCI ? 1 : undefined,
-  reporter: [['list'], ['html', { open: 'never' }]],
+  reporter: [['./tests/e2e/support/privacy-reporter.ts']],
+  preserveOutput: 'never',
   use: {
     baseURL: `http://localhost:${PORT}`,
-    trace: 'retain-on-failure',
+    trace: 'off',
     // 장식 애니메이션을 끈 상태가 기본이다. 모션 검사만 테스트 안에서 바꾼다.
     reducedMotion: 'reduce',
   },

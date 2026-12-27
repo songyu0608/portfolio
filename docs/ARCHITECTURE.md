@@ -145,14 +145,14 @@ Workers 함수는 T18부터 추가한다. T17까지는 정적 자산만 배포�
 - **실행**: `pnpm build` 뒤 `pnpm test`(= `playwright test`). 테스트가 빌드하지 않으므로 소스를 바꾸면 먼저 빌드한다. `webServer`가 `astro preview --port 4329 --ignore-lock`으로 `dist/`를 띄운다. `--ignore-lock`은 Astro가 AI 에이전트 실행을 감지하면 미리보기를 백그라운드로 돌리고 잠금 파일로 두 번째 실행을 막는 동작을 끈다(Astro 7.4.4 `cli/preview` 코드 확인). 로컬은 이미 떠 있는 4329 서버를 다시 쓴다(`reuseExistingServer: !CI`).
 - **브라우저**: `projects` 3개(`chromium`·`webkit`·`firefox`, `devices`의 데스크톱 프리셋). 처음 한 번 `pnpm exec playwright install --with-deps chromium webkit firefox`(`--with-deps`는 Linux만). 파일 이름이 `*.chromium.spec.ts`면 WebKit·Firefox 프로젝트의 `testIgnore`로 빠진다(`skip`을 쓰지 않는다).
   - 브라우저를 내려받을 수 없는 환경: 환경 변수 `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`에 Chromium 실행 파일 경로를 주면 `launchOptions.executablePath`로 쓴다. 이때는 `--project=chromium`만 돌린다. 예: `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/opt/pw-browsers/chromium pnpm test --project=chromium`
-- **설정**: `retries: 0`(흔들리는 테스트는 재시도로 가리지 않고 고친다), CI에서 `workers: 1`·`forbidOnly`, `reducedMotion: 'reduce'` 기본(장식 효과 검사만 `no-preference`도 돈다), 실패 시 trace, reporter `list` + `html`(`playwright-report/`, 커밋하지 않음).
+- **설정**: `retries: 0`(흔들리는 테스트는 재시도로 가리지 않고 고친다), CI에서 `workers: 1`·`forbidOnly`, `reducedMotion: 'reduce'` 기본(장식 효과 검사만 `no-preference`도 돈다), 실패 시 프로젝트·파일·테스트 줄과 상태만 출력한다. 연락처가 담길 수 있는 trace·HTML 보고서는 만들지 않고 테스트별 출력은 보관하지 않는다.
 - **하드코딩하지 않는 것**
   - 페이지 목록: 빌드 결과 `dist/sitemap.xml`의 `<loc>`(18개) + `/404.html`. 테스트를 페이지마다 나누려면 테스트를 모을 때 목록이 필요해, 미리보기 서버 대신 같은 파일을 동기로 읽는다. sitemap 자체는 `dist/{ja,en}/**/index.html` 목록과 비교한다.
   - 문구: `src/i18n/ui.ts`를 import하거나 role로 찾는다. 콘텐츠 값(프로젝트 slug·제목, 메일 주소 등)은 빌드 결과 `dist/<locale>/commands.json`에서 읽는다. `src/i18n/paths.ts`는 `astro:i18n`을 써서 테스트에서 import하지 않는다. 짝 페이지 경로는 언어 접두어만 바꾼다.
   - 예외(주석으로 이유를 적음): 없는 경로 `/ja/no-such-page/`, 팔레트 빈 결과 검색어, 터미널 없는 명령, CSS 순서 회귀의 기대값(간격 토큰과 main에서 잰 px).
 - **화면 회귀**: 픽셀 캡처(`toHaveScreenshot`)는 쓰지 않는다. 기준 이미지가 OS·브라우저 빌드마다 달라 Linux CI와 Windows 노트북이 같은 기준을 쓸 수 없기 때문이다(2026-10-31 사용자 결정 A안). 대신 접근성 트리(`toMatchAriaSnapshot`, Chromium)와 레이아웃 값(가로 넘침, 헤더 한 줄, 텍스트 간격 잘림, CSS 순서 여백)을 본다.
 - **접근성 트리 기준 파일**: `tests/e2e/__snapshots__/aria.chromium.spec.ts/<경로>.aria.yml`(19개). 위치 규칙(`expect.toMatchAriaSnapshot.pathTemplate`)에 플랫폼·프로젝트 이름이 없어 Linux CI와 Windows가 같은 파일을 쓴다. 원고·화면을 바꾸면 `pnpm test --project=chromium --update-snapshots`로 갱신하고 PR에서 diff를 리뷰한다(문구가 들어 있어 원고 반영 때 바뀌는 것은 의도된 diff).
-- **CI**: 빌드 뒤 브라우저 설치(캐시하지 않음, Playwright 공식 권장) → `pnpm test` → 취소되지 않았으면 `playwright-report/`를 artifact(7일)로 올린다. 실패하면 PR의 `check` 작업 artifact에서 HTML 보고서를 받아 `pnpm exec playwright show-report <폴더>`로 연다.
+- **CI**: `check`와 `lighthouse`는 일회용 checkout에서 `scripts/ci-contact-fixture.mjs`로 원고와 접근성 기준 파일의 연락처 메일을 변형별 가상 주소로 치환한다. `check`는 빌드 후 브라우저를 설치하고 `pnpm test`를 실행한다. Playwright 보고서를 업로드하지 않는다. 기본 배포 작업은 독립된 checkout을 사용한다.
 - 무엇을 어느 파일이 보는지는 `docs/tasks/T15-e2e-tests.md` 범위 2와 T15 PR의 "파일 · 테스트 · 브라우저 · 폭" 표.
 - **Cloudflare 동작 (T17)**: `pnpm test:workers`. 아래 "배포".
 - **Lighthouse 점수 기준 (T16)**
@@ -172,7 +172,7 @@ Workers 함수는 T18부터 추가한다. T17까지는 정적 자산만 배포�
 
     성능 점수가 중앙값인 회차가 대표 회차다. 실패 메시지에 회차별 점수·지표, 점수를 깎은 감사 ID를 적는다.
   - **결과 보기**: 끝에 Markdown 요약 표(판정·점수·LCP·CLS·TBT)를 콘솔과 GitHub Actions 작업 요약에 낸다(`tests/lighthouse/support/summary-reporter.ts`). Playwright HTML 보고서(`lighthouse-report/`, 커밋하지 않음)에 테스트마다 대표 회차의 Lighthouse HTML 보고서가 붙는다.
-  - **CI**: `lighthouse` 작업이 `check`와 동시에 폼팩터별로 두 번 돈다(`strategy.matrix`, `fail-fast: false`). 빌드 → Chromium 설치 → `pnpm lighthouse --project=<폼팩터>` → `lighthouse-report/`를 artifact(7일)로 올린다. 흔들림으로 보이는 실패는 재실행으로 넘기지 않고 회차별 값을 남겨 기준·회차 조정을 사용자와 정한다.
+  - **CI**: `lighthouse` 작업이 `check`와 동시에 폼팩터별로 두 번 돈다(`strategy.matrix`, `fail-fast: false`). 빌드 → Chromium 설치 → `pnpm lighthouse --project=<폼팩터>` → 성공한 경우에만 `lighthouse-report/`를 artifact(7일)로 올린다. 흔들림으로 보이는 실패는 재실행으로 넘기지 않고 회차별 값을 남겨 기준·회차 조정을 사용자와 정한다.
   - **한계**: 미리보기 서버(`astro preview`, gzip)는 배포 환경(Cloudflare)과 압축 방식·캐시 헤더가 다를 수 있다. 배포 URL 측정은 단계 8이다. 같은 페이지라도 Lighthouse 13은 12보다 FCP·LCP가 낮게 나와(원인 미확인, T16 지시서 사전 측정) T11의 지표 값과 그대로 비교하지 않는다.
 
 ### 배포 (T17 결정)
@@ -267,7 +267,7 @@ T01 환경: Node 24.19.0, pnpm 11.25.0, Astro 7.4.4, React 19.3.1. TypeScript는
 
 `pnpm build:assign`은 Node 스크립트가 빌드 프로세스에 변형을 설정한다. 알 수 없는 변형이면 실패한다. 연락처를 필드별로 덮어쓰고 개인 저장소 버튼을 제외한다. 내부 상세 링크는 유지한다. 소개를 교체했는데 변형의 `placeholder`가 없으면 임시 항목으로 센다. 소개를 상속하면 기본 표시를 따른다.
 
-어사인용은 별도 메일과 빈 연락처 링크 배열을 명시하며, 빌드 뒤 `dist/_headers`의 `/*` 블록에 noindex를 보장한다. `pnpm build`와 `pnpm build:assign` 모두 `scripts/check-variant.mjs`로 다른 변형의 메일과 호스트가 HTML 메타데이터·JSON·sitemap 등 출력에 섞이지 않았는지 검사한다. 어사인용은 기본 프로필과 하위 저장소 경로도 금지하고 명령 데이터의 연락처 링크가 비었는지 검사한다. SVG·CSS·라이선스 고지도 검사하며 제3자 출처 링크는 허용한다. 로그는 값 대신 위반 종류와 파일을 표시한다.
+어사인용은 별도 메일과 빈 연락처 링크 배열을 명시하며, 빌드 뒤 `dist/_headers`의 `/*` 블록에 noindex를 보장한다. `pnpm build`와 `pnpm build:assign` 모두 `scripts/check-variant.mjs`로 다른 변형의 메일과 호스트가 HTML 메타데이터·JSON·sitemap 등 출력에 섞이지 않았는지 검사한다. 어사인용은 기본 프로필과 하위 저장소 경로도 금지하고 명령 데이터의 연락처 링크가 비었는지 검사한다. SVG·CSS·라이선스 고지도 검사하며 제3자 출처 링크는 허용한다. HTML 문자 참조와 JSON 이스케이프를 풀고 URL의 호스트와 경로를 정규화한다. 다른 주소 일부가 일치할 때는 허용한다. YAML은 Astro가 원문을 출력하기 전에 검사한다. 누출 로그에는 위반 종류와 파일만 표시한다.
 
 Wrangler 4.156.0의 `unstable_readConfig`로 assets와 `workers_dev`·`preview_urls` 상속을 확인했다. `env.assign.name`은 `profile`로 명시한다. 기본 사이트만 main CI에서 배포한다. 환경별 바인딩은 상속되지 않으므로 향후 T18에서는 별도 검토한다. 근거: https://developers.cloudflare.com/workers/wrangler/environments/
 

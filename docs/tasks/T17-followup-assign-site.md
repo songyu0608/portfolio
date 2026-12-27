@@ -60,7 +60,9 @@
 
 - `pnpm build`와 `pnpm build:assign` 모두 `scripts/check-variant.mjs`로 HTML(메타데이터 포함)·JS·JSON·XML·텍스트·SVG·CSS를 검사한다. 다른 변형의 메일 주소나 사이트 호스트가 있으면 실패한다. 로그에는 파일과 위반 종류만 남긴다.
 - 어사인용은 기본 프로필과 하위 저장소 URL도 차단하고 `commands.json`의 연락처 링크가 비어 있는지 확인한다. 제3자 라이선스 출처는 허용하며 고지를 건너뛰거나 삭제하지 않는다. 프로젝트 카드에서 개인 저장소 버튼만 빼고 상세 페이지 링크는 유지한다.
-- `pnpm build:assign` = `SITE_VARIANT=assign`으로 빌드 + 누출 검사. Windows에서도 돌도록 환경 변수 설정은 셸 문법에 기대지 않는다(예: Node 스크립트에서 설정, 새 의존성 없이).
+- `pnpm build:assign` = `SITE_VARIANT=assign`으로 빌드 + 누출 검사. Windows에서도 돌도록 환경 변수 설정은 셸 문법에 기대지 않는다.
+- HTML 문자 참조와 JSON의 이스케이프를 처리하고 URL 포트·경로 정규화와 메일·호스트 경계를 확인한다. 잠금 파일에 있던 `entities`와 `yaml`을 직접 개발 의존성으로 지정한다. YAML 오류에는 원문을 표시하지 않는다.
+- CI 검사 작업은 일회용 checkout에서 가상 메일을 사용한다. E2E 실패 때 위치와 상태만 출력하고 추적 파일·HTML 보고서를 보관하거나 업로드하지 않는다. 배포 작업은 기존 checkout과 명령을 유지한다.
 
 ### 배포
 
