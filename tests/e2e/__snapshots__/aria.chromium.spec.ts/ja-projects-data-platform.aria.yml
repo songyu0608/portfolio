@@ -25,6 +25,7 @@
 - main:
     - link "プロジェクト一覧":
         - /url: /ja/projects/
+    - paragraph: 全8件中1件目
     - paragraph: 代表プロジェクト
     - heading "経営分析基盤のETL改修" [level=1]
     - paragraph: 経営分析基盤のETL改修で、既存ジョブの調査、集計ロジックの改修、SQLによる結果の検証を担当しました。

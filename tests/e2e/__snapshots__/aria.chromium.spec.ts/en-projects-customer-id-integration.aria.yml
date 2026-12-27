@@ -25,6 +25,7 @@
 - main:
     - link "All projects":
         - /url: /en/projects/
+    - paragraph: Project 4 of 8
     - heading "Customer ID Integration for Automotive Services" [level=1]
     - paragraph: I designed, implemented and tested a Java login API that authenticates users with their existing service IDs.
     - term: Period

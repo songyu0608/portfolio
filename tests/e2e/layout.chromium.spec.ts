@@ -151,6 +151,43 @@ for (const { path: pagePath } of sitePages().filter((p) => p.kind === 'home')) {
   }
 }
 
+// 글자를 키운 경우 Projects 목록·상세의 본문(main)이 화면 밖으로 나가지 않아야 한다(T24 검수: 640px·루트 32px에서
+// 상세 技術 값이 62px, 320px에서 이전·다음 링크가 넘쳤다). 320px·루트 32px에서는 공통 헤더(main 밖)가 T24 전부터
+// 넘치므로 문서 전체가 아니라 main 안의 요소 경계를 잰다. 헤더 넘침은 이 검사 대상이 아니다.
+for (const { path: pagePath } of sitePages().filter(
+  (p) => p.kind === 'projects' || p.kind === 'detail',
+)) {
+  test(`글자 확대에서 본문이 화면 밖으로 나가지 않음 ${pagePath}`, async ({
+    page,
+  }) => {
+    for (const [width, fontSize] of [
+      [320, 24],
+      [320, 32],
+      [640, 32],
+    ] as const) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(pagePath);
+      await page.addStyleTag({ content: `html { font-size: ${fontSize}px; }` });
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
+      const outside = await page.evaluate(() => {
+        const viewport = document.documentElement.clientWidth;
+        const found: string[] = [];
+        for (const el of document.querySelectorAll('main *')) {
+          const box = el.getBoundingClientRect();
+          if (box.width === 0) continue;
+          if (box.left < -0.5 || box.right > viewport + 0.5) {
+            found.push(
+              `${el.tagName.toLowerCase()} "${(el.textContent ?? '').trim().slice(0, 30)}"`,
+            );
+          }
+        }
+        return found;
+      });
+      expect(outside, `${width}px·루트 ${fontSize}px 화면 밖 요소`).toEqual([]);
+    }
+  });
+}
+
 /** CSS 변수(간격 토큰)를 px로 */
 const tokenPx = (page: Page, name: string) =>
   page.evaluate((token) => {

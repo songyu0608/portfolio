@@ -44,8 +44,16 @@ export default function ProjectDetailPage({
           <span aria-hidden="true">←</span>
           {detail.back}
         </a>
-        <p className={styles.position} aria-hidden="true">
-          <span>{pad(position)}</span> / {pad(total)}
+        <p className={styles.position}>
+          <span aria-hidden="true">
+            <span className={styles.current}>{pad(position)}</span> /{' '}
+            {pad(total)}
+          </span>
+          <span className="sr-only">
+            {detail.position
+              .replace('{current}', String(position))
+              .replace('{total}', String(total))}
+          </span>
         </p>
       </div>
 

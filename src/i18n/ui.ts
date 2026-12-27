@@ -119,6 +119,8 @@ const ja = {
       idle: '新しい順です。横の帯は参加期間を表します。',
       result: '{name}を使ったプロジェクト：{count}件（帯を青で表示）',
       noPeriod: '期間の表示なし',
+      // 칩을 고른 동안 그 기술을 쓴 행에 보이는 표시(색만으로 구분하지 않기 위함)
+      match: '該当',
     },
   },
   contact: {
@@ -203,6 +205,8 @@ const ja = {
       pager: 'ほかのプロジェクト',
       prev: '前のプロジェクト',
       next: '次のプロジェクト',
+      // 위 줄 순번 「06 / 08」을 읽는 문구. {current}·{total}은 숫자
+      position: '全{total}件中{current}件目',
     },
   },
   // 명령 팔레트·터미널(T10). 터미널 명령 이름(help 등)은 두 언어 공통 영어이므로 여기에 두지 않는다.
@@ -378,6 +382,7 @@ const en: UiText = {
       idle: 'Newest first. Each bar shows when I worked on the project.',
       result: 'Projects using {name}: {count} (bars in blue)',
       noPeriod: 'No period shown',
+      match: 'Match',
     },
   },
   contact: {
@@ -449,6 +454,7 @@ const en: UiText = {
       pager: 'More projects',
       prev: 'Previous project',
       next: 'Next project',
+      position: 'Project {current} of {total}',
     },
   },
   command: {

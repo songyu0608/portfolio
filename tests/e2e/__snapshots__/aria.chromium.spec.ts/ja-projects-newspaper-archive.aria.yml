@@ -25,6 +25,7 @@
 - main:
     - link "プロジェクト一覧":
         - /url: /ja/projects/
+    - paragraph: 全8件中5件目
     - paragraph: 代表プロジェクト
     - heading "新聞統合アーカイブの画面・帳票設計" [level=1]
     - paragraph: 記事・写真・動画を扱う統合アーカイブの要件定義と基本設計を担当しました。

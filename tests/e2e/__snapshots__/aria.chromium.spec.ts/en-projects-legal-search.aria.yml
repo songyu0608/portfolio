@@ -25,6 +25,7 @@
 - main:
     - link "All projects":
         - /url: /en/projects/
+    - paragraph: Project 6 of 8
     - paragraph: Featured projects
     - heading "API Development and SQL Tuning for Legal Search" [level=1]
     - paragraph: I designed, implemented and tested a web API for external systems and investigated slow searches.

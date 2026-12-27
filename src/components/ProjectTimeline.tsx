@@ -140,6 +140,11 @@ export default function ProjectTimeline({
                     {project.featuredOrder !== undefined && (
                       <span className={styles.badge}>{text.featured}</span>
                     )}
+                    {filters && (
+                      <span className={styles.match} data-match hidden>
+                        {copy.match}
+                      </span>
+                    )}
                   </p>
                   <p className={styles.summary}>{project.summary}</p>
                   <dl className={styles.facts}>
@@ -175,9 +180,10 @@ export default function ProjectTimeline({
                 <div className={styles.axisCell} aria-hidden="true">
                   {bar ? (
                     <>
-                      <span className={styles.axis}>
+                      <span className={styles.axis} data-axis>
                         <span
                           className={cx(styles.bar, bar.ongoing && styles.now)}
+                          data-bar
                           data-ongoing={bar.ongoing || undefined}
                           style={
                             {

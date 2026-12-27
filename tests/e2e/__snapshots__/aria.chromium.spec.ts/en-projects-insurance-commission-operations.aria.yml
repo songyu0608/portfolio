@@ -25,6 +25,7 @@
 - main:
     - link "All projects":
         - /url: /en/projects/
+    - paragraph: Project 2 of 8
     - heading "Investigating Insurance Agency Commission Discrepancies" [level=1]
     - paragraph: I investigated differences between contract and commission data, prepared corrections for known cases and assessed new ones.
     - term: Period

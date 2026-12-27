@@ -3,6 +3,44 @@
 import { expect, test } from '@playwright/test';
 import { representativePages, ui } from './support/site';
 
+// 행 전체가 상세 링크다. 장식인 기간 막대·축을 눌러도 상세로 가고, 기술 배지를 누르면 머문다(T24 검수).
+for (const { path: pagePath, kind } of representativePages()) {
+  if (kind !== 'projects' && kind !== 'home') continue;
+
+  for (const width of [390, 1440]) {
+    test(`기간 막대·축을 눌러도 상세로 간다 ${pagePath} ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(pagePath, { waitUntil: 'networkidle' });
+      const row = page.locator('article[data-project]').first();
+      const href = await row
+        .getByRole('heading')
+        .getByRole('link')
+        .getAttribute('href');
+      const bar = row.locator('[data-bar]');
+      const chip = row.locator('.tag').first();
+
+      await chip.click();
+      expect(new URL(page.url()).pathname).toBe(pagePath);
+
+      // 축의 빈 곳(막대가 없는 왼쪽 끝 근처)
+      await bar.scrollIntoViewIfNeeded();
+      const axis = await row.locator('[data-axis]').boundingBox();
+      if (!axis) throw new Error('축이 보이지 않습니다.');
+      await page.mouse.click(axis.x + 4, axis.y + axis.height / 2);
+      await expect(page).toHaveURL(href ?? '');
+
+      await page.goBack();
+      await expect(page).toHaveURL(new RegExp(`${pagePath}$`));
+      const box = await row.locator('[data-bar]').boundingBox();
+      if (!box) throw new Error('막대가 보이지 않습니다.');
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+      await expect(page).toHaveURL(href ?? '');
+    });
+  }
+}
+
 for (const { path: pagePath, locale, kind } of representativePages()) {
   if (kind !== 'projects') continue;
 
@@ -51,6 +89,13 @@ for (const { path: pagePath, locale, kind } of representativePages()) {
       await expect(root.locator('article[data-project][data-dim]')).toHaveCount(
         total - count,
       );
+      // 맞는 행에는 「該当」이 글자로 보인다(색만으로 구분하지 않음).
+      await expect(
+        root.locator('article[data-project] [data-match]:visible'),
+      ).toHaveCount(count);
+      await expect(
+        root.locator('article[data-project]:not([data-dim]) [data-match]'),
+      ).toHaveText(Array(count).fill(text.match));
       // 흐린 행은 모두 그 기술을 쓰지 않은 행이다.
       expect(
         await root
@@ -71,6 +116,7 @@ for (const { path: pagePath, locale, kind } of representativePages()) {
     await expect(all).toHaveAttribute('aria-pressed', 'true');
     await expect(status).toHaveText(text.idle);
     await expect(root.locator('[data-dim]')).toHaveCount(0);
+    await expect(root.locator('[data-match]:visible')).toHaveCount(0);
   });
 
   test.describe('JS 없음', () => {

@@ -25,6 +25,7 @@
 - main:
     - link "プロジェクト一覧":
         - /url: /ja/projects/
+    - paragraph: 全8件中8件目
     - heading "Udemyクイズの日本語翻訳拡張" [level=1]
     - paragraph: Udemyの英語クイズに日本語訳を表示するChrome拡張機能です。
     - term: 期間

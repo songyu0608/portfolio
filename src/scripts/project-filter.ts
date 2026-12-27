@@ -19,6 +19,9 @@ for (const filter of document.querySelectorAll<HTMLElement>(
       const hit =
         id === 'all' || (row.dataset.filters ?? '').split(' ').includes(id);
       row.toggleAttribute('data-dim', !hit);
+      // 색만으로 구분하지 않게 맞는 행에 「該当」을 보인다(すべて일 때는 감춤).
+      const match = row.querySelector<HTMLElement>('[data-match]');
+      if (match) match.hidden = id === 'all' || !hit;
       if (hit) count += 1;
     }
     for (const other of buttons) {

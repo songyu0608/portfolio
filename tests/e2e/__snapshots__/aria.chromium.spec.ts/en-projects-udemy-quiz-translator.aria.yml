@@ -25,6 +25,7 @@
 - main:
     - link "All projects":
         - /url: /en/projects/
+    - paragraph: Project 8 of 8
     - heading "Japanese Translation Extension for Udemy Quizzes" [level=1]
     - paragraph: A Chrome extension that displays Japanese translations for English Udemy quizzes.
     - term: Period

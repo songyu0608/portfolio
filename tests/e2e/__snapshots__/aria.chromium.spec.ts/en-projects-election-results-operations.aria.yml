@@ -25,6 +25,7 @@
 - main:
     - link "All projects":
         - /url: /en/projects/
+    - paragraph: Project 3 of 8
     - heading "Election Results Operations for Local Broadcasting" [level=1]
     - paragraph: I wrote the election-day runbook and tested failover before the team relayed vote counts to local broadcasters.
     - term: Period

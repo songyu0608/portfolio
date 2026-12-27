@@ -257,9 +257,11 @@
   cursor: default;
 }
 
+/* 장식 축은 입력을 받지 않는다. 받으면 늘린 제목 링크 위를 덮어 막대를 눌러도 상세로 가지 않는다(T24 검수). */
 .axisCell {
   grid-column: 2;
   min-width: 0;
+  pointer-events: none;
 }
 
 /* 축: 연도마다 세로 눈금, 오른쪽 끝에도 눈금. */
@@ -335,7 +337,24 @@
   background: var(--color-border);
 }
 
+/* 흐린 행도 진행 중 점은 남긴다(회색, 애니메이션만 멈춤). 진행 상태를 계속 비교할 수 있게 한다. */
 .row[data-dim] .bar::after {
+  background: var(--color-text-muted);
+  animation: none;
+}
+
+/* 칩을 고른 동안 맞는 행의 「該当」 표시(accent 면 + on-accent 글자). */
+.match {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: var(--font-size-label);
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.match[hidden] {
   display: none;
 }
 

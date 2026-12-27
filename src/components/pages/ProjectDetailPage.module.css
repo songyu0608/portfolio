@@ -21,7 +21,7 @@
   font-size: var(--font-size-small);
 }
 
-.position span {
+.current {
   color: var(--color-accent);
 }
 
@@ -245,11 +245,14 @@
 }
 
 .techDetails dd {
+  min-width: 0;
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .pager {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
   margin-top: var(--space-16);
   padding-top: var(--space-6);
@@ -285,6 +288,7 @@
 
 .pagerTitle {
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 @container (max-width: 30rem) {
@@ -297,7 +301,11 @@
   .root {
     padding-top: var(--space-8);
   }
+}
 
+/* 여러 칸 배치는 화면 폭이 아니라 상세 열 폭(.root 컨테이너)으로 바꾼다. 루트 글꼴을 키우면 rem이 커져
+   한 열로 접힌다(T24 검수: 640px·루트 32px에서 技術 라벨 열 9rem 때문에 값이 화면 밖으로 나갔다). */
+@container (min-width: 36rem) {
   .summary {
     font-size: var(--font-size-h3);
   }

@@ -25,6 +25,7 @@
 - main:
     - link "All projects":
         - /url: /en/projects/
+    - paragraph: Project 7 of 8
     - heading "Approver Lookup for School Staff Leave" [level=1]
     - paragraph: I implemented and tested leave request and approval screens and APIs in a school staff payroll and leave system.
     - term: Period

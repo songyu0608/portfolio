@@ -25,6 +25,7 @@
 - main:
     - link "プロジェクト一覧":
         - /url: /ja/projects/
+    - paragraph: 全8件中4件目
     - heading "自動車関連サービスの顧客ID統合" [level=1]
     - paragraph: 既存のサービスIDで認証するJavaログインAPIの詳細設計・実装・テストを担当しました。
     - term: 期間
