@@ -33,35 +33,52 @@
             - /url: https://www.linkedin.com/in/songyu0608
         - link "GitHub":
             - /url: https://github.com/songyu0608
+        - complementary "NOW":
+            - paragraph: /NOW \d+\.\d+ – 現在/
+            - paragraph: 経営分析基盤のETL改修
+            - paragraph: 経営分析基盤のETL改修で、既存ジョブの調査、集計ロジックの改修、SQLによる結果の検証を担当しました。
+            - paragraph: Python / PySpark / SQL / AWS Glue / Amazon Aurora / Amazon Redshift / GitHub
     - region "使用技術":
         - heading "使用技術" [level=2]
-        - heading "言語・処理" [level=3]
+        - paragraph: 実務と個人開発で使ってきた技術です。
         - list:
+            - listitem: Claude Code
+            - listitem: Codex
+            - listitem: IBM Bob
             - listitem: Python
             - listitem: SQL
             - listitem: Java
             - listitem: PySpark
             - listitem: JavaScript
             - listitem: PHP
-        - heading "データベース" [level=3]
-        - list:
+            - listitem: Spring
             - listitem: PostgreSQL
             - listitem: Amazon Aurora
             - listitem: Amazon Redshift
             - listitem: Oracle
-        - heading "開発ツール・クラウド" [level=3]
-        - list:
-            - listitem: Spring
             - listitem: AWS
             - listitem: AWS Glue
             - listitem: GitHub
-        - heading "AI開発支援ツール" [level=3]
+    - region "数字で見る経歴":
+        - heading "数字で見る経歴" [level=2]
         - list:
-            - listitem: Claude Code
-            - listitem: Codex
-            - listitem: IBM Bob
+            - listitem:
+                - paragraph: 7件
+                - paragraph: 実務プロジェクト
+            - listitem:
+                - paragraph: /\d+年/
+                - paragraph: 最初の実務プロジェクト
+            - listitem:
+                - paragraph: /\d+種/
+                - paragraph: 使用技術
+            - listitem:
+                - paragraph: 3種
+                - paragraph: AI開発支援ツール
     - region "代表プロジェクト":
         - heading "代表プロジェクト" [level=2]
+        - paragraph: 課題・設計・結果・技術の順に紹介しています。
+        - link "すべてのプロジェクト":
+            - /url: /ja/projects/
         - list:
             - listitem:
                 - article:
@@ -161,8 +178,63 @@
                             - listitem: HTML
                             - listitem: CSS
                             - listitem: Excel
-        - link "すべてのプロジェクト":
-            - /url: /ja/projects/
+    - region "経歴":
+        - heading "経歴" [level=2]
+        - link "経歴を詳しく見る":
+            - /url: /ja/about/
+        - list:
+            - listitem:
+                - text: /\d+\.\d+ – 現在/
+                - link "経営分析基盤のETL改修":
+                    - /url: /ja/projects/data-platform/
+                - text: ETL開発メンバー
+            - listitem:
+                - text: /\d+\.\d+ – \d+\.\d+/
+                - link "保険代理店向け委託手数料の調査・補正":
+                    - /url: /ja/projects/insurance-commission-operations/
+                - text: サブリーダー
+            - listitem:
+                - text: /\d+\.\d+ – \d+\.\d+/
+                - link "放送向け選挙開票速報の運用":
+                    - /url: /ja/projects/election-results-operations/
+                - text: 運用チームのサブリーダー
+            - listitem:
+                - text: /\d+\.\d+ – \d+\.\d+/
+                - link "自動車関連サービスの顧客ID統合":
+                    - /url: /ja/projects/customer-id-integration/
+                - text: 開発メンバー
+            - listitem:
+                - text: /\d+\.\d+ – \d+\.\d+/
+                - link "新聞統合アーカイブの画面・帳票設計":
+                    - /url: /ja/projects/newspaper-archive/
+                - text: サブリーダー
+            - listitem:
+                - text: /\d+\.\d+ – \d+\.\d+/
+                - link "法律情報検索のAPI開発とSQL改善":
+                    - /url: /ja/projects/legal-search/
+                - text: 開発メンバー
+            - listitem:
+                - text: /\d+\.\d+ – \d+\.\d+/
+                - link "教職員給与・休暇管理の承認者検索":
+                    - /url: /ja/projects/staff-leave-approval/
+                - text: 開発メンバー
+    - region "お仕事のご相談は、メールで。":
+        - heading "お仕事のご相談は、メールで。" [level=2]
+        - paragraph: 転職やお仕事のご相談は、メールでご連絡ください。
+        - paragraph: DIRECT
+        - paragraph:
+            - link "songyu0608@gmail.com":
+                - /url: mailto:songyu0608@gmail.com
+        - button "メールアドレスをコピー"
+        - status
+        - paragraph: CHANNELS
+        - list:
+            - listitem:
+                - link "GitHub":
+                    - /url: https://github.com/songyu0608
+            - listitem:
+                - link "LinkedIn":
+                    - /url: https://www.linkedin.com/in/songyu0608
 - contentinfo:
     - list "連絡先":
         - listitem:

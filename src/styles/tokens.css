@@ -11,6 +11,12 @@
   --color-success: #0b6b3a;
   --color-warning: #8a4b00;
   --color-error: #b42318;
+  /* Home 연락 띠(T21). 라이트에서는 어두운 띠, 다크에서는 surface 띠다. */
+  --color-band: #121619;
+  --color-on-band: #f7f9fc;
+  --color-band-muted: #aab3bd;
+  --color-band-accent: #78a9ff;
+  --color-band-border: #3a434d;
 
   --font-sans:
     'IBM Plex Sans JP', 'Hiragino Sans', 'Yu Gothic UI', Meiryo, sans-serif;
@@ -63,6 +69,11 @@
     --color-success: #6ee7a2;
     --color-warning: #ffb454;
     --color-error: #ff8f8f;
+    --color-band: #141a24;
+    --color-on-band: #e8ecf2;
+    --color-band-muted: #9ca6b4;
+    --color-band-accent: #78a9ff;
+    --color-band-border: #313c4a;
     --shadow-card: 0 12px 32px rgb(0 0 0 / 25%);
   }
 }
@@ -80,5 +91,10 @@
   --color-success: #6ee7a2;
   --color-warning: #ffb454;
   --color-error: #ff8f8f;
+  --color-band: #141a24;
+  --color-on-band: #e8ecf2;
+  --color-band-muted: #9ca6b4;
+  --color-band-accent: #78a9ff;
+  --color-band-border: #313c4a;
   --shadow-card: 0 12px 32px rgb(0 0 0 / 25%);
 }

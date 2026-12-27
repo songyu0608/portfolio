@@ -46,15 +46,47 @@ const ja = {
     home: 'ホームへ戻る',
   },
   home: {
+    // 에디토리얼 레이아웃(T21, docs/DESIGN.md §5). 섹션 번호 라벨(eyebrow)은 두 언어가 같은 영문 표기다.
+    hero: {
+      eyebrow: 'BACKEND ENGINEER / DATA PLATFORM & AI',
+      // 큰 표어. 사양·기존 코드를 읽고(READ) 고치고(BUILD) 검증한다(VERIFY). 가운데 줄만 강조색이다.
+      motto: ['READ.', 'BUILD', 'VERIFY.'],
+      now: 'NOW',
+    },
     actions: {
       email: 'メールで連絡',
     },
     skills: {
+      eyebrow: '01 / TECH STACK',
       title: '使用技術',
-      development: '開発ツール・クラウド',
+      intro: '実務と個人開発で使ってきた技術です。',
+      // 기술 띠 일시정지 버튼. 눌림 상태(aria-pressed)가 정지 여부다.
+      pause: '流れを止める',
+    },
+    numbers: {
+      eyebrow: '02 / BY THE NUMBERS',
+      title: '数字で見る経歴',
+      projects: { unit: '件', label: '実務プロジェクト' },
+      since: { unit: '年', label: '最初の実務プロジェクト' },
+      skills: { unit: '種', label: '使用技術' },
+      aiTools: { unit: '種', label: 'AI開発支援ツール' },
     },
     projects: {
+      eyebrow: '03 / WORK',
+      intro: '課題・設計・結果・技術の順に紹介しています。',
       all: 'すべてのプロジェクト',
+    },
+    history: {
+      eyebrow: '04 / CAREER',
+      title: '経歴',
+      all: '経歴を詳しく見る',
+    },
+    contact: {
+      eyebrow: '05 / LET’S BUILD SOMETHING RELIABLE.',
+      // 문절 배열(Phrases). 최대 폭 10em이라 문절 사이에서 줄이 바뀐다.
+      title: ['お仕事のご相談は、', 'メールで。'],
+      direct: 'DIRECT',
+      channels: 'CHANNELS',
     },
   },
   projects: {
@@ -252,15 +284,44 @@ const en: UiText = {
     home: 'Back to home',
   },
   home: {
+    hero: {
+      eyebrow: 'BACKEND ENGINEER / DATA PLATFORM & AI',
+      motto: ['READ.', 'BUILD', 'VERIFY.'],
+      now: 'NOW',
+    },
     actions: {
       email: 'Email me',
     },
     skills: {
+      eyebrow: '01 / TECH STACK',
       title: 'Technologies used',
-      development: 'Development & cloud',
+      intro: 'Technologies I have used at work and in personal projects.',
+      pause: 'Pause scrolling',
+    },
+    numbers: {
+      eyebrow: '02 / BY THE NUMBERS',
+      title: 'Career at a glance',
+      projects: { unit: '', label: 'Work projects' },
+      since: { unit: '', label: 'First work project' },
+      skills: { unit: '', label: 'Technologies used' },
+      aiTools: { unit: '', label: 'AI coding tools' },
     },
     projects: {
+      eyebrow: '03 / WORK',
+      intro:
+        'Each project covers the challenge, design, results, and technologies.',
       all: 'All projects',
+    },
+    history: {
+      eyebrow: '04 / CAREER',
+      title: 'Experience',
+      all: 'See full experience',
+    },
+    contact: {
+      eyebrow: '05 / LET’S BUILD SOMETHING RELIABLE.',
+      title: ['For job or project inquiries, ', 'email me.'],
+      direct: 'DIRECT',
+      channels: 'CHANNELS',
     },
   },
   projects: {

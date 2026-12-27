@@ -28,6 +28,14 @@ for (const { path, locale, kind } of sitePages()) {
       ['IBM Bob', '/brands/bob-color.svg'],
       ['Codex', '/brands/codex.svg'],
       ['PostgreSQL', '/brands/postgresql.svg'],
+      ['SQL', '/brands/database.svg'],
+      ['Java', '/brands/java.svg'],
+      ['Spring', '/brands/spring.svg'],
+      ['Oracle', '/brands/oracle.svg'],
+      ['AWS', '/brands/aws.svg'],
+      ['AWS Glue', '/brands/aws.svg'],
+      ['Amazon Aurora', '/brands/aws.svg'],
+      ['Amazon Redshift', '/brands/aws.svg'],
       ['Linux', '/brands/tux-bw.svg'],
     ]);
     const rendered = await badges.evaluateAll((els) =>
@@ -76,23 +84,23 @@ for (const { path, locale, kind } of sitePages()) {
     expect(external).toEqual([]);
 
     if (kind === 'home') {
+      // 기술 띠(T21): 같은 목록 2개를 흘리고 두 번째는 aria-hidden이다.
       const section = page.getByRole('region', {
         name: ui[locale].home.skills.title,
       });
-      const heading = section.getByRole('heading', {
-        name: ui[locale].skill.aiTools,
-      });
-      await expect(heading).toBeVisible();
-      const tools = heading.locator('..').getByRole('list');
-      await expect(tools.locator('img')).toHaveCount(3);
-      expect(await tools.getByRole('listitem').count()).toBeGreaterThan(0);
+      const lists = section.locator('ul');
+      await expect(lists).toHaveCount(2);
+      await expect(lists.nth(1)).toHaveAttribute('aria-hidden', 'true');
       await expect(section.locator('.tag--featured')).toHaveCount(0);
+      expect(await lists.nth(1).locator('.tag').allTextContents()).toEqual(
+        await lists.nth(0).locator('.tag').allTextContents(),
+      );
 
       // 분류를 묶어도 기존 기술은 빠지거나 중복되지 않아야 한다.
       const expected = commandData(locale).skills.flatMap((category) =>
         category.items.map(({ name }) => name),
       );
-      const actual = await section.locator('.tag').allTextContents();
+      const actual = await lists.nth(0).locator('.tag').allTextContents();
       expect(actual.toSorted()).toEqual(expected.toSorted());
     }
   });
@@ -109,7 +117,10 @@ for (const { path, kind } of sitePages()) {
   if (!['home', 'about', 'projects', 'detail'].includes(kind)) continue;
   test('프로젝트별 GitHub 사용 표시 ' + path, async ({ page }) => {
     await page.goto(path);
-    const chips = page.locator('main .tag').filter({ hasText: /^GitHub$/ });
+    // Home 기술 띠의 aria-hidden 사본(T21)은 세지 않는다.
+    const chips = page
+      .locator('main .tag:not([aria-hidden="true"] .tag)')
+      .filter({ hasText: /^GitHub$/ });
     const projectChips = chips.filter({
       has: page.locator('[aria-hidden="true"]'),
     });

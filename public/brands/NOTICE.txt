@@ -74,5 +74,18 @@ The owner supplied a 102 x 87 reference PNG, retained unchanged.
 The transparent bob-color.svg redraw and earlier bob-face.svg silhouette are based on that reference.
 Neither is an official logo or an asset distributed by IBM. No public rights are assumed.
 
+Amazon Web Services (AWS), Java, Spring and Oracle
+Devicon 2.18.0, MIT license. See Devicon-LICENSE.txt in this directory.
+https://github.com/devicons/devicon/tree/v2.18.0/icons
+aws.svg and oracle.svg crop the viewBox of amazonwebservices-original.svg and oracle-original.svg.
+The site shows them in a single text color.
+AWS and Amazon Aurora, Amazon Redshift and AWS Glue are trademarks of Amazon.com, Inc. or its affiliates.
+Java and Oracle are registered trademarks of Oracle and/or its affiliates.
+Spring is a trademark of Broadcom Inc. and/or its subsidiaries.
+Use of these marks on a public site has not been verified.
+
+SQL
+database.svg is independent artwork (a generic database cylinder). It is not a product logo.
+
 Icon library licenses do not grant permission to use third-party trademarks.
 Confirm applicable brand permissions and image usage rights before publishing.

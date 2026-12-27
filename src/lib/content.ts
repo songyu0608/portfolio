@@ -11,6 +11,10 @@ import {
   type PageKey,
 } from '../i18n/paths';
 import { localeNames, locales, ui, type Locale } from '../i18n/ui';
+import {
+  currentProjectSlug,
+  professionalSlugs,
+} from '../content/project-history';
 
 export type Profile = CollectionEntry<'profile'>['data'];
 export type Skill =
@@ -37,10 +41,27 @@ export interface SkillCategory {
   skills: LocalizedSkill[];
 }
 
+/** Home 숫자 띠(T21). 모두 콘텐츠에서 센 값이다. */
+export interface HomeStats {
+  /** 실무 프로젝트 수(src/content/project-history.ts의 professionalSlugs) */
+  projects: number;
+  /** 실무 프로젝트 중 가장 이른 시작 연도 */
+  since: number;
+  /** 기술 스택 전체(임시 항목 제외) 수 */
+  skills: number;
+  /** AI活用開発 분류의 도구 수 */
+  aiTools: number;
+}
+
 export interface HomeContent {
   profile: Profile;
-  /** 홈에 표시할 사용 기술. AI 도구는 별도 분류다. */
-  skillGroups: { id: string; label: string; names: string[] }[];
+  /** 기술 띠에 흐르는 기술 이름. skills.yaml의 분류·기술 순서(임시 항목 제외). */
+  skills: string[];
+  stats: HomeStats;
+  /** 히어로 NOW 칸: 현재 프로젝트(currentProjectSlug) */
+  current: Project;
+  /** 경력 요약: 실무 프로젝트, 시작이 늦은 순 */
+  history: Project[];
   /** Home 대표 프로젝트. featuredOrder 순서. */
   projects: Project[];
 }
@@ -507,36 +528,46 @@ function sortProjects(projects: Project[]): ProjectsContent {
   };
 }
 
+/** 「2026.08 – 現在」 형식의 기간에서 시작 연월을 비교용 숫자(202608)로 만든다. */
+const periodStart = (period: string): number => {
+  const match = /^(\d{4})\.(\d{2})/.exec(period);
+  if (!match) throw new Error(`Unknown period format: ${period}`);
+  return Number(match[1]) * 100 + Number(match[2]);
+};
+
 export async function getHomeContent(locale: Locale): Promise<HomeContent> {
   const content = await loadContent();
-  // About의 원래 분류와 순서는 유지하고 홈에서만 관련 개발 도구를 한 줄로 묶는다.
-  const groups = [
-    { id: 'languages' },
-    { id: 'databases' },
-    {
-      id: 'development',
-      label: ui[locale].home.skills.development,
-      categories: ['frameworks', 'infrastructure', 'tools'],
-    },
-    { id: 'ai-development', label: ui[locale].skill.aiTools },
-  ];
-  const skillGroups = groups.flatMap(({ id, label, categories = [id] }) => {
-    const sources = content.categories.filter((group) =>
-      categories.includes(group.id),
-    );
-    const names = sources.flatMap((group) =>
-      group.items
-        .filter((item) => !item.placeholder)
-        .map((item) => localize(item.name, locale)),
-    );
-    return names.length
-      ? [{ id, label: label ?? sources[0].name[locale], names }]
-      : [];
-  });
+  const skills = content.categories.flatMap((group) =>
+    group.items
+      .filter((item) => !item.placeholder)
+      .map((item) => localize(item.name, locale)),
+  );
+  const aiTools =
+    content.categories
+      .find((group) => group.id === 'ai-development')
+      ?.items.filter((item) => !item.placeholder).length ?? 0;
+  const projects = content.projects[locale];
+  const history = projects
+    .filter((project) => professionalSlugs.has(project.slug))
+    .toSorted((a, b) => periodStart(b.period) - periodStart(a.period));
+  const current = projects.find(
+    (project) => project.slug === currentProjectSlug,
+  );
+  if (!current) throw new Error(`Unknown project: ${currentProjectSlug}`);
   return {
     profile: getProfile(content.profiles, locale),
-    skillGroups,
-    projects: sortProjects(content.projects[locale]).featured,
+    skills,
+    stats: {
+      projects: history.length,
+      since: Math.floor(
+        Math.min(...history.map((p) => periodStart(p.period))) / 100,
+      ),
+      skills: skills.length,
+      aiTools,
+    },
+    current,
+    history,
+    projects: sortProjects(projects).featured,
   };
 }
 
