@@ -5,7 +5,7 @@
 | 단계 | 8 |
 | 선행 작업 | T23 |
 | 담당 | claude |
-| 상태 | in-progress |
+| 상태 | done |
 | 브랜치 | `claude/project-thread-yx5wed` (실행 환경이 강제한 이름. PR 제목에 T25) |
 
 ## 목표
@@ -54,7 +54,7 @@ Home 표어 「BUILD. / WITH AI / VERIFY.」의 효과를 일하는 순서(만�
 - [x] 320px~1440px에서 가로 스크롤이 생기지 않는다. 텍스트 간격 주입(WCAG 1.4.12) 검사에서 잘린 요소가 없다
 - [x] 375×667px에서 첫 화면에 표어와 이름(h1)이 들어온다(`docs/DESIGN.md` §5)
 - [x] `pnpm lint`·`pnpm check`·`pnpm build`·`pnpm test`(Chromium)·`pnpm lighthouse`(Home) 통과
-- [ ] CI 통과
+- [x] CI 통과
 - [x] `docs/PLAN.md`의 진행 상태와 작업 지시서 표 갱신
 
 ## 확인 방법
