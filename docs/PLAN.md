@@ -2,14 +2,14 @@
 
 이 파일은 계획·결정·진행 상태의 **원본**이다. 결정이 바뀌면 이 파일을 먼저 고친다.
 
-마지막 갱신: 2026-12-28 (T24 프로젝트 기간 타임라인 done)
+마지막 갱신: 2026-12-28 (T25 Home 표어 스크롤 파이프라인 done)
 
 ## 현재 진행 상태
 
 | 항목 | 값 |
 | --- | --- |
 | 현재 단계 | 단계 8 배포와 동적 기능 — T17 배포 기반 완료, T18 지시서 작성 전 |
-| 진행 중인 작업 | 없음. T24 프로젝트 목록·상세·Home 대표 프로젝트를 기간 타임라인(목업 B안)으로 바꾸기 done([PR #74](https://github.com/songyu0608/portfolio/pull/74), 2026-12-28 merge. 후속 권장: 루트 32px·320~344px 공통 헤더 가로 넘침, main부터 있던 문제, 지시서 없음). T23 Home 점 이름·표어 효과·일하는 방식 3칸 done([PR #73](https://github.com/songyu0608/portfolio/pull/73)), T22 글자 확대 시 메일 복사 위치 회귀 검사 done([PR #72](https://github.com/songyu0608/portfolio/pull/72)), 모두 2026-12-28 merge. T21 Home 에디토리얼 레이아웃 done([PR #70](https://github.com/songyu0608/portfolio/pull/70), 2026-12-27 merge. 세 번째 리뷰 반영은 [PR #71](https://github.com/songyu0608/portfolio/pull/71)). T17 완료: main merge 뒤 `https://portfolio.songyu0608.workers.dev`에 자동 배포된다(`docs/tasks/T17-deploy-base.md` "결과"). **2026-12-27 확인: 공개 중이다.** Cloudflare Access 잠금이 꺼져 있어 시크릿 창에서 로그인 없이 열린다(언제 꺼졌는지 미확인). 외부에서 이 주소를 보고 있으므로 choi 확인 없이 다시 잠그지 않는다. 검색 엔진 차단(`noindex`)은 유지한다(choi 확인) |
+| 진행 중인 작업 | 없음. T25 Home 표어 「BUILD. / WITH AI / VERIFY.」 효과를 스크롤 파이프라인(목업 C안)으로 바꾸기 done([PR #75](https://github.com/songyu0608/portfolio/pull/75), 2026-12-28 merge). T24 프로젝트 목록·상세·Home 대표 프로젝트를 기간 타임라인(목업 B안)으로 바꾸기 done([PR #74](https://github.com/songyu0608/portfolio/pull/74), 2026-12-28 merge. 후속 권장: 루트 32px·320~344px 공통 헤더 가로 넘침, main부터 있던 문제, 지시서 없음). T23 Home 점 이름·표어 효과·일하는 방식 3칸 done([PR #73](https://github.com/songyu0608/portfolio/pull/73)), T22 글자 확대 시 메일 복사 위치 회귀 검사 done([PR #72](https://github.com/songyu0608/portfolio/pull/72)), 모두 2026-12-28 merge. T21 Home 에디토리얼 레이아웃 done([PR #70](https://github.com/songyu0608/portfolio/pull/70), 2026-12-27 merge. 세 번째 리뷰 반영은 [PR #71](https://github.com/songyu0608/portfolio/pull/71)). T17 완료: main merge 뒤 `https://portfolio.songyu0608.workers.dev`에 자동 배포된다(`docs/tasks/T17-deploy-base.md` "결과"). **2026-12-27 확인: 공개 중이다.** Cloudflare Access 잠금이 꺼져 있어 시크릿 창에서 로그인 없이 열린다(언제 꺼졌는지 미확인). 외부에서 이 주소를 보고 있으므로 choi 확인 없이 다시 잠그지 않는다. 검색 엔진 차단(`noindex`)은 유지한다(choi 확인) |
 | 다음 작업 | T18 연락 폼 지시서(커스텀 도메인과 메일 발송 방식을 이때 정한다, §7·§8) → T19 회사별 비공개 페이지 → T20 방문 분석(안, T17 지시서 배경). 원고 반영은 맨 마지막(2026-10-31 사용자 결정) |
 | 블로커 | 없음. 원고는 반영됐다: 2026-12-27 main의 `src/content`에 `placeholder: true` 항목이 0건이다. 2026-11-01 결정(원고 반영 전 배포는 Access로 잠금)은 이로써 끝났고, 사이트는 공개 상태로 쓴다 |
 
@@ -44,7 +44,7 @@ IT 엔지니어(백엔드)인 choi의 이직·채용용 포트폴리오 사이�
 | 기술 스택 표기 | 분류별 태그 목록, 주력 기술만 채운 태그로 구분. 시안 B「分類別タグ」 | 사용자 결정. 세부는 `docs/CONTENT.md` "기술 스택 표기 규칙" |
 | 기술 로고 | 아이콘 패키지(새 의존성) 도입 승인. 단색 로고 + 기술 이름 텍스트, 로고는 장식. 경력·기술 스택 원고 반영 때 한꺼번에 적용 | 사용자 결정(2026-10-30). 패키지 선택·크기·로고 없는 기술 처리는 적용 작업에서 정한다. 시안 B의 태그에 로고를 더하는 변경. 2026-12-27 사용자 요청으로 로고를 최대한 넣는다: AWS 계열(AWS·Glue·Aurora·Redshift)은 AWS 마크, Java·Spring·Oracle은 Devicon(MIT) 파일을 `public/brands/`에 복사(의존성 추가 없음), SQL은 일반 데이터베이스 아이콘(T21) |
 | 프로젝트 목록·상세 | 기간 타임라인(목업 B안): 시작이 늦은 순 행 + 같은 연도 축의 참가 기간 막대 + 기술 칩(행을 숨기지 않고 강조만) + 한 열 상세(担当工程 단계). Home 03 대표 3건도 같은 행. 카드·카드 틸트는 지움 | 사용자 결정(2026-12-28, 목업 A·B 가운데 B안, 결정 카드에서 「Home 대표 3건도 B안 행으로」). 세부는 `docs/DESIGN.md` §7 "기간 타임라인", `docs/tasks/T24-project-timeline.md`. 상세는 주소가 있는 페이지로 유지 |
-| Home 레이아웃 | 에디토리얼 레이아웃: 큰 영문 표어, 번호 라벨 섹션, 기술 로고 띠, 숫자 띠, 경력 요약, 어두운 연락 띠. 색·글꼴은 그대로 | 사용자 요청(2026-12-27, 목업 확인 후 「적용해서 PR로」). 세부는 `docs/DESIGN.md` §5, `docs/tasks/T21-editorial-home.md`. 표어는 「BUILD. / WITH AI / VERIFY.」(2026-12-27 choi 선택) |
+| Home 레이아웃 | 에디토리얼 레이아웃: 큰 영문 표어, 번호 라벨 섹션, 기술 로고 띠, 숫자 띠, 경력 요약, 어두운 연락 띠. 색·글꼴은 그대로 | 사용자 요청(2026-12-27, 목업 확인 후 「적용해서 PR로」). 세부는 `docs/DESIGN.md` §5, `docs/tasks/T21-editorial-home.md`. 표어는 「BUILD. / WITH AI / VERIFY.」(2026-12-27 choi 선택). 표어 효과는 스크롤 파이프라인(2026-12-28 choi, 목업 C안, T25) |
 | 디자인 색상·글꼴 | 색상 시안 E「Blue」(accent `#0F62FE` / 다크 `#78A9FF`), 글꼴 IBM Plex Sans JP + IBM Plex Mono. 색은 토큰 값 교체로 사이트 전체 변경, 회사별 강조색 구조는 만들지 않음 | 사용자 결정. 값은 `docs/tasks/T02-design-system.md` "사용자 선택 결과", 확정 기록은 T02 구현에서 `docs/DESIGN.md` §2 |
 
 ## 3. 페이지 구성
@@ -120,6 +120,7 @@ IT 엔지니어(백엔드)인 choi의 이직·채용용 포트폴리오 사이�
 | T22 | 글자 확대 시 메일 복사 위치 회귀 검사 | 8 | T21 | codex | done | `docs/tasks/T22-mobile-copy-reflow.md` — [PR #72](https://github.com/songyu0608/portfolio/pull/72) |
 | T23 | Home 점 이름·표어 효과·일하는 방식 3칸 (2026-12-27 별도 목업에서 세 부분만 가져옴) | 8 | T21 | claude | done | `docs/tasks/T23-home-motion-effects.md` — 지시서·구현 [PR #73](https://github.com/songyu0608/portfolio/pull/73) |
 | T24 | 프로젝트 목록·상세를 기간 타임라인(B안)으로 (Home 03 대표 3건 포함, 카드 틸트 대체) | 8 | T23 | claude | done | `docs/tasks/T24-project-timeline.md` — 지시서·구현 [PR #74](https://github.com/songyu0608/portfolio/pull/74) |
+| T25 | Home 표어 스크롤 파이프라인 (목업 C안, T23 표어 효과 대체) | 8 | T23 | claude | done | `docs/tasks/T25-motto-scroll-pipeline.md` — 지시서·구현 [PR #75](https://github.com/songyu0608/portfolio/pull/75) |
 
 이후 지시서는 앞 작업이 끝날 때 작성한다. 예정: 단계 8의 T18 연락 폼 → T19 회사별 비공개 페이지 → T20 방문 분석(안, `docs/tasks/T17-deploy-base.md` "단계 8 나누기"). SEO·접근성은 화면 마크업을 점검하므로 React 전환 뒤에 한다(2026-10-31 사용자 결정). 원고 반영(기술 로고 포함)은 개발 작업 중 맨 마지막에 하되, 임시 항목이 남은 채 공개 배포하지 않는다(`docs/CONTENT.md` "임시 문구 규칙").
 
@@ -299,6 +300,7 @@ IT 엔지니어(백엔드)인 choi의 이직·채용용 포트폴리오 사이�
 | 2026-11-01 | 프로젝트 카드 hover: 틸트(T08, 스크립트)를 떠오르기 + 테두리 그리기 + 화살표 밀기·제목 밑줄(CSS만)로 바꾼다. 테두리는 0.4초 동안 그려지고, hover와 키보드 포커스가 모두 풀리면 바로 사라진다. 대체 효과 5가지와 조합 4가지를 시안 페이지에서 비교해 골랐다. 고르지 않은 안: 스포트라이트(스크립트 필요), 제목 디코딩(Home 히어로와 겹침), ① + ④(Claude 추천안, 더 평범함), ③ + ④(카드가 덜 눌러 볼 수 있어 보임) | 사용자 결정, T08-followup 지시서 |
 | 2026-12-27 | 배포 주소(`portfolio.songyu0608.workers.dev`)는 공개 상태로 쓴다. 시크릿 창에서 Access 로그인 없이 열리는 것을 확인했다(언제 잠금이 꺼졌는지 미확인). choi 확인 없이 다시 잠그지 않는다. 원고는 `placeholder: true` 0건으로 반영 완료. `noindex`는 당분간 유지한다. 2026-11-01의 「원고 반영 전 Access 잠금」 결정은 끝난 것으로 본다 | 사용자 확인(choi) |
 | 2026-12-28 | 프로젝트 목록·상세·Home 03 대표 프로젝트를 카드에서 기간 타임라인(목업 B안)으로 바꾼다. 카드 hover(T08-followup의 떠오르기·테두리)와 카드 틸트는 행 hover로 대체한다. Projects 実務는 「代表 / その他」 두 묶음 대신 시작이 늦은 순 한 목록이다. Home 04 경력 요약은 그대로 | 사용자 결정(choi), T24 |
+| 2026-12-28 | Home 표어 효과를 스크롤 파이프라인(표어 효과 목업 3안 가운데 C안)으로 바꾼다: BUILD. 블록 낙하 → WITH AI 화면 폭 띠 → VERIFY. 검사 통과, 넓고 높은 화면은 표어를 고정하고 스크롤로 진행, 그 밖은 시간으로 한 번. T23 표어 효과(등장·커서 늘리기·스크롤 밀기)와 커서 블록은 뺀다. 고르지 않은 안: A COMPILE(타이핑·글자 뒤섞임·스캔선, 시간 진행), B X-RAY 렌즈(커서 아래 설계도) | 사용자 결정(choi), T25 |
 
 ### T04 홈 연락 버튼 후속
 

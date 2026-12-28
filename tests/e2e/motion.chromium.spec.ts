@@ -1,4 +1,4 @@
-// 2-8 reduced-motion(T15, docs/DESIGN.md §3 공통 구현 규칙). 장식 효과(T21 기술 띠, T23 표어·점 이름 포함)가 reduce에서 꺼지는지 본다.
+// 2-8 reduced-motion(T15, docs/DESIGN.md §3 공통 구현 규칙). 장식 효과(T21 기술 띠, T23 점 이름, T25 표어 포함)가 reduce에서 꺼지는지 본다.
 // 같은 검사를 no-preference로도 돌려 그 조건에서는 효과가 실제로 동작함을 확인한다(빈 검사 방지).
 // cross-document View Transitions·scroll-driven animation을 지원하는 Chromium에서만 돌린다.
 import { expect, test, type Page } from '@playwright/test';
@@ -100,29 +100,50 @@ for (const mode of ['reduce', 'no-preference'] as const) {
       expect(await running()).toBe(true);
     });
 
-    test(`Home 표어 효과(등장·커서 늘리기·스크롤 밀기)가 ${on ? '동작한다' : '꺼진다'}`, async ({
+    test(`Home 표어 스크롤 파이프라인이 ${on ? '동작한다' : '꺼진다'}`, async ({
       page,
     }) => {
+      // 기본 화면(1280×720)은 스크롤 연동 조건(넓이 64rem·높이 42rem 이상)에 든다(T25).
       await page.goto(pageOf('home').path, { waitUntil: 'networkidle' });
-      const motto = page.locator('[data-motto]');
-      const letter = motto.locator('[data-motto-letter]').first();
-      // 등장 애니메이션은 끝난 뒤에도 계산된 animation-name이 남는다.
-      const intro = await letter.evaluate(
-        (el) => getComputedStyle(el).animationName,
-      );
-      if (on) expect(intro).toContain('letter-in');
-      else expect(intro).toBe('none');
+      const stage = page.locator('[data-motto-stage]');
+      const band = stage.locator('[data-motto-band]').first();
+      const checks = stage.locator('[data-motto-check]');
+      const track = page.locator('[data-motto-track]');
+      const clip = () => band.evaluate((el) => el.style.clipPath);
+      const passed = () =>
+        checks.evaluateAll(
+          (items) =>
+            items.filter((item) => item.hasAttribute('data-pass')).length,
+        );
+      const total = await checks.count();
+      const scrollTrack = (ratio: number) =>
+        track.evaluate((el, value) => {
+          const rect = el.getBoundingClientRect();
+          const stageBox =
+            document.querySelector<HTMLElement>('[data-motto-stage]');
+          const top = stageBox
+            ? parseFloat(getComputedStyle(stageBox).top) || 0
+            : 0;
+          const anchor = top + (stageBox?.offsetHeight ?? 0);
+          window.scrollTo(
+            0,
+            window.scrollY + rect.top - anchor + rect.height * value,
+          );
+        }, ratio);
 
-      const box = await letter.boundingBox();
-      if (!box) throw new Error('표어 글자가 보이지 않습니다.');
-      await page.mouse.move(box.x - 40, box.y + box.height / 2);
-      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, {
-        steps: 4,
-      });
-      const transform = () => letter.evaluate((el) => el.style.transform);
       if (on) {
-        await expect(motto).toHaveAttribute('data-live', 'true');
-        await expect.poll(transform).toContain('scale(');
+        await expect(stage).toHaveAttribute('data-run', 'true');
+        await expect(track).toBeVisible();
+        // 고정 구간에 들어가기 전에는 띠가 덮지 않고 VERIFY.는 통과 전이다.
+        await expect.poll(clip).toContain('inset(');
+        expect(await passed()).toBe(0);
+        await scrollTrack(1);
+        await expect.poll(clip).toBe('none');
+        await expect.poll(passed).toBe(total);
+        // 위로 되돌리면 되돌아간다.
+        await scrollTrack(0);
+        await expect.poll(clip).toContain('inset(');
+        await expect.poll(passed).toBe(0);
       } else {
         await page.evaluate(
           () =>
@@ -130,26 +151,14 @@ for (const mode of ['reduce', 'no-preference'] as const) {
               requestAnimationFrame(() => requestAnimationFrame(resolve)),
             ),
         );
-        await expect(motto).not.toHaveAttribute('data-live', /.*/);
-        expect(await transform()).toBe('');
+        await expect(stage).not.toHaveAttribute('data-run', /.*/);
+        await expect(track).toBeHidden();
+        await expect(band).toHaveCSS('clip-path', 'none');
+        expect(await clip()).toBe('');
+        // 다 끝난 모습: VERIFY. 글자가 채워져 있다.
+        await expect(checks.first()).not.toHaveCSS('color', 'rgba(0, 0, 0, 0)');
       }
-
-      await page.mouse.move(0, 0);
-      await page.evaluate(() => window.scrollTo(0, 300));
-      const line = motto.locator('[data-motto-line]').first();
-      const shift = () => line.evaluate((el) => el.style.transform);
-      if (on) {
-        await expect.poll(shift).toContain('translate3d(');
-      } else {
-        await page.evaluate(
-          () =>
-            new Promise((resolve) =>
-              requestAnimationFrame(() => requestAnimationFrame(resolve)),
-            ),
-        );
-        expect(await shift()).toBe('');
-      }
-      // 밀어도 가로 스크롤이 생기지 않는다.
+      // 띠는 화면 폭보다 넓지만 가로 스크롤이 생기지 않는다.
       expect(
         await page.evaluate(
           () =>
@@ -157,6 +166,31 @@ for (const mode of ['reduce', 'no-preference'] as const) {
             document.documentElement.clientWidth,
         ),
       ).toBe(true);
+    });
+
+    test(`Home 표어가 좁은 화면에서 ${on ? '시간으로 끝까지 진행한다' : '움직이지 않는다'}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 375, height: 667 });
+      await page.goto(pageOf('home').path, { waitUntil: 'networkidle' });
+      const stage = page.locator('[data-motto-stage]');
+      const band = stage.locator('[data-motto-band]').first();
+      const checks = stage.locator('[data-motto-check]');
+      // 좁은 화면은 고정하지 않으므로 빈 구간·진행 표시가 없다.
+      await expect(page.locator('[data-motto-track]')).toBeHidden();
+      await expect(stage).not.toHaveCSS('position', 'sticky');
+      if (on) {
+        await expect(stage).toHaveAttribute('data-run', 'true');
+        // 약 3.6초에 끝난다.
+        await expect
+          .poll(() => band.evaluate((el) => el.style.clipPath), {
+            timeout: 8000,
+          })
+          .toBe('none');
+        await expect(checks.last()).toHaveAttribute('data-pass', '');
+      } else {
+        await expect(stage).not.toHaveAttribute('data-run', /.*/);
+      }
     });
 
     test(`Home 점 이름이 그려지고 등장이 ${on ? '동작한다' : '꺼진다'}`, async ({
@@ -205,14 +239,27 @@ for (const mode of ['reduce', 'no-preference'] as const) {
         steps: 4,
       });
       await page.evaluate(() => window.scrollTo(0, 300));
+      const stage = page.locator('[data-motto-stage]');
+      await expect(stage).toHaveAttribute('data-run', 'true');
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.mouse.move(0, 0);
       await page.evaluate(() => window.scrollTo(0, 0));
       await expect(field).toHaveAttribute('data-motion', 'off');
-      const line = page.locator('[data-motto-line]').first();
+      // 표어는 다 끝난 모습으로 돌아가고 고정·빈 구간이 없어진다.
+      await expect(stage).not.toHaveAttribute('data-run', /.*/);
+      await expect(page.locator('[data-motto-track]')).toBeHidden();
       await expect
-        .poll(() => line.evaluate((el) => el.style.transform))
+        .poll(() =>
+          stage
+            .locator('[data-motto-block]')
+            .first()
+            .evaluate((el) => el.style.transform),
+        )
         .toBe('');
+      await expect(stage.locator('[data-motto-band]').first()).toHaveCSS(
+        'clip-path',
+        'none',
+      );
     });
 
     test('Home 점 이름을 그릴 수 없으면 글자로 되돌린다', async ({ page }) => {
@@ -247,6 +294,21 @@ for (const mode of ['reduce', 'no-preference'] as const) {
         await expect(marquee).toHaveCSS('animation-name', 'none');
         await expect(page.locator('[data-marquee-toggle]')).toBeHidden();
         await expect(marquee.locator(':scope > ul').nth(1)).toBeHidden();
+      });
+
+      test('Home 표어는 다 끝난 모습이고 고정하지 않는다', async ({ page }) => {
+        await page.goto(pageOf('home').path);
+        const stage = page.locator('[data-motto-stage]');
+        await expect(stage).not.toHaveCSS('position', 'sticky');
+        await expect(page.locator('[data-motto-track]')).toBeHidden();
+        await expect(stage.locator('[data-motto-band]').first()).toHaveCSS(
+          'clip-path',
+          'none',
+        );
+        await expect(stage.locator('[data-motto-block]').first()).toHaveCSS(
+          'opacity',
+          '1',
+        );
       });
 
       test('Home 점 이름은 글자 그대로 보인다', async ({ page }) => {

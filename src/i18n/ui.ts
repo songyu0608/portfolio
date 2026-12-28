@@ -52,6 +52,8 @@ const ja = {
       // 큰 표어. AI와 함께 만들고(BUILD WITH AI), 결과를 직접 검증한다(VERIFY). 가운데 줄만 강조색이다.
       // 2026-12-27 choi 선택(T21).
       motto: ['BUILD.', 'WITH AI', 'VERIFY.'],
+      // 표어 스크롤 진행 표시의 단계 이름(T25, 장식·영문, 두 언어 공통). motto와 같은 순서다.
+      stages: ['01 BUILD', '02 WITH AI', '03 VERIFY'],
       now: 'NOW',
     },
     // 표어 아래 일하는 방식 3칸(T23). 제목(h2)은 화면에 보이지 않고 각 칸 제목이 h3이다. 가운데 칸 제목만 강조색이다.
@@ -318,6 +320,7 @@ const en: UiText = {
     hero: {
       eyebrow: 'BACKEND ENGINEER / DATA PLATFORM & AI',
       motto: ['BUILD.', 'WITH AI', 'VERIFY.'],
+      stages: ['01 BUILD', '02 WITH AI', '03 VERIFY'],
       now: 'NOW',
     },
     principles: {

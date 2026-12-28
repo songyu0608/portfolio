@@ -1,7 +1,9 @@
-/* Home 큰 표어(T21 크기·배치, T23 효과, docs/DESIGN.md §5). */
+/* Home 큰 표어(T21 크기·배치, T25 스크롤 파이프라인, docs/DESIGN.md §5 "표어 효과").
+   기본 규칙은 다 끝난 모습이다(JS 없음·reduced-motion·강제 색상). 처음 상태(진행 0)는 스크립트가 돌 수 있고
+   움직임을 허용한 환경에서만 CSS로 잡아 두어, 글자가 완성 모습으로 한 번 보였다가 사라지지 않게 한다. */
 
 .motto {
-  margin-top: var(--space-6);
+  margin: var(--space-6) 0 0;
   /* 가장 긴 줄(「VERIFY.」 약 3.55em)이 글자를 키워도 화면 폭(양옆 여백 제외) 안에 들어오게 상한을 둔다.
      기본 글꼴(16px)에서는 앞의 clamp 값이 항상 더 작아 영향이 없다. */
   font-size: min(
@@ -15,70 +17,165 @@
 
 .line {
   display: block;
+  position: relative;
 }
 
 .line:nth-child(2) {
-  padding-left: 0.5em;
+  --indent: 0.5em;
+
+  padding-left: var(--indent);
   color: var(--color-accent);
 }
 
 @media (max-width: 39.999rem) {
   .line:nth-child(2) {
-    padding-left: 0.3em;
+    --indent: 0.3em;
   }
 }
 
-/* 글자마다 transform을 걸 수 있게 inline-block으로 둔다. 늘어날 때는 글자 아래 끝을 기준으로 한다.
-   줄 위 끝에 맞춰(vertical-align: top) 글꼴이 대체 글꼴에서 바뀌어도 상자 위치가 움직이지 않게 한다
-   (기준선 정렬이면 글꼴 지표에 따라 상자가 몇 px 오르내려 CLS로 잡힌다). */
-.letter {
+/* 글자마다 transform을 걸 수 있게 inline-block으로 둔다. 줄 위 끝에 맞춰(vertical-align: top) 글꼴이 대체
+   글꼴에서 바뀌어도 상자가 위아래로 움직이지 않게 한다(기준선 정렬이면 CLS로 잡힌다, T23). */
+.letter,
+.check {
   display: inline-block;
+  position: relative;
   vertical-align: top;
+}
+
+/* BUILD.: 윤곽 자리(slot) 위에 같은 글자 블록(block)을 겹친다. 끝난 모습에서는 윤곽을 숨긴다. */
+.slot {
+  visibility: hidden;
+  color: transparent;
+  -webkit-text-stroke: max(1px, 0.008em)
+    color-mix(in srgb, var(--color-text) 22%, transparent);
+}
+
+.block {
+  position: absolute;
+  top: 0;
+  left: 0;
   transform-origin: 50% 100%;
 }
 
-/* BUILD 뒤 커서 블록(장식). 4번(약 4.4초) 깜빡이고 멈춘다(WCAG 2.2.2, 5초 이내). reduced-motion에서는
-   깜빡이지 않는다. */
-.cursor {
-  display: inline-block;
-  width: 0.42em;
-  height: 0.72em;
-  margin-left: 0.06em;
+/* WITH AI: 화면 폭 띠(band)와 그 위 흰 글자(overlay). 띠 폭은 히어로 장식 상자(HomePage .heroDeco, 크기 컨테이너)의
+   폭(100cqw)과 같고, 줄이 가운데 정렬된 .container 안에 있으므로 왼쪽 끝을 반 여백만큼 당긴다. 화면 폭을 넘지 않아
+   가로 넘침이 생기지 않는다. 흰 글자는 줄 글자와 같은 자리에 겹친다.
+   line-height 0.86에서 IBM Plex Sans JP 대문자는 줄 상자 위 끝(약 0.005em)부터 약 0.755em까지라, 띠는 글자
+   위아래로 약 0.055em씩 남기고 앞뒤 줄 글자와는 같은 간격을 둔다. */
+.band {
+  position: absolute;
+  top: -0.05em;
+  bottom: 0.055em;
+  left: calc((100% - 100cqw) / 2);
+  width: 100cqw;
   background: var(--color-accent);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .cursor {
-    animation: blink 1.1s steps(1) 4;
-  }
-
-  /* 글자 등장: 아래에서 기울어진 채 올라와 자리 잡는다(약 1.4초). LCP를 늦추지 않게 처음부터 옅게
-     보이며(투명 0이 아님) 상자 크기는 바뀌지 않는다. */
-  .letter {
-    animation: letter-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-    animation-delay: calc(var(--i) * 40ms);
-  }
-
-  /* 커서 근처 글자 늘리기(src/scripts/motto.ts가 transform을 넣는다). */
-  .motto[data-live] .letter {
-    transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
-    will-change: transform;
-  }
-
-  .motto[data-drift] .line {
-    will-change: transform;
-  }
+.overlay {
+  position: absolute;
+  inset: 0;
+  padding-left: var(--indent);
+  color: var(--color-on-accent);
 }
 
-@keyframes blink {
-  50% {
+/* VERIFY.: 통과하지 않은 글자는 윤곽선. 끝난 모습은 채운 글자이고 마침표만 강조색이다. */
+.dot {
+  color: var(--color-accent);
+}
+
+/* 진행 표시(01 BUILD / 02 WITH AI / 03 VERIFY)와 스크롤 구간은 스크롤 연동일 때만 보인다. */
+.progress,
+.track {
+  display: none;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2) var(--space-4);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: 0.1em;
+}
+
+.count {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  grid-column: 1 / -1;
+  height: 2px;
+  background: var(--color-border);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  transform-origin: 0 50%;
+  background: var(--color-accent);
+}
+
+/* 스크립트가 돌고 움직임을 허용한 환경: 처음 상태(진행 0). 스크립트는 data-run을 붙인 뒤 글자마다
+   값을 inline으로 넣는다. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .slot {
+    visibility: visible;
+  }
+
+  .stage:not([data-run]) .block {
     opacity: 0;
   }
+
+  .stage:not([data-run]) [data-motto-band] {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .check:not([data-pass]) {
+    color: transparent;
+    -webkit-text-stroke: max(1px, 0.01em) var(--color-text);
+  }
+
+  .stage:not([data-run]) .fill {
+    transform: scaleX(0);
+  }
+
+  .stage[data-run] .block {
+    will-change: transform;
+  }
 }
 
-@keyframes letter-in {
-  from {
-    opacity: 0.15;
-    transform: translateY(0.35em) rotate(6deg);
+/* 스크롤 연동: 넓고 높은 화면에서만 표어와 진행 표시를 화면에 고정하고, 그 아래 빈 구간을 지나는 만큼
+   진행한다(src/scripts/motto.ts의 PIN_QUERY와 같은 조건, 스크립트 조건은 scripting을 뺀 나머지).
+   레이아웃이 CSS로 처음부터 정해지므로 스크립트가 붙어도 아래 내용이 밀리지 않는다(CLS 없음). */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 64rem) and (min-height: 42rem) {
+  .stage {
+    position: sticky;
+    top: var(--space-6);
+  }
+
+  .progress {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-8);
+    margin-top: var(--space-8);
+  }
+
+  .track {
+    display: block;
+    height: 110vh;
+  }
+}
+
+/* 강제 색상: 띠 배경이 Canvas로 바뀌어 겹친 글자와 구별되지 않으므로 띠·흰 글자를 빼고 줄 글자만 둔다. */
+@media (forced-colors: active) {
+  .band,
+  .overlay {
+    display: none;
+  }
+
+  .slot {
+    visibility: hidden;
   }
 }
