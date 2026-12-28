@@ -80,10 +80,12 @@
   padding-bottom: var(--space-12);
 }
 
-/* 표어 줄이 스크롤에 따라 좌우로 밀리거나 점 이름 캔버스가 글자 상자보다 넓어도 가로 스크롤이 생기지 않게
-   장식 영역만 화면 폭에서 자른다(T23). 본문(이름·연락 버튼·NOW)과 다른 섹션은 자르지 않는다. */
+/* 점 이름 캔버스가 글자 상자보다 넓거나 표어 BUILD. 블록이 기울어진 채 떨어져도 가로 스크롤이 생기지 않게
+   장식 영역만 화면 폭에서 자른다(T23, T25). 본문(이름·연락 버튼·NOW)과 다른 섹션은 자르지 않는다. */
 .heroDeco {
   overflow-x: clip;
+  /* 표어 WITH AI 띠가 이 상자 폭(100cqw)을 쓴다(T25, HomeMotto.module.css). */
+  container-type: inline-size;
 }
 
 .heroEyebrow {

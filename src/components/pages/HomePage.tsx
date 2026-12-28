@@ -153,7 +153,7 @@ export default function HomePage({
             >
               {text.hero.eyebrow}
             </p>
-            <HomeMotto lines={text.hero.motto} />
+            <HomeMotto lines={text.hero.motto} stages={text.hero.stages} />
           </div>
         </div>
         <div className={cx('container', styles.heroBody)}>
